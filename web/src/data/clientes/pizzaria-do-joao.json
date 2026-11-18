@@ -23,6 +23,14 @@
         {
           "nome": "Calabresa",
           "destaque": 1,
+          "etiqueta": "popular",
+          "ingredientes": ["molho de tomate", "mussarela", "calabresa fatiada", "cebola roxa"],
+          "porcao": "8 fatias · serve 2",
+          "cor": "#f6dcc0",
+          "adicionais": [
+            { "nome": "Borda de catupiry", "preco": 8 },
+            { "nome": "Bacon extra", "preco": 6 }
+          ],
           "desc": "Molho de tomate, mussarela, calabresa fatiada e cebola roxa.",
           "opcoes": [
             [
@@ -46,6 +54,7 @@
         {
           "nome": "Portuguesa",
           "destaque": 1,
+          "etiqueta": "classico",
           "desc": "Presunto, ovo, cebola, ervilha e azeitona.",
           "opcoes": [
             [
@@ -71,6 +80,7 @@
         {
           "nome": "Pistache",
           "destaque": 1,
+          "etiqueta": "novo",
           "desc": "Creme de pistache, mussarela de búfala e mel.",
           "opcoes": [
             [
@@ -93,6 +103,7 @@
         },
         {
           "nome": "Marguerita",
+          "esgotado": true,
           "desc": "Mussarela, tomate fresco, manjericão e azeite.",
           "opcoes": [
             [

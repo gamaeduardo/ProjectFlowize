@@ -19,7 +19,22 @@ const logo = (
   (nomeCurto[0]?.[0] ?? cfg.nome[0] ?? '') +
   (nomeCurto[nomeCurto.length - 1]?.[0] ?? '')
 ).toUpperCase();
-const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.preco));
+
+const ETIQUETAS: Record<string, string> = {
+  novo: 'Novo',
+  classico: 'Clássico',
+  popular: 'Popular',
+  vegano: 'Vegano',
+  picante: 'Picante',
+  lowcal: 'Leve',
+};
+
+/** Preço do cartão: esgotado não tem opção pedível, então não calcula. */
+const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
+  if (item.esgotado || item.ops.length === 0) return 'Esgotado';
+  const menor = Math.min(...item.ops.map((op) => op.preco));
+  return `${item.ops.length > 1 ? 'a partir de ' : ''}${money(menor)}`;
+};
 ---
 
 <header class="capa">
@@ -40,7 +55,9 @@ const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.
 </header>
 
 <section class="info">
-  <div class="logo">{logo}</div>
+  <div class="logo">
+    {cfg.logo ? <img src={cfg.logo} alt="" width="72" height="72" /> : logo}
+  </div>
   <h1>{cfg.nome}</h1>
   {cfg.endereco && (
     <p class="end">
@@ -81,9 +98,19 @@ const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.
         <h2 class="s">Mais pedidos</h2>
         <div class="car">
           {destaques.map((item) => (
-            <button class="card" data-i={item.i}>
-              <span class="tag">Mais pedido</span>
-              <span class="a" style="display:block;height:112px">
+            <button
+              class={`card${item.esgotado ? ' esgotado' : ''}`}
+              data-i={item.i}
+              disabled={item.esgotado}
+            >
+              <span class="tags">
+                {item.etiqueta ? (
+                  <span class={`etq etq-${item.etiqueta}`}>{ETIQUETAS[item.etiqueta]}</span>
+                ) : (
+                  <span class="tag">Mais pedido</span>
+                )}
+              </span>
+              <span class="a" style={item.cor ? `background:${item.cor}` : undefined}>
                 {item.foto ? (
                   <img
                     src={item.foto}
@@ -97,10 +124,7 @@ const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.
               </span>
               <span class="c">
                 <b>{item.nome}</b>
-                <small>
-                  {item.ops.length > 1 ? 'a partir de ' : ''}
-                  {money(menorPreco(item.ops))}
-                </small>
+                <small>{precoTexto(item)}</small>
               </span>
             </button>
           ))}
@@ -114,16 +138,22 @@ const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.
       <section id={`c${i}`}>
         <h2 class="s">{categoria.nome}</h2>
         {categoria.itens.map((item) => (
-          <button class="row" data-i={item.i}>
+          <button
+            class={`row${item.esgotado ? ' esgotado' : ''}`}
+            data-i={item.i}
+            disabled={item.esgotado}
+          >
             <span class="x">
-              <b>{item.nome}</b>
-              <span class="d">{item.desc}</span>
-              <span class="p">
-                {item.ops.length > 1 ? 'a partir de ' : ''}
-                {money(menorPreco(item.ops))}
+              <span class="cabeca">
+                <b>{item.nome}</b>
+                {item.etiqueta && (
+                  <span class={`etq etq-${item.etiqueta}`}>{ETIQUETAS[item.etiqueta]}</span>
+                )}
               </span>
+              <span class="d">{item.desc}</span>
+              <span class="p">{precoTexto(item)}</span>
             </span>
-            <span class="a">
+            <span class="a" style={item.cor ? `background:${item.cor}` : undefined}>
               {item.foto ? (
                 <img
                   src={item.foto}
@@ -154,6 +184,10 @@ const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.
   <div class="sh">
     <h2 id="iNome"></h2>
     <p class="d" id="iDesc"></p>
+    <div class="ficha" id="iFicha" hidden>
+      <p id="iIng"></p>
+      <p id="iPor"></p>
+    </div>
     <div id="iOps"></div>
     <label class="campo">Observação<textarea id="iObs" rows="2" placeholder="Ex.: sem cebola"></textarea></label>
     <div class="go">
@@ -242,7 +276,8 @@ const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.
   .arte-hero{position:absolute;right:-90px;top:20px;width:320px;height:320px;will-change:transform}
   .arte-hero svg{width:100%;height:100%;filter:drop-shadow(0 18px 24px #0008)}
   .info{position:relative;margin-top:-28px;background:var(--fundo);border-radius:28px 28px 0 0;padding:46px 20px 10px;max-width:640px;margin-inline:auto}
-  .logo{position:absolute;top:-36px;left:20px;width:72px;height:72px;border-radius:50%;background:var(--destaque);color:var(--tdest);border:4px solid var(--fundo);display:grid;place-items:center;font:800 1.5rem "Bricolage Grotesque",sans-serif}
+  .logo{position:absolute;top:-36px;left:20px;width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--destaque);color:var(--tdest);border:4px solid var(--fundo);display:grid;place-items:center;font:800 1.5rem "Bricolage Grotesque",sans-serif}
+  .logo img{width:100%;height:100%;object-fit:cover}
   .info h1{margin:0;font-size:1.7rem;letter-spacing:-.02em;line-height:1.1}
   .end{margin:4px 0 0;color:var(--muted);font-size:.92rem}
   .end a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -254,15 +289,30 @@ const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.
   main{max-width:640px;margin:0 auto}
   h2.s{font-size:1.35rem;margin:26px 20px 12px;letter-spacing:-.01em}
   .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 6px;scrollbar-width:none}
-  .card{flex:0 0 156px;scroll-snap-align:start;background:var(--sup);border-radius:18px;overflow:hidden}
+  .card{position:relative;flex:0 0 156px;scroll-snap-align:start;background:var(--sup);border-radius:18px;overflow:hidden}
   .card .a{height:112px}.card .c{padding:10px 12px 12px;display:block}
   .card b{display:block;font-weight:600;line-height:1.2}.card small{color:var(--muted)}
-  .tag{position:absolute;margin:8px;background:var(--destaque);color:var(--tdest);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;z-index:1}
+  .tags{position:absolute;top:8px;left:8px;z-index:1;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 16px)}
+  .tag,.etq{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+  .tag{background:var(--destaque);color:var(--tdest)}
+  .etq{background:var(--sup);color:var(--texto);box-shadow:0 1px 4px #0002}
+  .etq-novo{background:var(--destaque);color:var(--tdest)}
+  .etq-classico{background:#3b332f;color:#fff}
+  .etq-popular{background:#f1c04f;color:#3a2a08}
+  .etq-vegano{background:#2f7d4f;color:#fff}
+  .etq-picante{background:#c0392b;color:#fff}
+  .etq-lowcal{background:#3b6ea8;color:#fff}
   .a svg{width:100%;height:100%;display:block}
-  .row{display:flex;gap:14px;justify-content:space-between;width:calc(100% - 40px);margin:0 20px;padding:16px 0;border-bottom:1px solid var(--linha)}
-  .row .x{flex:1;min-width:0}.row b{display:block;font-weight:600;font-size:1.02rem}
+  .card.esgotado,.row.esgotado{opacity:.62}
+  .card.esgotado .a,.row.esgotado .a{filter:grayscale(1)}
+  .card.esgotado small{font-weight:600}
+  .row{position:relative;display:flex;gap:14px;justify-content:space-between;width:calc(100% - 40px);margin:0 20px;padding:16px 0;border-bottom:1px solid var(--linha)}
+  .row .x{flex:1;min-width:0}
+  .row .cabeca{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .row b{font-weight:600;font-size:1.02rem}
   .row .d{display:block;color:var(--muted);font-size:.9rem;margin:2px 0 6px}
   .row .p{font-weight:600;font-family:"Bricolage Grotesque",sans-serif}
+  .row.esgotado .p{color:var(--muted)}
   .row .a{flex:none;width:92px;height:92px;border-radius:16px;overflow:hidden}
   dialog{border:0;padding:0;width:min(100%,560px);max-height:94dvh;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--fundo);color:var(--texto);overflow:auto}
   dialog[open]{animation:sobe .28s ease-out}
@@ -273,6 +323,10 @@ const menorPreco = (ops: { preco: number }[]) => Math.min(...ops.map((op) => op.
   .big{height:230px;position:relative}.big .a{height:100%}
   .sh{padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px))}
   .sh h2{margin:0;font-size:1.6rem;letter-spacing:-.01em}.sh .d{color:var(--muted);margin:6px 0 0}
+  .ficha{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--sup);font-size:.88rem;color:var(--muted)}
+  .ficha p{margin:0}
+  .ficha p + p{margin-top:4px}
+  .ficha b{color:var(--texto);font-weight:600}
   .op{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:8px;border-radius:14px;background:var(--sup);cursor:pointer}
   .op span{flex:1}.op input{accent-color:var(--destaque);width:20px;height:20px}
   .op:has(input:checked){outline:2px solid var(--destaque)}

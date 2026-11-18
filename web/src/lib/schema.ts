@@ -8,6 +8,15 @@ export const arteSchema = z.object({
 
 export const opcaoSchema = z.tuple([z.string(), z.number().nonnegative()]);
 
+/** Etiquetas curadas: texto livre quebraria o layout. */
+export const ETIQUETAS = ['novo', 'classico', 'popular', 'vegano', 'picante', 'lowcal'] as const;
+export const etiquetaSchema = z.enum(ETIQUETAS);
+
+export const adicionalSchema = z.object({
+  nome: z.string().min(1),
+  preco: z.number().nonnegative(),
+});
+
 export const itemSchema = z
   .object({
     nome: z.string().min(1),
@@ -17,6 +26,14 @@ export const itemSchema = z
     foto: z.string().optional(),
     destaque: z.number().int().optional(),
     arte: arteSchema.optional(),
+    /** Continua visível, mas não entra no pedido. */
+    esgotado: z.boolean().optional(),
+    etiqueta: etiquetaSchema.optional(),
+    ingredientes: z.array(z.string().min(1)).optional(),
+    porcao: z.string().optional(),
+    adicionais: z.array(adicionalSchema).max(8).optional(),
+    /** Painel de cor atrás da foto. Só vale no Completo. */
+    cor: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use uma cor no formato #rrggbb.').optional(),
   })
   .refine((item) => item.preco !== undefined || (item.opcoes?.length ?? 0) > 0, {
     message: 'O item precisa ter "preco" ou "opcoes".',
@@ -28,9 +45,27 @@ export const categoriaSchema = z.object({
   itens: z.array(itemSchema).min(1),
 });
 
+/**
+ * Limites internos. O Simples tem teto visível só quando chega perto; o
+ * Completo tem um teto técnico que nunca é apresentado como "limite do pacote".
+ */
+export const LIMITES = {
+  simples: { itens: 40, categorias: 8, opcoes: 4 },
+  completo: { itens: 80, categorias: 16, opcoes: 8 },
+} as const;
+
+function mensagemLimite(pacote: 'simples' | 'completo', limite: number, tipo: string): string {
+  if (pacote === 'simples') {
+    return `Esse cardápio chegou ao tamanho do Simples (${limite} ${tipo}). O Completo remove o limite.`;
+  }
+  return 'Esse cardápio atingiu o tamanho máximo suportado. Fale com o suporte para ampliar.';
+}
+
 export const menuConfigSchema = z.object({
   pacote: z.enum(['simples', 'completo']),
   status: z.enum(['dev', 'teste', 'ativo', 'inativo']),
+  /** Logo do cliente. Sem ela, o cardápio usa as iniciais. */
+  logo: z.string().optional(),
   /** Fim do teste (AAAA-MM-DD). Preservado depois da conversão. */
   teste_ate: z
     .string()
@@ -56,9 +91,45 @@ export const menuConfigSchema = z.object({
   pagamentos: z.array(z.string()).optional(),
   cores: z.record(z.string(), z.string()).optional(),
   categorias: z.array(categoriaSchema).min(1),
+}).superRefine((cfg, ctx) => {
+  const limite = LIMITES[cfg.pacote];
+  const totalItens = cfg.categorias.reduce((soma, categoria) => soma + categoria.itens.length, 0);
+
+  if (cfg.categorias.length > limite.categorias) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['categorias'],
+      message: mensagemLimite(cfg.pacote, limite.categorias, 'categorias'),
+    });
+  }
+
+  if (totalItens > limite.itens) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['categorias'],
+      message: mensagemLimite(cfg.pacote, limite.itens, 'itens'),
+    });
+  }
+
+  cfg.categorias.forEach((categoria, ci) => {
+    categoria.itens.forEach((item, ii) => {
+      if ((item.opcoes?.length ?? 0) > limite.opcoes) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['categorias', ci, 'itens', ii, 'opcoes'],
+          message: mensagemLimite(cfg.pacote, limite.opcoes, 'opções por item'),
+        });
+      }
+
+      // Campos exclusivos do Completo não são barrados aqui: um cliente que
+      // voltou para o Simples mantém os dados, e o renderer os ignora.
+    });
+  });
 });
 
 export type MenuConfig = z.infer<typeof menuConfigSchema>;
 export type Item = z.infer<typeof itemSchema>;
 export type Categoria = z.infer<typeof categoriaSchema>;
 export type Arte = z.infer<typeof arteSchema>;
+export type Adicional = z.infer<typeof adicionalSchema>;
+export type Etiqueta = z.infer<typeof etiquetaSchema>;

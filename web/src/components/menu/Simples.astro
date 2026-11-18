@@ -12,9 +12,17 @@ const { cfg, slug } = Astro.props;
 const { itens, categorias } = normalizarSimples(cfg);
 const pagamentos = cfg.pagamentos?.length ? cfg.pagamentos : ['Pix'];
 const taxa = cfg.taxa ?? 0;
+const nomeCurto = cfg.nome.split(/\s+/).filter((palavra) => palavra.length > 2);
+const iniciais = (
+  (nomeCurto[0]?.[0] ?? cfg.nome[0] ?? '') +
+  (nomeCurto[nomeCurto.length - 1]?.[0] ?? '')
+).toUpperCase();
 ---
 
 <header class="topo">
+  <div class="marca">
+    {cfg.logo ? <img src={cfg.logo} alt="" width="46" height="46" /> : <span>{iniciais}</span>}
+  </div>
   <h1>{cfg.nome}</h1>
   {cfg.slogan && <p>{cfg.slogan}</p>}
   {
@@ -39,23 +47,27 @@ const taxa = cfg.taxa ?? 0;
       <section id={`c${i}`}>
         <h2>{categoria.nome}</h2>
         {categoria.itens.map((item) => (
-          <div class="item">
+          <div class={`item${item.esgotado ? ' esgotado' : ''}`}>
             <div>
               <h3>{item.nome}</h3>
               {item.desc && <p>{item.desc}</p>}
             </div>
-            {item.foto && <img src={item.foto} alt="" loading="lazy" />}
+            {item.foto && <img src={item.foto} alt="" loading="lazy" width="60" height="60" />}
             <div class="opcoes">
-              {item.ops.map((op) => (
-                <button
-                  class="add"
-                  data-add={op.id}
-                  aria-label={`Adicionar ${item.nome} ${op.nome}`}
-                >
-                  {op.nome ? <span>{op.nome}</span> : <span>+</span>}
-                  <b>{money(op.preco)}</b>
-                </button>
-              ))}
+              {item.esgotado ? (
+                <span class="tag-esgotado">Esgotado</span>
+              ) : (
+                item.ops.map((op) => (
+                  <button
+                    class="add"
+                    data-add={op.id}
+                    aria-label={`Adicionar ${item.nome} ${op.nome}`}
+                  >
+                    {op.nome ? <span>{op.nome}</span> : <span>+</span>}
+                    <b>{money(op.preco)}</b>
+                  </button>
+                ))
+              )}
             </div>
           </div>
         ))}
@@ -134,6 +146,8 @@ const taxa = cfg.taxa ?? 0;
   button{font:inherit;cursor:pointer}
   :focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
   .topo{background:var(--destaque);color:var(--textoDestaque);padding:calc(28px + env(safe-area-inset-top)) 20px 26px}
+  .marca{width:48px;height:48px;margin-bottom:16px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.18);display:grid;place-items:center;font:800 1.2rem "Bricolage Grotesque",sans-serif;letter-spacing:.02em}
+  .marca img{width:100%;height:100%;object-fit:cover}
   .topo h1{margin:0;font-size:clamp(2rem,9vw,3.4rem);line-height:1;font-weight:800;letter-spacing:-.02em;max-width:14ch}
   .topo p{margin:10px 0 0;opacity:.9;max-width:40ch}
   .status{display:inline-block;margin-top:16px;padding:5px 12px;border-radius:99px;font-size:.85rem;font-weight:600;background:var(--textoDestaque);color:var(--destaque)}
@@ -145,7 +159,10 @@ const taxa = cfg.taxa ?? 0;
   .item:last-child{border-bottom:0}
   .item h3{margin:0;font-size:1.05rem;font-weight:600}
   .item p{margin:2px 0 0;color:var(--muted);font-size:.92rem;max-width:44ch}
-  .item img{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none}
+  .item img{width:60px;height:60px;border-radius:10px;object-fit:cover;flex:none}
+  .item.esgotado h3{color:var(--muted)}
+  .item.esgotado img{filter:grayscale(1);opacity:.6}
+  .tag-esgotado{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--superficie);color:var(--muted);font-size:.82rem;font-weight:600;white-space:nowrap}
   .opcoes{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:none}
   .add{border:1.5px solid var(--destaque);background:transparent;color:var(--destaque);border-radius:10px;padding:7px 12px;font-weight:600;white-space:nowrap;text-align:left;display:flex;gap:10px;justify-content:space-between}
   .add:active{background:var(--destaque);color:var(--textoDestaque)}

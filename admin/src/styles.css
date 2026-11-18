@@ -694,6 +694,35 @@ input[type='radio'] {
 }
 
 /* Cardápio -------------------------------------------------------------- */
+.limite-painel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--branco);
+  color: var(--mudo);
+  font-size: 0.86rem;
+}
+
+.limite-painel b {
+  color: var(--tinta);
+}
+
+.limite-painel p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--tinta);
+}
+
+.limite-cheio {
+  border-color: #efc9c6;
+  background: #fff8f7;
+}
+
 .categoria {
   margin-bottom: 18px;
   padding: 16px;

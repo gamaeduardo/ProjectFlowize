@@ -11,6 +11,11 @@ type Item = {
   arte?: { tipo: string; cores: string[]; fundo?: string };
   ops: Opcao[];
   i: number;
+  esgotado?: boolean;
+  etiqueta?: string;
+  ingredientes?: string[];
+  porcao?: string;
+  cor?: string;
 };
 
 type Dados = {
@@ -85,6 +90,9 @@ export function iniciarCompleto() {
   };
 
   function abrir(item: Item) {
+    // Esgotado continua visível no cardápio, mas não abre pedido.
+    if (item.esgotado || item.ops.length === 0) return;
+
     atual = item;
     selecionada = item.ops[0].id;
     quantidade = 1;
@@ -94,11 +102,22 @@ export function iniciarCompleto() {
     const desc = $('#iDesc');
     const obs = $('#iObs') as HTMLTextAreaElement | null;
     const ops = $('#iOps');
+    const ficha = $('#iFicha');
+    const ing = $('#iIng');
+    const por = $('#iPor');
 
-    if (art) art.innerHTML = itemImage(item);
+    if (art) {
+      art.innerHTML = itemImage(item);
+      art.style.background = item.cor || '';
+    }
     if (nome) nome.textContent = item.nome;
     if (desc) desc.textContent = item.desc || '';
     if (obs) obs.value = '';
+    if (ing) ing.innerHTML = item.ingredientes?.length
+      ? `<b>Ingredientes:</b> ${item.ingredientes.map(esc).join(' · ')}`
+      : '';
+    if (por) por.innerHTML = item.porcao ? `<b>Porção:</b> ${esc(item.porcao)}` : '';
+    if (ficha) ficha.hidden = !(item.ingredientes?.length || item.porcao);
     if (ops) {
       ops.innerHTML =
         item.ops.length > 1
@@ -134,7 +153,7 @@ export function iniciarCompleto() {
   $('#fI')?.addEventListener('click', () => dI.close());
 
   $('#add')?.addEventListener('click', () => {
-    if (!atual) return;
+    if (!atual || atual.esgotado) return;
     const obs = (($('#iObs') as HTMLTextAreaElement | null)?.value || '').trim();
     const existente = carrinho.find((linha) => linha.id === selecionada && linha.obs === obs);
     if (existente) existente.qtd += quantidade;
@@ -149,7 +168,10 @@ export function iniciarCompleto() {
     );
     if (!alvo) return;
 
-    if (alvo.dataset.i !== undefined) abrir(todos[Number(alvo.dataset.i)]);
+    if (alvo.dataset.i !== undefined) {
+      const item = todos[Number(alvo.dataset.i)];
+      if (item && !item.esgotado) abrir(item);
+    }
     if (alvo.dataset.mais !== undefined) {
       carrinho[Number(alvo.dataset.mais)].qtd++;
       render();

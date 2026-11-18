@@ -16,10 +16,13 @@ export function normalizarCompleto(cfg: MenuConfig) {
   const categorias = cfg.categorias.map((categoria) => ({
     nome: categoria.nome,
     itens: categoria.itens.map((item) => {
-      const ops: Opcao[] = opcoesDoItem(item).map(([nome, preco]) => {
-        const id = itens.push({ nome: item.nome, op: nome, preco }) - 1;
-        return { id, nome, preco };
-      });
+      // Esgotado continua visível, mas não gera opção pedível.
+      const ops: Opcao[] = item.esgotado
+        ? []
+        : opcoesDoItem(item).map(([nome, preco]) => {
+            const id = itens.push({ nome: item.nome, op: nome, preco }) - 1;
+            return { id, nome, preco };
+          });
       const normalizado: ItemComOpcoes = { ...item, ops, i: todos.length };
       todos.push(normalizado);
       return normalizado;
@@ -36,10 +39,12 @@ export function normalizarSimples(cfg: MenuConfig) {
   const categorias = cfg.categorias.map((categoria) => ({
     nome: categoria.nome,
     itens: categoria.itens.map((item) => {
-      const ops: Opcao[] = opcoesDoItem(item).map(([nome, preco]) => {
-        const id = itens.push({ nome: item.nome, op: nome, preco }) - 1;
-        return { id, nome, preco };
-      });
+      const ops: Opcao[] = item.esgotado
+        ? []
+        : opcoesDoItem(item).map(([nome, preco]) => {
+            const id = itens.push({ nome: item.nome, op: nome, preco }) - 1;
+            return { id, nome, preco };
+          });
       return { ...item, ops };
     }),
   }));

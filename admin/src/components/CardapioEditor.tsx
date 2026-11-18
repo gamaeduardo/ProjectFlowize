@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
 import { enviarFoto } from '../lib/db';
-import type { Categoria, Item } from '../lib/schema';
+import { ETIQUETAS, LIMITES, type Categoria, type Item } from '../lib/schema';
 import type { Pacote } from '../lib/types';
 
 interface Props {
@@ -17,6 +17,15 @@ const TIPOS_ARTE = [
   { valor: 'copo', rotulo: 'Copo / vidro' },
 ];
 
+const ROTULOS_ETIQUETA: Record<string, string> = {
+  novo: 'Novo',
+  classico: 'Clássico',
+  popular: 'Popular',
+  vegano: 'Vegano',
+  picante: 'Picante',
+  lowcal: 'Leve',
+};
+
 function copiar(categorias: Categoria[]): Categoria[] {
   return structuredClone(categorias);
 }
@@ -24,6 +33,21 @@ function copiar(categorias: Categoria[]): Categoria[] {
 export default function CardapioEditor({ categorias, slug, pacote, onChange }: Props) {
   const [enviando, setEnviando] = useState('');
   const [erro, setErro] = useState('');
+
+  const limite = LIMITES[pacote];
+  const totalItens = categorias.reduce((soma, categoria) => soma + categoria.itens.length, 0);
+  const noLimiteItens = totalItens >= limite.itens;
+  const noLimiteCategorias = categorias.length >= limite.categorias;
+  const pertoDoLimite =
+    totalItens / limite.itens >= 0.8 || categorias.length / limite.categorias >= 0.8;
+
+  // Limite é assunto interno: o contador só aparece quando o cardápio se
+  // aproxima do teto, e a mensagem muda conforme o pacote.
+  const mostrarLimite = pertoDoLimite || noLimiteItens || noLimiteCategorias;
+  const mensagemLimite =
+    pacote === 'simples'
+      ? `O Simples comporta ${limite.itens} itens em ${limite.categorias} categorias. O Completo remove o limite.`
+      : 'Este cardápio atingiu o tamanho máximo do plano. Fale com o suporte para ampliar.';
 
   function alterarCategoria(indice: number, mudanca: Partial<Categoria>) {
     const proximas = copiar(categorias);
@@ -48,6 +72,10 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
   }
 
   function adicionarCategoria() {
+    if (categorias.length >= limite.categorias) {
+      setErro(mensagemLimite);
+      return;
+    }
     onChange([
       ...categorias,
       { nome: 'Nova categoria', itens: [{ nome: 'Novo item', preco: 0 }] },
@@ -79,6 +107,10 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
   }
 
   function adicionarItem(ci: number) {
+    if (totalItens >= limite.itens) {
+      setErro(mensagemLimite);
+      return;
+    }
     const proximas = copiar(categorias);
     proximas[ci].itens.push({ nome: '', preco: 0 });
     onChange(proximas);
@@ -114,6 +146,18 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
   return (
     <div>
       {erro && <div className="aviso aviso-erro">{erro}</div>}
+
+      {mostrarLimite && (
+        <div className={`limite-painel${noLimiteItens || noLimiteCategorias ? ' limite-cheio' : ''}`}>
+          <span>
+            Itens <b>{totalItens}</b>/{limite.itens}
+          </span>
+          <span>
+            Categorias <b>{categorias.length}</b>/{limite.categorias}
+          </span>
+          {(noLimiteItens || noLimiteCategorias) && <p>{mensagemLimite}</p>}
+        </div>
+      )}
 
       {categorias.map((categoria, ci) => (
         <section className="categoria" key={ci}>
@@ -298,6 +342,12 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
                         <button
                           className="btn btn-contorno btn-pequeno"
                           type="button"
+                          disabled={(item.opcoes?.length ?? 0) >= limite.opcoes}
+                          title={
+                            (item.opcoes?.length ?? 0) >= limite.opcoes
+                              ? mensagemLimite
+                              : undefined
+                          }
                           onClick={() =>
                             alterarItem(ci, ii, {
                               opcoes: [...(item.opcoes ?? []), ['', 0]] as [string, number][],
@@ -353,6 +403,160 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
                         Mostrar em “Mais pedidos”
                       </label>
                     </div>
+                  )}
+
+                  <div className="campo largura-total">
+                    <label className="inline">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(item.esgotado)}
+                        onChange={(e) =>
+                          alterarItem(ci, ii, { esgotado: e.target.checked ? true : undefined })
+                        }
+                      />
+                      Esgotado (continua visível, mas não entra no pedido)
+                    </label>
+                  </div>
+
+                  {pacote === 'completo' && (
+                    <>
+                      <div className="campo">
+                        <label htmlFor={`item-${ci}-${ii}-etiqueta`}>Etiqueta</label>
+                        <select
+                          id={`item-${ci}-${ii}-etiqueta`}
+                          value={item.etiqueta ?? ''}
+                          onChange={(e) =>
+                            alterarItem(ci, ii, {
+                              etiqueta: (e.target.value || undefined) as Item['etiqueta'],
+                            })
+                          }
+                        >
+                          <option value="">Sem etiqueta</option>
+                          {ETIQUETAS.map((etiqueta) => (
+                            <option key={etiqueta} value={etiqueta}>
+                              {ROTULOS_ETIQUETA[etiqueta]}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="campo">
+                        <label htmlFor={`item-${ci}-${ii}-porcao`}>Porção</label>
+                        <input
+                          id={`item-${ci}-${ii}-porcao`}
+                          value={item.porcao ?? ''}
+                          placeholder="Ex.: serve 2 pessoas"
+                          onChange={(e) =>
+                            alterarItem(ci, ii, { porcao: e.target.value || undefined })
+                          }
+                        />
+                      </div>
+
+                      <div className="campo largura-total">
+                        <label htmlFor={`item-${ci}-${ii}-ing`}>Ingredientes</label>
+                        <input
+                          id={`item-${ci}-${ii}-ing`}
+                          value={(item.ingredientes ?? []).join(', ')}
+                          placeholder="Ex.: pão brioche, carne, queijo, picles"
+                          onChange={(e) => {
+                            const ingredientes = e.target.value
+                              .split(',')
+                              .map((parte) => parte.trim())
+                              .filter(Boolean);
+                            alterarItem(ci, ii, {
+                              ingredientes: ingredientes.length ? ingredientes : undefined,
+                            });
+                          }}
+                        />
+                        <small>Separe por vírgula. Aparece na tela do item.</small>
+                      </div>
+
+                      <div className="campo">
+                        <label>Fundo da foto</label>
+                        <div className="cor">
+                          <input
+                            type="color"
+                            aria-label="Cor de fundo da foto"
+                            value={item.cor ?? '#f3efec'}
+                            onChange={(e) => alterarItem(ci, ii, { cor: e.target.value })}
+                          />
+                          {item.cor && (
+                            <button
+                              className="btn btn-fantasma btn-pequeno"
+                              type="button"
+                              onClick={() => alterarItem(ci, ii, { cor: undefined })}
+                            >
+                              remover
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="campo largura-total">
+                        <label>Adicionais</label>
+                        <div className="opcoes">
+                          {(item.adicionais ?? []).map((adicional, ai) => (
+                            <div className="opcao" key={ai}>
+                              <input
+                                value={adicional.nome}
+                                aria-label={`Nome do adicional ${ai + 1}`}
+                                placeholder="Ex.: Bacon"
+                                onChange={(e) => {
+                                  const adicionais = [...(item.adicionais ?? [])];
+                                  adicionais[ai] = { ...adicionais[ai], nome: e.target.value };
+                                  alterarItem(ci, ii, { adicionais });
+                                }}
+                              />
+                              <input
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                aria-label={`Preço do adicional ${ai + 1}`}
+                                value={adicional.preco}
+                                onChange={(e) => {
+                                  const adicionais = [...(item.adicionais ?? [])];
+                                  adicionais[ai] = {
+                                    ...adicionais[ai],
+                                    preco: Number(e.target.value),
+                                  };
+                                  alterarItem(ci, ii, { adicionais });
+                                }}
+                              />
+                              <button
+                                className="btn btn-fantasma btn-pequeno"
+                                type="button"
+                                title="Remover adicional"
+                                onClick={() => {
+                                  const adicionais = (item.adicionais ?? []).filter(
+                                    (_, i) => i !== ai,
+                                  );
+                                  alterarItem(ci, ii, {
+                                    adicionais: adicionais.length ? adicionais : undefined,
+                                  });
+                                }}
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ))}
+                          <button
+                            className="btn btn-contorno btn-pequeno"
+                            type="button"
+                            disabled={(item.adicionais?.length ?? 0) >= 8}
+                            onClick={() =>
+                              alterarItem(ci, ii, {
+                                adicionais: [
+                                  ...(item.adicionais ?? []),
+                                  { nome: '', preco: 0 },
+                                ],
+                              })
+                            }
+                          >
+                            + adicional
+                          </button>
+                        </div>
+                      </div>
+                    </>
                   )}
 
                   <div className="campo largura-total">
@@ -452,6 +656,8 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
             className="btn btn-contorno btn-pequeno"
             type="button"
             onClick={() => adicionarItem(ci)}
+            disabled={noLimiteItens}
+            title={noLimiteItens ? mensagemLimite : undefined}
             style={{ marginTop: 12 }}
           >
             + item em {categoria.nome || 'categoria'}
@@ -459,7 +665,13 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
         </section>
       ))}
 
-      <button className="btn btn-contorno" type="button" onClick={adicionarCategoria}>
+      <button
+        className="btn btn-contorno"
+        type="button"
+        onClick={adicionarCategoria}
+        disabled={noLimiteCategorias}
+        title={noLimiteCategorias ? mensagemLimite : undefined}
+      >
         + nova categoria
       </button>
     </div>
