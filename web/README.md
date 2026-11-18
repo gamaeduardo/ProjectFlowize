@@ -61,15 +61,21 @@ Campos principais:
 
 ## Analytics (Umami Cloud — plano Hobby)
 
-1. Crie um website no Umami Cloud apontando para `flowizehub.com`.
+1. Crie um website no Umami Cloud apontando para o domínio em uso
+   (`flowizehub.pages.dev` até o domínio próprio entrar).
 2. Copie o `website-id` para `PUBLIC_UMAMI_WEBSITE_ID`.
 3. Como o Hobby tem 1 site só, a separação por cliente é feita pelo **caminho da página**.
 4. O evento `Pedido iniciado` é enviado **sem propriedades** (cada propriedade conta como evento na cota).
 
 O script só conta visitas nos hostnames de `PUBLIC_UMAMI_DOMAINS` (lista separada
-por vírgula, comparada com `location.hostname`). Padrão:
-`flowizehub.com,www.flowizehub.com`. Para testar antes do domínio, inclua os
-subdomínios de hospedagem:
+por vírgula, comparada com `location.hostname`). Enquanto o domínio próprio não
+existe, use o subdomínio do Pages:
+
+```
+PUBLIC_UMAMI_DOMAINS=flowizehub.pages.dev
+```
+
+Quando o domínio entrar, acrescente os dois e depois remova o `pages.dev`:
 
 ```
 PUBLIC_UMAMI_DOMAINS=flowizehub.com,www.flowizehub.com,flowizehub.pages.dev
@@ -91,10 +97,14 @@ do ruído vem de crawler batendo no endereço de teste.
 Copie `.env.example` para `.env`:
 
 ```
-PUBLIC_SITE_URL=https://flowizehub.com
+PUBLIC_SITE_URL=https://flowizehub.pages.dev
 PUBLIC_UMAMI_WEBSITE_ID=
 PUBLIC_UMAMI_DOMAINS=
 ```
+
+`PUBLIC_SITE_URL` é a **fonte única** da URL pública: alimenta `canonical`, sitemap,
+JSON-LD, imagem OG e os QR codes. Quando o domínio próprio chegar, troque só essa
+variável (e a `VITE_SITE_URL` no painel) e refaça o deploy.
 
 ### Dados do Supabase no build
 
@@ -124,6 +134,9 @@ cliente inválido quebra o build.
    (Umami e contador de visitas).
 5. Em **Custom domains**, adicione `flowizehub.com` e `www.flowizehub.com`
    quando o domínio estiver comprado. O Cloudflare cria o HTTPS sozinho.
+   Depois crie um **Bulk Redirect** de `https://flowizehub.pages.dev/*` para
+   `https://flowizehub.com/:splat` (301, preservando query e caminho) — é o que
+   mantém funcionando os links e QRs antigos. Não marque "include subdomains".
 6. Crie um **Deploy hook** (Settings → Builds & deployments) e salve a URL no
    segredo `BUILD_HOOK` do Supabase — é o que o botão **Publicar site** dispara.
 

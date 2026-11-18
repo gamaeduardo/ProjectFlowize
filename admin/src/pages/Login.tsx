@@ -70,7 +70,7 @@ export default function Login() {
           {carregando ? 'Entrando…' : 'Entrar'}
         </button>
 
-        <p className="login-rodape">flowizehub.com · admin</p>
+        <p className="login-rodape">flowize · admin</p>
       </form>
     </div>
   );

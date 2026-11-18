@@ -11,6 +11,7 @@ import {
 } from '../lib/db';
 import { dataHora, numero, slugify } from '../lib/format';
 import { menuConfigSchema } from '../lib/schema';
+import { SITE_HOST } from '../lib/site';
 import type { Cliente, ClienteEntrada, Lead, Pacote, Status } from '../lib/types';
 
 type Aba = 'dados' | 'cardapio' | 'financeiro';
@@ -337,7 +338,7 @@ export default function ClienteEditor() {
             <div className="campo">
               <label htmlFor="slug">Link do cardápio</label>
               <div className="inline">
-                <span className="cliente-slug">flowizehub.com/</span>
+                <span className="cliente-slug">{SITE_HOST}/</span>
                 <input
                   id="slug"
                   value={dados.slug}

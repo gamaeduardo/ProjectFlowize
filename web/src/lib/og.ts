@@ -163,7 +163,7 @@ export async function renderOg(opcoes: OgOpcoes): Promise<Uint8Array> {
                 fontSize: '26px',
               },
               children: [
-                { type: 'div', props: { style: { opacity: 0.65 }, children: 'flowizehub.com' } },
+                { type: 'div', props: { style: { opacity: 0.65 }, children: 'flowize' } },
                 {
                   type: 'div',
                   props: {

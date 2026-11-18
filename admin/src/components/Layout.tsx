@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import Marca from './Marca';
 import { supabase } from '../lib/supabase';
+import { SITE_URL } from '../lib/site';
 
 interface Props {
   email: string;
@@ -36,7 +37,7 @@ export default function Layout({ email, modoDemo, children }: Props) {
           </nav>
 
           <div className="topbar-conta">
-            <a className="btn btn-fantasma btn-pequeno" href="https://flowizehub.com" target="_blank" rel="noopener">
+            <a className="btn btn-fantasma btn-pequeno" href={SITE_URL} target="_blank" rel="noopener">
               Ver site ↗
             </a>
             <span className="topbar-email">{email}</span>

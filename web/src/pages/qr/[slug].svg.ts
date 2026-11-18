@@ -7,7 +7,7 @@ export async function getStaticPaths() {
   return clientes.map(({ slug }) => ({ params: { slug } }));
 }
 
-const site = (process.env.PUBLIC_SITE_URL || 'https://flowizehub.com').replace(/\/$/, '');
+const site = (process.env.PUBLIC_SITE_URL || 'https://flowizehub.pages.dev').replace(/\/$/, '');
 
 export const GET: APIRoute = async ({ params }) => {
   const svg = await QRCode.toString(`${site}/${params.slug}`, {

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getClientes } from '../lib/clients';
 
-const site = (process.env.PUBLIC_SITE_URL || 'https://flowizehub.com').replace(/\/$/, '');
+const site = (process.env.PUBLIC_SITE_URL || 'https://flowizehub.pages.dev').replace(/\/$/, '');
 
 export const GET: APIRoute = async () => {
   const clientes = await getClientes();

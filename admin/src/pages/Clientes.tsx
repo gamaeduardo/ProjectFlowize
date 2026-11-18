@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import SeloStatus from '../components/SeloStatus';
 import { listarClientes, publicar, ultimaPublicacao } from '../lib/db';
 import { dataHora, money } from '../lib/format';
+import { SITE_URL } from '../lib/site';
 import type { Cliente, EventoPublicacao } from '../lib/types';
-
-const SITE = 'https://flowizehub.com';
 
 export default function Clientes() {
   const [clientes, setClientes] = useState<Cliente[]>([]);
@@ -172,7 +171,7 @@ export default function Clientes() {
                       <div className="acoes-linha">
                         <a
                           className="btn btn-fantasma btn-pequeno"
-                          href={`${SITE}/${cliente.slug}`}
+                          href={`${SITE_URL}/${cliente.slug}`}
                           target="_blank"
                           rel="noopener"
                         >

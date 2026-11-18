@@ -25,7 +25,7 @@ const title = `${cfg.nome} · Cardápio`;
 const description =
   cfg.slogan || `Cardápio digital de ${cfg.nome}. Monte seu pedido e envie pelo WhatsApp.`;
 
-const site = Astro.site ?? new URL('https://flowizehub.com');
+const site = Astro.site ?? new URL('https://flowizehub.pages.dev');
 const url = new URL(`/${slug}`, site).href;
 const imagem = new URL(`/og/${slug}.png`, site).href;
 

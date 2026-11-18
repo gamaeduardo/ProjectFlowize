@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /preview/
-Disallow: /admin/
-
-Sitemap: https://flowizehub.com/sitemap.xml
