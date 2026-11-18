@@ -30,6 +30,19 @@ export function somarDias(iso: string, dias: number): string {
   return paraISO(data);
 }
 
+/** Dias até `iso` (negativo quando já passou). */
+export function diasRestantes(iso: string): number {
+  return diasEntre(hojeISO(), iso);
+}
+
+/** Texto curto para prazo de teste. */
+export function prazoCurto(iso: string): string {
+  const dias = diasRestantes(iso);
+  if (dias < 0) return `expirado há ${Math.abs(dias)}d`;
+  if (dias === 0) return 'último dia';
+  return `${dias} dia${dias > 1 ? 's' : ''}`;
+}
+
 /** Mês no formato YYYY-MM. */
 export function mesDe(iso: string): string {
   return iso.slice(0, 7);

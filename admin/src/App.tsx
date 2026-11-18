@@ -9,6 +9,7 @@ import Analytics from './pages/Analytics';
 import Financeiro from './pages/Financeiro';
 import Leads from './pages/Leads';
 import Login from './pages/Login';
+import Testes from './pages/Testes';
 
 export default function App() {
   const [pronto, setPronto] = useState(modoDemo);
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/financeiro" element={<Financeiro />} />
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/leads" element={<Leads />} />
+          <Route path="/testes" element={<Testes />} />
           <Route path="*" element={<Navigate to="/clientes" replace />} />
         </Routes>
       </Layout>

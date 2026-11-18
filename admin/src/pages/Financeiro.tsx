@@ -44,7 +44,9 @@ export default function Financeiro() {
   }, []);
 
   const linhas = useMemo(() => {
+    // Exemplos e testes não são cobrados: ficam fora da lista e do MRR.
     return clientes
+      .filter((cliente) => cliente.status === 'ativo' || cliente.status === 'inativo')
       .map((cliente) => ({ cliente, s: situacao(cliente, hoje) }))
       .sort((a, b) => {
         const peso = (t: string) =>
@@ -68,7 +70,7 @@ export default function Financeiro() {
       .reduce((total, pagamento) => total + Number(pagamento.valor), 0);
 
     return {
-      mrr: soma(comCobranca.filter(({ cliente }) => cliente.status !== 'inativo')),
+      mrr: soma(comCobranca.filter(({ cliente }) => cliente.status === 'ativo')),
       recebidoNoMes,
       atrasado: soma(atrasados),
       atrasados: atrasados.length,

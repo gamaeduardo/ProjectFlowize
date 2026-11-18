@@ -18,8 +18,22 @@ interface Props {
 
 const { cfg } = Astro.props;
 const slug = Astro.params.slug!;
-const ativo = cfg.status === 'ativo';
-const inativo = cfg.status === 'inativo';
+
+const status = cfg.status;
+const ativo = status === 'ativo';
+const exemplo = status === 'dev';
+const teste = status === 'teste';
+const inativo = status === 'inativo';
+
+// Teste: 15 dias + 7 de tolerância. Depois disso, página de manutenção.
+const DIA = 86_400_000;
+const GRACA = 7 * DIA;
+const fimTeste = cfg.teste_ate ? new Date(`${cfg.teste_ate}T23:59:59-03:00`).getTime() : null;
+const testeExpirado = teste && fimTeste !== null && Date.now() > fimTeste + GRACA;
+const emManutencao = cfg.manutencao === true || testeExpirado;
+
+const mostrarCardapio = !inativo && !emManutencao;
+const indexavel = ativo && !emManutencao;
 
 const title = `${cfg.nome} · Cardápio`;
 const description =
@@ -45,15 +59,19 @@ const jsonLd: Record<string, unknown> = {
 };
 
 const cores = cssVars(cfg.cores);
+const whatsappManutencao = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(
+  `Olá! Vi que o cardápio de ${cfg.nome} está em manutenção.`,
+)}`;
 
 // Contador próprio de visitas: só usa a chave pública (o RLS protege o resto).
 // O Umami continua sendo a fonte de detalhe; isto é o resumo por cardápio.
-// Conta também `teste` (o link já pode estar circulando) e ignora `inativo`.
+// Exemplos (`dev`) e manutenção ficam fora; `teste` conta porque o link circula.
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
 const supabaseKey = import.meta.env.PUBLIC_SUPABASE_KEY;
-const contarVisitas = !inativo && Boolean(supabaseUrl && supabaseKey);
+const contarVisitas =
+  mostrarCardapio && (teste || ativo) && Boolean(supabaseUrl && supabaseKey);
 
-if (!inativo && !contarVisitas) {
+if (mostrarCardapio && (teste || ativo) && !contarVisitas) {
   console.warn(
     '[Flowize] contador de visitas desligado: defina PUBLIC_SUPABASE_URL e PUBLIC_SUPABASE_KEY.',
   );
@@ -64,7 +82,7 @@ if (!inativo && !contarVisitas) {
   title={title}
   description={description}
   image={`/og/${slug}.png`}
-  robots={ativo ? 'index,follow' : 'noindex,nofollow'}
+  robots={indexavel ? 'index,follow' : 'noindex,nofollow'}
   jsonLd={jsonLd}
   umamiId={cfg.analytics_website_id}
 >
@@ -84,10 +102,28 @@ if (!inativo && !contarVisitas) {
           <p>Este cardápio está temporariamente indisponível.</p>
         </div>
       </div>
-    ) : cfg.pacote === 'simples' ? (
-      <Simples cfg={cfg} slug={slug} />
     ) : (
-      <Completo cfg={cfg} slug={slug} />
+      <>
+        <div id="cardapio" hidden={!mostrarCardapio}>
+          {cfg.pacote === 'simples' ? <Simples cfg={cfg} slug={slug} /> : <Completo cfg={cfg} slug={slug} />}
+        </div>
+
+        {!exemplo && (
+          <div id="manutencao" class="aviso manutencao" hidden={!emManutencao}>
+            <div>
+              <span class="manutencao-marca" aria-hidden="true">
+                {cfg.nome.slice(0, 1)}
+              </span>
+              <h1>{cfg.nome}</h1>
+              <p class="manutencao-titulo">Estamos em manutenção</p>
+              <p>Voltamos em breve. Enquanto isso, fale com a gente pelo WhatsApp.</p>
+              <a class="manutencao-botao" href={whatsappManutencao} target="_blank" rel="noopener">
+                Falar no WhatsApp
+              </a>
+            </div>
+          </div>
+        )}
+      </>
     )
   }
 
@@ -126,10 +162,36 @@ if (!inativo && !contarVisitas) {
       </script>
     )
   }
+
+  {
+    teste && fimTeste !== null && !testeExpirado && (
+      <script is:inline define:vars={{ fimTeste, GRACA }}>
+        // O site é estático: se o prazo vencer entre dois builds, o cardápio
+        // sai de cena no navegador e a manutenção aparece.
+        (() => {
+          if (Date.now() <= fimTeste + GRACA) return;
+          const menu = document.getElementById('cardapio');
+          const aviso = document.getElementById('manutencao');
+          if (menu) menu.hidden = true;
+          if (aviso) aviso.hidden = false;
+          document.title = 'Cardápio em manutenção';
+        })();
+      </script>
+    )
+  }
 </Base>
 
 <style is:global>
+  [hidden]{display:none!important}
   .aviso{min-height:100dvh;display:grid;place-content:center;text-align:center;padding:24px;font:16px/1.5 system-ui,sans-serif;color:#222;background:#fff}
   .aviso h1{font-size:2rem;margin:0 0 8px}
   .aviso p{margin:0;color:#666}
+
+  .manutencao{background:#faf9f7}
+  .manutencao > div{max-width:420px}
+  .manutencao-marca{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 18px;border-radius:16px;background:#111;color:#fff;font:700 26px/1 system-ui,sans-serif}
+  .manutencao h1{font-size:1.6rem;letter-spacing:-.02em}
+  .manutencao-titulo{margin:10px 0 6px!important;font-weight:700;color:#111!important;font-size:1.1rem}
+  .manutencao-botao{display:inline-block;margin-top:22px;padding:13px 22px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-weight:600}
+  .manutencao-botao:hover{opacity:.88}
 </style>

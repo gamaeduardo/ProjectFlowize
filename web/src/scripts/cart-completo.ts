@@ -1,6 +1,6 @@
 import { itemImage } from '../lib/art';
 import { esc, estaAberto, money } from '../lib/format';
-import { track } from '../lib/track';
+import { registrarPedido, track } from '../lib/track';
 
 type Opcao = { id: number; nome: string; preco: number };
 
@@ -45,6 +45,7 @@ export function iniciarCompleto() {
   }
 
   const carrinho: { id: number; qtd: number; obs: string }[] = [];
+  let pedidoIniciado = false;
   const subtotal = () =>
     carrinho.reduce((soma, linha) => soma + itens[linha.id].preco * linha.qtd, 0);
 
@@ -221,6 +222,12 @@ export function iniciarCompleto() {
   $('#ver')?.addEventListener('click', () => {
     render();
     dC.showModal();
+
+    if (!pedidoIniciado && carrinho.length > 0) {
+      pedidoIniciado = true;
+      track('Pedido iniciado');
+      registrarPedido(dados.slug, 'iniciado');
+    }
   });
   $('#vC')?.addEventListener('click', () => dC.close());
   form.addEventListener('change', render);
@@ -255,7 +262,8 @@ export function iniciarCompleto() {
       .filter((linha, indice, lista) => linha !== '' || lista[indice - 1] !== '')
       .join('\n');
 
-    track('Pedido iniciado');
+    track('Pedido enviado');
+    registrarPedido(dados.slug, 'enviado');
     window.open(
       `https://wa.me/${dados.whatsapp}?text=${encodeURIComponent(mensagem)}`,
       '_blank',

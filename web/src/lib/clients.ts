@@ -7,7 +7,9 @@ type LinhaCliente = {
   nome: string;
   slogan: string | null;
   pacote: 'simples' | 'completo';
-  status: 'teste' | 'ativo' | 'inativo';
+  status: 'dev' | 'teste' | 'ativo' | 'inativo';
+  teste_ate: string | null;
+  manutencao: boolean | null;
   whatsapp: string;
   instagram: string | null;
   endereco: string | null;
@@ -81,6 +83,8 @@ async function carregarDoSupabase(url: string, chave: string): Promise<Cliente[]
       {
         pacote: linha.pacote,
         status: linha.status,
+        teste_ate: linha.teste_ate ?? undefined,
+        manutencao: linha.manutencao ?? undefined,
         nome: linha.nome,
         slogan: linha.slogan ?? undefined,
         endereco: linha.endereco ?? undefined,

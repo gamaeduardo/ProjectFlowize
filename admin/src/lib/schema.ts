@@ -30,7 +30,14 @@ export const categoriaSchema = z.object({
 
 export const menuConfigSchema = z.object({
   pacote: z.enum(['simples', 'completo']),
-  status: z.enum(['teste', 'ativo', 'inativo']),
+  status: z.enum(['dev', 'teste', 'ativo', 'inativo']),
+  /** Fim do teste (AAAA-MM-DD). Preservado depois da conversão. */
+  teste_ate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use o formato AAAA-MM-DD.')
+    .optional(),
+  /** Pausa o cardápio com página amigável, sem mudar o status. */
+  manutencao: z.boolean().optional(),
   nome: z.string().min(1),
   slogan: z.string().optional(),
   endereco: z.string().optional(),

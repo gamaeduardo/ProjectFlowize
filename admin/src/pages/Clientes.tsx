@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeloStatus from '../components/SeloStatus';
 import { listarClientes, publicar, ultimaPublicacao } from '../lib/db';
+import { prazoCurto } from '../lib/datas';
 import { dataHora, money } from '../lib/format';
 import { SITE_URL } from '../lib/site';
 import type { Cliente, EventoPublicacao } from '../lib/types';
@@ -12,7 +13,7 @@ export default function Clientes() {
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
   const [busca, setBusca] = useState('');
-  const [filtro, setFiltro] = useState<'todos' | 'ativo' | 'teste' | 'inativo'>('todos');
+  const [filtro, setFiltro] = useState<'todos' | 'ativo' | 'teste' | 'dev' | 'inativo'>('todos');
   const [publicando, setPublicando] = useState(false);
   const [ultima, setUltima] = useState<EventoPublicacao | null>(null);
 
@@ -115,6 +116,7 @@ export default function Clientes() {
               <option value="todos">Todos os status</option>
               <option value="ativo">Ativos</option>
               <option value="teste">Em teste</option>
+              <option value="dev">Exemplos</option>
               <option value="inativo">Inativos</option>
             </select>
           </div>
@@ -155,7 +157,10 @@ export default function Clientes() {
                       {cliente.pacote === 'completo' ? 'Completo' : 'Simples'}
                     </td>
                     <td data-rotulo="Status">
-                      <SeloStatus status={cliente.status} />
+                      <SeloStatus status={cliente.status} manutencao={cliente.manutencao} />
+                      {cliente.status === 'teste' && cliente.teste_ate && (
+                        <span className="teste-dias">{prazoCurto(cliente.teste_ate)}</span>
+                      )}
                     </td>
                     <td data-rotulo="Mensalidade">{money(cliente.valor_mensal)}</td>
                     <td data-rotulo="Pago até">

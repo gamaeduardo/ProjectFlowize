@@ -455,6 +455,12 @@ textarea {
   background: currentColor;
 }
 
+.selos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .selo-ativo {
   background: #e4f6ec;
   color: var(--verde);
@@ -468,6 +474,91 @@ textarea {
 .selo-inativo {
   background: #fbeaea;
   color: var(--vermelho);
+}
+
+.selo-dev {
+  background: #ecebf3;
+  color: #5b5a6b;
+}
+
+.selo-manutencao {
+  background: #f3e8fb;
+  color: #7b3fa8;
+}
+
+.teste-dias {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--mudo);
+}
+
+.teste-dias.urgente {
+  color: var(--amarelo);
+  font-weight: 600;
+}
+
+.teste-dias.vencido {
+  color: var(--vermelho);
+  font-weight: 600;
+}
+
+/* Teste ------------------------------------------------------------------ */
+.teste-resultado {
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.teste-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.teste-topo h2 {
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+}
+
+.teste-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.mini-grafico {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 72px;
+  margin: 14px 0 6px;
+}
+
+.mini-barra {
+  flex: 1;
+  min-width: 4px;
+  border-radius: 3px 3px 0 0;
+  background: #cfcde0;
+}
+
+.mini-barra:hover {
+  background: #111;
+}
+
+.interruptor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  font-weight: 500;
+}
+
+.interruptor input {
+  width: auto;
 }
 
 .selo-neutro::before {

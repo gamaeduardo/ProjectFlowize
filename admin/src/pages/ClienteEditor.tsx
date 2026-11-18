@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import CardapioEditor from '../components/CardapioEditor';
+import ResultadoTeste from '../components/ResultadoTeste';
 import SeloStatus from '../components/SeloStatus';
 import {
   excluirCliente,
+  listarVisitas,
   marcarLeadConvertido,
   obterCliente,
   publicar,
+  registrarPagamento,
   salvarCliente,
 } from '../lib/db';
-import { dataHora, numero, slugify } from '../lib/format';
+import { hojeISO, somarDias } from '../lib/datas';
+import { dataHora, money, numero, slugify } from '../lib/format';
 import { menuConfigSchema } from '../lib/schema';
 import { SITE_HOST } from '../lib/site';
-import type { Cliente, ClienteEntrada, Lead, Pacote, Status } from '../lib/types';
+import type { Cliente, ClienteEntrada, Lead, Pacote, Status, Visita } from '../lib/types';
 
 type Aba = 'dados' | 'cardapio' | 'financeiro';
 
@@ -32,6 +36,8 @@ function vazio(): ClienteEntrada {
     slogan: null,
     pacote: 'simples',
     status: 'teste',
+    teste_ate: somarDias(hojeISO(), 15),
+    manutencao: false,
     whatsapp: '',
     instagram: null,
     endereco: null,
@@ -95,6 +101,12 @@ export default function ClienteEditor() {
   const [salvando, setSalvando] = useState(false);
   const [publicando, setPublicando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
+  const [visitas, setVisitas] = useState<Visita[]>([]);
+  const [modalCliente, setModalCliente] = useState(false);
+  const [convPacote, setConvPacote] = useState<Pacote>('completo');
+  const [convInstalacao, setConvInstalacao] = useState('198');
+  const [convMensalidade, setConvMensalidade] = useState('59');
+  const [convPagoEm, setConvPagoEm] = useState(hojeISO());
 
   useEffect(() => {
     if (novo || !id) return;
@@ -115,6 +127,16 @@ export default function ClienteEditor() {
       })
       .finally(() => {
         if (ativo) setCarregando(false);
+      });
+
+    // O resumo do teste depende do contador próprio; se a migration ainda não
+    // rodou, o cartão fica zerado em vez de quebrar o perfil.
+    listarVisitas(30)
+      .then((todas) => {
+        if (ativo) setVisitas(todas.filter((visita) => visita.client_id === id));
+      })
+      .catch(() => {
+        /* sem contador, sem gráfico */
       });
 
     return () => {
@@ -148,6 +170,8 @@ export default function ClienteEditor() {
     const validacao = menuConfigSchema.safeParse({
       pacote: dados.pacote,
       status: dados.status,
+      teste_ate: dados.teste_ate || undefined,
+      manutencao: dados.manutencao,
       nome: dados.nome.trim(),
       slogan: dados.slogan?.trim() || undefined,
       endereco: dados.endereco?.trim() || undefined,
@@ -191,6 +215,79 @@ export default function ClienteEditor() {
         }
         navegar(`/clientes/${salvo.id}`, { replace: true });
       }
+    } catch (e) {
+      setErro((e as Error).message);
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  /** Aplica uma mudança e persiste na hora (ações do teste). */
+  async function aplicar(mudanca: Partial<ClienteEntrada>, mensagem: string) {
+    if (!dados || !clienteId) {
+      setErro('Salve o cliente antes de usar esta ação.');
+      return;
+    }
+
+    const proximo = { ...dados, ...mudanca };
+    setErro('');
+    setSalvando(true);
+
+    try {
+      const salvo = await salvarCliente({
+        ...proximo,
+        slug: proximo.slug.trim().toLowerCase(),
+        id: clienteId,
+      });
+      setDados(deCliente(salvo));
+      setSujo(false);
+      setAviso(mensagem);
+    } catch (e) {
+      setErro((e as Error).message);
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  /** Fecha o ciclo do teste: vira cliente, registra instalação + 1ª mensalidade. */
+  async function tornarCliente() {
+    if (!dados || !clienteId) return;
+
+    const mensalidade = Number(convMensalidade) || 59;
+    const instalacao = Number(convInstalacao) || (convPacote === 'completo' ? 198 : 147);
+    const pagoEm = convPagoEm;
+    const novoPaidUntil = somarDias(pagoEm, 30);
+
+    setErro('');
+    setSalvando(true);
+
+    try {
+      const salvo = await salvarCliente({
+        ...dados,
+        slug: dados.slug.trim().toLowerCase(),
+        id: clienteId,
+        status: 'ativo',
+        pacote: convPacote,
+        valor_mensal: mensalidade,
+      });
+
+      await registrarPagamento({
+        cliente: salvo,
+        valor: instalacao + mensalidade,
+        pagoEm,
+        referencia: 'Instalação + 1ª mensalidade',
+        novoPaidUntil,
+      });
+
+      const atualizado = await obterCliente(clienteId);
+      if (atualizado) setDados(deCliente(atualizado));
+      setSujo(false);
+      setModalCliente(false);
+      setAviso(
+        `Cliente ativado. ${money(instalacao)} de instalação + ${money(
+          mensalidade,
+        )} da 1ª mensalidade registrados.`,
+      );
     } catch (e) {
       setErro((e as Error).message);
     } finally {
@@ -249,7 +346,7 @@ export default function ClienteEditor() {
           </Link>
           <h1 style={{ marginTop: 6 }}>{novo ? 'Novo cliente' : dados.nome || 'Cliente'}</h1>
           <div style={{ marginTop: 6, display: 'flex', gap: 8, alignItems: 'center' }}>
-            <SeloStatus status={dados.status} />
+            <SeloStatus status={dados.status} manutencao={dados.manutencao} />
             <span className="cliente-slug">/{dados.slug || 'sem-link'}</span>
           </div>
         </div>
@@ -318,6 +415,38 @@ export default function ClienteEditor() {
 
       {aba === 'dados' && (
         <div className="cartao">
+          {(dados.status === 'teste' || dados.teste_ate) && (
+            <>
+              <ResultadoTeste nome={dados.nome || 'Tester'} testeAte={dados.teste_ate} visitas={visitas} />
+              <div className="teste-acoes">
+                <button
+                  className="btn btn-primario"
+                  type="button"
+                  onClick={() => setModalCliente(true)}
+                  disabled={!clienteId || salvando}
+                >
+                  Tornar cliente
+                </button>
+                <button
+                  className="btn btn-contorno"
+                  type="button"
+                  onClick={() => aplicar({ manutencao: true }, 'Manutenção ativada.')}
+                  disabled={!clienteId || salvando || dados.manutencao}
+                >
+                  Ativar manutenção
+                </button>
+                <button
+                  className="btn btn-fantasma"
+                  type="button"
+                  onClick={() => aplicar({ status: 'inativo' }, 'Cardápio desativado.')}
+                  disabled={!clienteId || salvando || dados.status === 'inativo'}
+                >
+                  Desativar
+                </button>
+              </div>
+            </>
+          )}
+
           <div className="grade">
             <div className="campo">
               <label htmlFor="nome">Nome do negócio</label>
@@ -377,11 +506,40 @@ export default function ClienteEditor() {
                 value={dados.status}
                 onChange={(e) => atualizar({ status: e.target.value as Status })}
               >
-                <option value="teste">Teste (noindex, fora do sitemap)</option>
+                <option value="dev">Exemplo (interno, noindex)</option>
+                <option value="teste">Teste (noindex, com prazo)</option>
                 <option value="ativo">Ativo (indexável)</option>
                 <option value="inativo">Inativo (cardápio indisponível)</option>
               </select>
             </div>
+
+            {dados.status === 'teste' && (
+              <div className="campo">
+                <label htmlFor="teste-ate">Fim do teste</label>
+                <input
+                  id="teste-ate"
+                  type="date"
+                  value={dados.teste_ate ?? ''}
+                  onChange={(e) => atualizar({ teste_ate: e.target.value || null })}
+                />
+                <small>15 dias + 7 de tolerância. Depois cai na página de manutenção.</small>
+              </div>
+            )}
+
+            {dados.status !== 'dev' && (
+              <div className="campo">
+                <label htmlFor="manutencao">Manutenção</label>
+                <label className="interruptor">
+                  <input
+                    id="manutencao"
+                    type="checkbox"
+                    checked={dados.manutencao}
+                    onChange={(e) => atualizar({ manutencao: e.target.checked })}
+                  />
+                  <span>Mostrar “estamos em manutenção”</span>
+                </label>
+              </div>
+            )}
 
             <div className="campo">
               <label htmlFor="whatsapp">WhatsApp (só números, com DDI)</label>
@@ -634,6 +792,104 @@ export default function ClienteEditor() {
             </div>
           )}
         </>
+      )}
+
+      {modalCliente && (
+        <div className="modal-fundo" role="presentation" onClick={() => setModalCliente(false)}>
+          <form
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-tornar"
+            onClick={(evento) => evento.stopPropagation()}
+            onSubmit={(evento) => {
+              evento.preventDefault();
+              tornarCliente();
+            }}
+          >
+            <h2 id="titulo-tornar">Tornar cliente</h2>
+            <p className="cliente-slug">
+              {dados.nome}
+              {dados.teste_ate
+                ? ` · teste até ${new Date(`${dados.teste_ate}T12:00:00`).toLocaleDateString('pt-BR')}`
+                : ''}
+            </p>
+
+            <div className="grade">
+              <div className="campo">
+                <label htmlFor="conv-pacote">Pacote final</label>
+                <select
+                  id="conv-pacote"
+                  value={convPacote}
+                  onChange={(evento) => {
+                    const pacote = evento.target.value as Pacote;
+                    setConvPacote(pacote);
+                    setConvInstalacao(pacote === 'completo' ? '198' : '147');
+                  }}
+                >
+                  <option value="completo">Completo</option>
+                  <option value="simples">Simples</option>
+                </select>
+              </div>
+
+              <div className="campo">
+                <label htmlFor="conv-instalacao">Instalação (R$)</label>
+                <input
+                  id="conv-instalacao"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={convInstalacao}
+                  onChange={(evento) => setConvInstalacao(evento.target.value)}
+                />
+              </div>
+
+              <div className="campo">
+                <label htmlFor="conv-mensalidade">Mensalidade (R$)</label>
+                <input
+                  id="conv-mensalidade"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={convMensalidade}
+                  onChange={(evento) => setConvMensalidade(evento.target.value)}
+                />
+              </div>
+
+              <div className="campo">
+                <label htmlFor="conv-pago">Pago em</label>
+                <input
+                  id="conv-pago"
+                  type="date"
+                  value={convPagoEm}
+                  onChange={(evento) => setConvPagoEm(evento.target.value)}
+                />
+              </div>
+
+              <div className="campo largura-total">
+                <small>
+                  Total agora: {money(Number(convInstalacao) + Number(convMensalidade))} · próximo
+                  vencimento{' '}
+                  {new Date(`${somarDias(convPagoEm, 30)}T12:00:00`).toLocaleDateString('pt-BR')}
+                </small>
+              </div>
+            </div>
+
+            <div className="modal-acoes">
+              <button
+                className="btn btn-fantasma"
+                type="button"
+                onClick={() => setModalCliente(false)}
+                disabled={salvando}
+              >
+                Cancelar
+              </button>
+              <button className="btn btn-primario" type="submit" disabled={salvando}>
+                {salvando ? 'Ativando…' : 'Ativar cliente'}
+              </button>
+            </div>
+          </form>
+        </div>
       )}
 
       <div className="rodape-editor">

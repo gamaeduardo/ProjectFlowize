@@ -7,7 +7,11 @@ import Calculadora from '../components/landing/Calculadora.astro';
 import { getClientes } from '../lib/clients';
 import { site, siteUrl, waLink } from '../lib/site';
 
-const exemplos = (await getClientes()).filter(({ cfg }) => cfg.status !== 'inativo');
+// A vitrine mostra clientes e exemplos internos. Testes em negociação e
+// cardápios desligados ficam fora.
+const exemplos = (await getClientes()).filter(
+  ({ cfg }) => cfg.status === 'ativo' || cfg.status === 'dev',
+);
 
 const faixa = [
   'Sem comissão por pedido',

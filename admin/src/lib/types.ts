@@ -5,7 +5,7 @@ import type { Categoria } from './schema';
 
 export type { MenuConfig, Item, Categoria, Arte } from './schema';
 
-export type Status = 'teste' | 'ativo' | 'inativo';
+export type Status = 'dev' | 'teste' | 'ativo' | 'inativo';
 export type Pacote = 'simples' | 'completo';
 
 /** Linha da tabela `clients` como o painel usa. */
@@ -16,6 +16,10 @@ export type Cliente = {
   slogan: string | null;
   pacote: Pacote;
   status: Status;
+  /** Fim do teste (AAAA-MM-DD). Preservado depois da conversão. */
+  teste_ate: string | null;
+  /** Pausa o cardápio sem mudar o status nem parar a cobrança. */
+  manutencao: boolean;
   whatsapp: string;
   instagram: string | null;
   endereco: string | null;
@@ -65,6 +69,8 @@ export type Visita = {
   client_id: string;
   dia: string;
   visitas: number;
+  pedidos_iniciados: number;
+  pedidos_enviados: number;
 };
 
 export type EtapaLead = 'novo' | 'contatado' | 'negociando' | 'cliente' | 'perdido';

@@ -43,7 +43,8 @@ export default function Analytics() {
     Promise.all([listarClientes(), listarVisitas(PERIODO)])
       .then(([listaClientes, listaVisitas]) => {
         if (!ativo) return;
-        setClientes(listaClientes);
+        // Exemplos internos não entram no gráfico geral.
+        setClientes(listaClientes.filter((cliente) => cliente.status !== 'dev'));
         setVisitas(listaVisitas);
       })
       .catch((e: Error) => {

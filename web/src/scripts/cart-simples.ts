@@ -1,5 +1,5 @@
 import { esc, estaAberto, money } from '../lib/format';
-import { track } from '../lib/track';
+import { registrarPedido, track } from '../lib/track';
 
 type Dados = {
   pacote: 'simples';
@@ -34,6 +34,7 @@ export function iniciarSimples() {
   const carrinho: Record<number, number> = {};
   const form = $('#form') as HTMLFormElement;
   const dlg = $('#dlg') as HTMLDialogElement;
+  let pedidoIniciado = false;
 
   const ids = () =>
     Object.keys(carrinho)
@@ -110,6 +111,12 @@ export function iniciarSimples() {
   $('#ver')?.addEventListener('click', () => {
     render();
     dlg.showModal();
+
+    if (!pedidoIniciado && ids().length > 0) {
+      pedidoIniciado = true;
+      track('Pedido iniciado');
+      registrarPedido(dados.slug, 'iniciado');
+    }
   });
   $('#voltar')?.addEventListener('click', () => dlg.close());
   form.addEventListener('change', render);
@@ -146,7 +153,8 @@ export function iniciarSimples() {
       .filter((linha, indice, lista) => linha !== '' || lista[indice - 1] !== '')
       .join('\n');
 
-    track('Pedido iniciado');
+    track('Pedido enviado');
+    registrarPedido(dados.slug, 'enviado');
     window.open(
       `https://wa.me/${dados.whatsapp}?text=${encodeURIComponent(mensagem)}`,
       '_blank',

@@ -51,6 +51,8 @@ function payload(entrada: ClienteEntrada) {
     slogan: entrada.slogan?.trim() || null,
     pacote: entrada.pacote,
     status: entrada.status,
+    teste_ate: entrada.teste_ate || null,
+    manutencao: entrada.manutencao,
     whatsapp: entrada.whatsapp.replace(/\D/g, ''),
     instagram: entrada.instagram?.trim().replace(/^@/, '') || null,
     endereco: entrada.endereco?.trim() || null,
@@ -334,7 +336,7 @@ export async function listarVisitas(dias = 60): Promise<Visita[]> {
   const desde = somarDias(hojeISO(), -(dias - 1));
   const { data, error } = await supabase
     .from('pageviews')
-    .select('client_id, dia, visitas')
+    .select('client_id, dia, visitas, pedidos_iniciados, pedidos_enviados')
     .gte('dia', desde)
     .order('dia', { ascending: true });
 

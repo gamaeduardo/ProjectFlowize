@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const urls = [
     `${site}/`,
     ...clientes
-      .filter(({ cfg }) => cfg.status === 'ativo')
+      .filter(({ cfg }) => cfg.status === 'ativo' && !cfg.manutencao)
       .map(({ slug }) => `${site}/${slug}`),
   ];
 

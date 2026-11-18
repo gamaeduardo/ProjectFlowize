@@ -13,7 +13,7 @@ type JsonCliente = {
   nome: string;
   slogan?: string;
   pacote: 'simples' | 'completo';
-  status: 'teste' | 'ativo' | 'inativo';
+  status: 'dev' | 'teste' | 'ativo' | 'inativo';
   whatsapp: string;
   instagram?: string;
   endereco?: string;
@@ -34,6 +34,8 @@ function montar(slug: string, dados: JsonCliente): Cliente {
     slogan: dados.slogan ?? null,
     pacote: dados.pacote,
     status: dados.status,
+    teste_ate: null,
+    manutencao: false,
     whatsapp: dados.whatsapp,
     instagram: dados.instagram ?? null,
     endereco: dados.endereco ?? null,
@@ -77,7 +79,25 @@ export function semearDemo(): Cliente[] {
   joao.dia_vencimento = 5;
   joao.paid_until = iso(daquiVinteDias); // a vencer
 
-  return [ana, joao];
+  // Tester em negociação, para a aba Testes ter o que mostrar no modo demo.
+  const teste = montar('acai-da-praca', {
+    nome: 'Açaí da Praça',
+    pacote: 'simples',
+    status: 'teste',
+    whatsapp: '5511944443333',
+    categorias: [
+      {
+        nome: 'Açaí',
+        itens: [
+          { nome: 'Açaí 300 ml', desc: 'Com banana e granola', preco: 14 },
+          { nome: 'Açaí 500 ml', desc: 'Com morango e leite em pó', preco: 19 },
+        ],
+      },
+    ],
+  } as unknown as JsonCliente);
+  teste.teste_ate = iso(new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + 9));
+
+  return [ana, joao, teste];
 }
 
 export function lerDemo(): Cliente[] {
@@ -171,7 +191,17 @@ export function lerVisitasDemo(dias = 60): Visita[] {
       const fimDeSemana = data.getDay() === 0 || data.getDay() === 6 ? 1.5 : 1;
       const visitas = Math.round(base * fimDeSemana * (0.55 + ruido(cliente.slug, dia)));
 
-      if (visitas > 0) lista.push({ client_id: cliente.id, dia, visitas });
+      if (visitas > 0) {
+        const iniciados = Math.round(visitas * (0.06 + ruido(cliente.slug + ':i', dia) * 0.08));
+        const enviados = Math.round(iniciados * (0.55 + ruido(cliente.slug + ':e', dia) * 0.35));
+        lista.push({
+          client_id: cliente.id,
+          dia,
+          visitas,
+          pedidos_iniciados: iniciados,
+          pedidos_enviados: enviados,
+        });
+      }
     }
   }
 
