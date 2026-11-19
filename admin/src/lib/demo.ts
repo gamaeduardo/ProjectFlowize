@@ -1,5 +1,9 @@
+import chapa from '../../../web/src/data/clientes/chapa-burger.json';
+import forno from '../../../web/src/data/clientes/forno-da-vila.json';
 import lanchonete from '../../../web/src/data/clientes/lanchonete-da-ana.json';
+import padoca from '../../../web/src/data/clientes/pao-da-vila.json';
 import pizzaria from '../../../web/src/data/clientes/pizzaria-do-joao.json';
+import tacos from '../../../web/src/data/clientes/tacos-del-fuego.json';
 import { hojeISO, paraISO, somarDias } from './datas';
 import type { Cliente, Lead, Pagamento, Visita } from './types';
 
@@ -12,6 +16,8 @@ const CHAVE = 'flowize:demo:clientes:v1';
 type JsonCliente = {
   nome: string;
   slogan?: string;
+  logo?: string;
+  molde?: string;
   pacote: 'simples' | 'completo';
   status: 'dev' | 'teste' | 'ativo' | 'inativo';
   whatsapp: string;
@@ -36,6 +42,8 @@ function montar(slug: string, dados: JsonCliente): Cliente {
     status: dados.status,
     teste_ate: null,
     manutencao: false,
+    logo: dados.logo ?? null,
+    molde: dados.molde ?? null,
     whatsapp: dados.whatsapp,
     instagram: dados.instagram ?? null,
     endereco: dados.endereco ?? null,
@@ -97,7 +105,15 @@ export function semearDemo(): Cliente[] {
   } as unknown as JsonCliente);
   teste.teste_ate = iso(new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + 9));
 
-  return [ana, joao, teste];
+  // Exemplos dos moldes do Lote A, para testar tema, arte e estrutura no painel.
+  const exemplos = [
+    montar('chapa-burger', chapa as unknown as JsonCliente),
+    montar('forno-da-vila', forno as unknown as JsonCliente),
+    montar('tacos-del-fuego', tacos as unknown as JsonCliente),
+    montar('pao-da-vila', padoca as unknown as JsonCliente),
+  ];
+
+  return [ana, joao, teste, ...exemplos];
 }
 
 export function lerDemo(): Cliente[] {

@@ -1,0 +1,101 @@
+---
+import { safeJson } from '../../../lib/format';
+import type { ItemPedido } from '../../../lib/menu';
+import type { MenuConfig } from '../../../lib/schema';
+
+interface Props {
+  cfg: MenuConfig;
+  slug: string;
+  itens: ItemPedido[];
+  pagamentos: string[];
+  taxa: number;
+}
+
+const { cfg, slug, itens, pagamentos, taxa } = Astro.props;
+---
+
+<div class="carrinho carrinho--simples">
+<div class="barra" id="barra">
+  <button class="btn" id="ver"><span id="qtdTxt"></span><span id="subTxt"></span></button>
+</div>
+
+<dialog id="dlg">
+  <form class="sheet" id="form" method="dialog">
+    <h2>Seu pedido</h2>
+    <div id="lista"></div>
+    <fieldset aria-label="Entrega ou retirada">
+      <label><input type="radio" name="modo" value="Entrega" checked />Entrega</label>
+      <label><input type="radio" name="modo" value="Retirada" />Retirada</label>
+    </fieldset>
+    <label class="campo">Nome<input name="nome" required autocomplete="name" /></label>
+    <label class="campo" id="endBox"
+      >Endereço de entrega<input
+        name="end"
+        autocomplete="street-address"
+        placeholder="Rua, número, bairro"
+      /></label
+    >
+    <label class="campo"
+      >Pagamento<select name="pag">
+        {pagamentos.map((pagamento) => <option>{pagamento}</option>)}
+      </select></label
+    >
+    <label class="campo"
+      >Observações<textarea name="obs" rows="2" placeholder="Ex.: sem cebola"></textarea></label
+    >
+    <div style="margin-top:14px">
+      <div class="tot"><span>Subtotal</span><span id="tSub"></span></div>
+      <div class="tot" id="tEntBox"><span>Entrega</span><span id="tEnt"></span></div>
+      <div class="tot f"><span>Total</span><span id="tTot"></span></div>
+    </div>
+    <button class="btn" type="submit" style="margin-top:14px;justify-content:center"
+      >Enviar pedido no WhatsApp</button
+    >
+    <button class="fechar" type="button" id="voltar">Continuar escolhendo</button>
+  </form>
+</dialog>
+</div>
+
+<script
+  is:inline
+  type="application/json"
+  id="menu-data"
+  set:html={safeJson({
+    pacote: 'simples',
+    slug,
+    nome: cfg.nome,
+    whatsapp: cfg.whatsapp,
+    taxa,
+    horario: cfg.horario ?? null,
+    pagamentos,
+    itens,
+  })}
+/>
+
+<script>
+  import { iniciarSimples } from '../../../scripts/cart-simples';
+  iniciarSimples();
+</script>
+
+<style is:global>
+  .carrinho--simples .barra{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--fundo);border-top:1px solid var(--linha);display:none;z-index:6}
+  .carrinho--simples .barra.on{display:block}
+  .carrinho--simples .btn{width:100%;border:0;border-radius:12px;padding:15px 18px;background:var(--destaque);color:var(--textoDestaque);font-weight:600;display:flex;justify-content:space-between;align-items:center;max-width:640px;margin:0 auto;font:inherit;cursor:pointer}
+  .carrinho--simples dialog{border:0;padding:0;width:min(100%,560px);max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--fundo);color:var(--texto)}
+  .carrinho--simples dialog::backdrop{background:rgba(0,0,0,.5)}
+  .carrinho--simples .sheet{padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  .carrinho--simples .sheet h2{margin:0 0 8px;font-family:var(--fonte-titulo,"Bricolage Grotesque",sans-serif)}
+  .carrinho--simples .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha)}
+  .carrinho--simples .qtd{display:flex;align-items:center;gap:10px;flex:none}
+  .carrinho--simples .qtd button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--destaque);background:transparent;color:var(--destaque);font-weight:700;line-height:1;font:inherit;cursor:pointer}
+  .carrinho--simples .tot{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}
+  .carrinho--simples .tot.f{color:var(--texto);font-weight:700;font-size:1.15rem;padding-top:10px}
+  .carrinho--simples fieldset{border:0;padding:0;margin:14px 0 0;display:flex;gap:8px}
+  .carrinho--simples fieldset label{flex:1;text-align:center;padding:10px;border-radius:10px;background:var(--superficie);font-weight:500;cursor:pointer}
+  .carrinho--simples fieldset input{position:absolute;opacity:0}
+  .carrinho--simples fieldset label:has(input:checked){background:var(--destaque);color:var(--textoDestaque)}
+  .carrinho--simples fieldset label:has(input:focus-visible){outline:3px solid var(--destaque);outline-offset:2px}
+  .carrinho--simples .campo{display:block;margin-top:12px;font-weight:500;font-size:.92rem}
+  .carrinho--simples .campo input,.carrinho--simples .campo select,.carrinho--simples .campo textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1.5px solid var(--linha);border-radius:10px;font:inherit;background:var(--fundo);color:var(--texto)}
+  .carrinho--simples .fechar{background:none;border:0;color:var(--muted);padding:8px 0;margin-top:6px;width:100%;font:inherit;cursor:pointer}
+</style>

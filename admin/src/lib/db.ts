@@ -53,6 +53,8 @@ function payload(entrada: ClienteEntrada) {
     status: entrada.status,
     teste_ate: entrada.teste_ate || null,
     manutencao: entrada.manutencao,
+    logo: entrada.logo?.trim() || null,
+    molde: entrada.molde || null,
     whatsapp: entrada.whatsapp.replace(/\D/g, ''),
     instagram: entrada.instagram?.trim().replace(/^@/, '') || null,
     endereco: entrada.endereco?.trim() || null,

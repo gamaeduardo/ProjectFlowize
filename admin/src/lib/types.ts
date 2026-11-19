@@ -20,6 +20,10 @@ export type Cliente = {
   teste_ate: string | null;
   /** Pausa o cardápio sem mudar o status nem parar a cobrança. */
   manutencao: boolean;
+  /** Logo do cliente. Sem ela, o cardápio usa as iniciais. */
+  logo: string | null;
+  /** Molde escolhido (ver moldes.json). */
+  molde: string | null;
   whatsapp: string;
   instagram: string | null;
   endereco: string | null;

@@ -1,0 +1,380 @@
+[
+  {
+    "slug": "chapa",
+    "nome": "Chapa",
+    "nicho": "Hamburgueria",
+    "estrutura": "vitrine",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Grade de fotos grandes, clima urbano e destaque para combos.",
+    "cores": {
+      "destaque": "#ef5a2c",
+      "textoDestaque": "#fff8f2",
+      "capa": "#14100d",
+      "fundo": "#f7f1ea",
+      "texto": "#1d1512",
+      "superficie": "#efe3d6"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "18px",
+    "arte": {
+      "hero": "/moldes/chapa/hero.svg",
+      "pattern": "/moldes/chapa/pattern.svg",
+      "logo": "/moldes/chapa/logo.svg"
+    }
+  },
+  {
+    "slug": "forno",
+    "nome": "Forno",
+    "nicho": "Pizzaria",
+    "estrutura": "vitrine",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Fotos apetitosas, tipografia de casa italiana e clima de forno a lenha.",
+    "cores": {
+      "destaque": "#b5342b",
+      "textoDestaque": "#fff7ea",
+      "capa": "#2a1a12",
+      "fundo": "#fffaf0",
+      "texto": "#2a1a12",
+      "superficie": "#f6ead4"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "14px",
+    "arte": {
+      "hero": "/moldes/forno/hero.svg",
+      "pattern": "/moldes/forno/pattern.svg",
+      "logo": "/moldes/forno/logo.svg"
+    }
+  },
+  {
+    "slug": "brasa",
+    "nome": "Brasa",
+    "nicho": "Tacos e burritos",
+    "estrutura": "vitrine",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Fundo escuro, cor de fogo e cards que valorizam o recheio.",
+    "cores": {
+      "destaque": "#e0a02a",
+      "textoDestaque": "#1b1512",
+      "capa": "#171310",
+      "fundo": "#1b1512",
+      "texto": "#f7efe3",
+      "superficie": "#2a211b"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "20px",
+    "arte": {
+      "hero": "/moldes/brasa/hero.svg",
+      "pattern": "/moldes/brasa/pattern.svg",
+      "logo": "/moldes/brasa/logo.svg"
+    }
+  },
+  {
+    "slug": "confeitaria",
+    "nome": "Confeitaria",
+    "nicho": "Bolos e doces",
+    "estrutura": "revista",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Editorial doce, com fotos grandes e texto de vitrine.",
+    "cores": {
+      "destaque": "#c85a7a",
+      "textoDestaque": "#fff8f6",
+      "capa": "#3a2028",
+      "fundo": "#fff9f7",
+      "texto": "#3a2028",
+      "superficie": "#fbe9ee"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "22px",
+    "arte": {
+      "hero": "/moldes/confeitaria/hero.svg",
+      "pattern": "/moldes/confeitaria/pattern.svg",
+      "logo": "/moldes/confeitaria/logo.svg"
+    }
+  },
+  {
+    "slug": "restaurante",
+    "nome": "Restaurante",
+    "nicho": "Cozinha contemporânea",
+    "estrutura": "revista",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Menu editorial, sóbrio, com seções e descrições longas.",
+    "cores": {
+      "destaque": "#4f5d3a",
+      "textoDestaque": "#fbfaf3",
+      "capa": "#22281c",
+      "fundo": "#fbfaf3",
+      "texto": "#22281c",
+      "superficie": "#eceadb"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "6px",
+    "arte": {
+      "hero": "/moldes/restaurante/hero.svg",
+      "pattern": "/moldes/restaurante/pattern.svg",
+      "logo": "/moldes/restaurante/logo.svg"
+    }
+  },
+  {
+    "slug": "oriental",
+    "nome": "Oriental",
+    "nicho": "Sushi",
+    "estrutura": "revista",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Composição limpa, contraste de tinta e vermelho, peças em destaque.",
+    "cores": {
+      "destaque": "#c0392b",
+      "textoDestaque": "#fdf7f1",
+      "capa": "#1f2a2e",
+      "fundo": "#fdf7f1",
+      "texto": "#1f2a2e",
+      "superficie": "#efe6dc"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "4px",
+    "arte": {
+      "hero": "/moldes/oriental/hero.svg",
+      "pattern": "/moldes/oriental/pattern.svg",
+      "logo": "/moldes/oriental/logo.svg"
+    }
+  },
+  {
+    "slug": "lanche",
+    "nome": "Lanche",
+    "nicho": "Sanduíches",
+    "estrutura": "lista",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Lista rápida, com foto redonda e preço na linha.",
+    "cores": {
+      "destaque": "#e8a72c",
+      "textoDestaque": "#2b1c12",
+      "capa": "#2b1c12",
+      "fundo": "#fffaf0",
+      "texto": "#2b1c12",
+      "superficie": "#f7ead2"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "16px",
+    "arte": {
+      "hero": "/moldes/lanche/hero.svg",
+      "pattern": "/moldes/lanche/pattern.svg",
+      "logo": "/moldes/lanche/logo.svg"
+    }
+  },
+  {
+    "slug": "gelo",
+    "nome": "Gelo",
+    "nicho": "Açaí e sorvete",
+    "estrutura": "lista",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Cores frias, montagem por tamanho e complementos.",
+    "cores": {
+      "destaque": "#6b3fa0",
+      "textoDestaque": "#fdf8ff",
+      "capa": "#2b1b3d",
+      "fundo": "#fdf8ff",
+      "texto": "#2b1b3d",
+      "superficie": "#efe4f7"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "24px",
+    "arte": {
+      "hero": "/moldes/gelo/hero.svg",
+      "pattern": "/moldes/gelo/pattern.svg",
+      "logo": "/moldes/gelo/logo.svg"
+    }
+  },
+  {
+    "slug": "padoca",
+    "nome": "Padoca",
+    "nicho": "Padaria",
+    "estrutura": "lista",
+    "pacote": "simples",
+    "pronto": true,
+    "descricao": "Aconchegante, direto e leve: bom para quem vende no balcão.",
+    "cores": {
+      "destaque": "#8a4b2a",
+      "textoDestaque": "#fff8ef",
+      "capa": "#2b1c12",
+      "fundo": "#fffaf2",
+      "texto": "#2b1c12",
+      "superficie": "#f6ead9"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "14px",
+    "arte": {
+      "hero": "/moldes/padoca/hero.svg",
+      "pattern": "/moldes/padoca/pattern.svg",
+      "logo": "/moldes/padoca/logo.svg"
+    }
+  },
+  {
+    "slug": "marmita",
+    "nome": "Marmita",
+    "nicho": "Almoço executivo",
+    "estrutura": "lista",
+    "pacote": "simples",
+    "pronto": false,
+    "descricao": "Lista objetiva, com o prato do dia e os tamanhos.",
+    "cores": {
+      "destaque": "#2f7d4f",
+      "textoDestaque": "#f7fbf6",
+      "capa": "#1d3024",
+      "fundo": "#f7fbf6",
+      "texto": "#1d3024",
+      "superficie": "#e6f0e6"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "12px",
+    "arte": {
+      "hero": "/moldes/marmita/hero.svg",
+      "pattern": "/moldes/marmita/pattern.svg",
+      "logo": "/moldes/marmita/logo.svg"
+    }
+  },
+  {
+    "slug": "copao",
+    "nome": "Copão",
+    "nicho": "Bebidas",
+    "estrutura": "balcao",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Balcão rápido, com sabores, gelo e complementos.",
+    "cores": {
+      "destaque": "#1f5f8b",
+      "textoDestaque": "#f4fbff",
+      "capa": "#122a3a",
+      "fundo": "#f4fbff",
+      "texto": "#122a3a",
+      "superficie": "#e1eff7"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "18px",
+    "arte": {
+      "hero": "/moldes/copao/hero.svg",
+      "pattern": "/moldes/copao/pattern.svg",
+      "logo": "/moldes/copao/logo.svg"
+    }
+  },
+  {
+    "slug": "cafe",
+    "nome": "Café",
+    "nicho": "Cafeteria",
+    "estrutura": "balcao",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Menu de balcão com grãos, métodos e acompanhamentos.",
+    "cores": {
+      "destaque": "#6f4a2f",
+      "textoDestaque": "#fffaf3",
+      "capa": "#241a13",
+      "fundo": "#fffaf3",
+      "texto": "#241a13",
+      "superficie": "#f2e7d8"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "10px",
+    "arte": {
+      "hero": "/moldes/cafe/hero.svg",
+      "pattern": "/moldes/cafe/pattern.svg",
+      "logo": "/moldes/cafe/logo.svg"
+    }
+  },
+  {
+    "slug": "boteco",
+    "nome": "Boteco",
+    "nicho": "Petiscos e cerveja",
+    "estrutura": "balcao",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Clima de mesa de bar, porções e bebidas geladas.",
+    "cores": {
+      "destaque": "#d99a2b",
+      "textoDestaque": "#1d1710",
+      "capa": "#1d1710",
+      "fundo": "#fbf5e9",
+      "texto": "#1d1710",
+      "superficie": "#f1e4cc"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "12px",
+    "arte": {
+      "hero": "/moldes/boteco/hero.svg",
+      "pattern": "/moldes/boteco/pattern.svg",
+      "logo": "/moldes/boteco/logo.svg"
+    }
+  },
+  {
+    "slug": "verde",
+    "nome": "Verde",
+    "nicho": "Saudável e vegano",
+    "estrutura": "balcao",
+    "pacote": "completo",
+    "pronto": false,
+    "descricao": "Leve, claro e com ingredientes em primeiro plano.",
+    "cores": {
+      "destaque": "#2f7d4f",
+      "textoDestaque": "#f7fbf6",
+      "capa": "#1d3024",
+      "fundo": "#fbfdf9",
+      "texto": "#1d3024",
+      "superficie": "#e8f2e6"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "20px",
+    "arte": {
+      "hero": "/moldes/verde/hero.svg",
+      "pattern": "/moldes/verde/pattern.svg",
+      "logo": "/moldes/verde/logo.svg"
+    }
+  }
+]

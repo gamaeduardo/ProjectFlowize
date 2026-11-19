@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import CardapioEditor from '../components/CardapioEditor';
 import ResultadoTeste from '../components/ResultadoTeste';
 import SeloStatus from '../components/SeloStatus';
 import {
+  enviarFoto,
   excluirCliente,
   listarVisitas,
   marcarLeadConvertido,
@@ -14,6 +15,7 @@ import {
 } from '../lib/db';
 import { hojeISO, somarDias } from '../lib/datas';
 import { dataHora, money, numero, slugify } from '../lib/format';
+import { moldesDoPacote } from '../lib/moldes';
 import { menuConfigSchema } from '../lib/schema';
 import { SITE_HOST } from '../lib/site';
 import type { Cliente, ClienteEntrada, Lead, Pacote, Status, Visita } from '../lib/types';
@@ -38,6 +40,8 @@ function vazio(): ClienteEntrada {
     status: 'teste',
     teste_ate: somarDias(hojeISO(), 15),
     manutencao: false,
+    logo: null,
+    molde: null,
     whatsapp: '',
     instagram: null,
     endereco: null,
@@ -102,6 +106,7 @@ export default function ClienteEditor() {
   const [publicando, setPublicando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
   const [visitas, setVisitas] = useState<Visita[]>([]);
+  const [logoEnviando, setLogoEnviando] = useState(false);
   const [modalCliente, setModalCliente] = useState(false);
   const [convPacote, setConvPacote] = useState<Pacote>('completo');
   const [convInstalacao, setConvInstalacao] = useState('198');
@@ -167,13 +172,20 @@ export default function ClienteEditor() {
       return;
     }
 
+    // Teste roda sempre no Simples, mesmo que o registro tenha vindo de outro
+    // pacote. O molde acompanha o pacote efetivo.
+    const pacote = dados.status === 'teste' ? 'simples' : dados.pacote;
+    const molde = dados.status === 'teste' ? null : dados.molde;
+
     const validacao = menuConfigSchema.safeParse({
-      pacote: dados.pacote,
+      pacote,
       status: dados.status,
       teste_ate: dados.teste_ate || undefined,
       manutencao: dados.manutencao,
       nome: dados.nome.trim(),
       slogan: dados.slogan?.trim() || undefined,
+      logo: dados.logo?.trim() || undefined,
+      molde: molde || undefined,
       endereco: dados.endereco?.trim() || undefined,
       maps_url: dados.maps_url?.trim() || undefined,
       analytics_website_id: dados.analytics_website_id?.trim() || undefined,
@@ -199,7 +211,7 @@ export default function ClienteEditor() {
 
     setSalvando(true);
     try {
-      const salvo = await salvarCliente({ ...dados, slug, id: clienteId });
+      const salvo = await salvarCliente({ ...dados, slug, pacote, molde, id: clienteId });
       setDados(deCliente(salvo));
       setClienteId(salvo.id);
       setPublicadoEm(salvo.published_at);
@@ -230,6 +242,11 @@ export default function ClienteEditor() {
     }
 
     const proximo = { ...dados, ...mudanca };
+    // Qualquer mudança de status para teste também normaliza o pacote.
+    if (proximo.status === 'teste') {
+      proximo.pacote = 'simples';
+      proximo.molde = null;
+    }
     setErro('');
     setSalvando(true);
 
@@ -268,6 +285,8 @@ export default function ClienteEditor() {
         id: clienteId,
         status: 'ativo',
         pacote: convPacote,
+        // Molde de um pacote não vale no outro.
+        molde: convPacote === dados.pacote ? dados.molde : null,
         valor_mensal: mensalidade,
       });
 
@@ -322,6 +341,23 @@ export default function ClienteEditor() {
     }
   }
 
+  async function subirLogo(evento: ChangeEvent<HTMLInputElement>) {
+    const arquivo = evento.target.files?.[0];
+    evento.target.value = '';
+    if (!arquivo) return;
+
+    setErro('');
+    setLogoEnviando(true);
+    try {
+      const url = await enviarFoto(arquivo, dados?.slug || 'logo');
+      atualizar({ logo: url });
+    } catch (e) {
+      setErro((e as Error).message);
+    } finally {
+      setLogoEnviando(false);
+    }
+  }
+
   if (carregando) {
     return <p className="vazio">Carregando cliente…</p>;
   }
@@ -336,6 +372,10 @@ export default function ClienteEditor() {
       </>
     );
   }
+
+  // Teste roda sempre no Simples: o molde acompanha o pacote efetivo.
+  const pacoteMolde = dados.status === 'teste' ? 'simples' : dados.pacote;
+  const moldes = moldesDoPacote(pacoteMolde);
 
   return (
     <>
@@ -487,16 +527,69 @@ export default function ClienteEditor() {
               />
             </div>
 
+            <div className="campo largura-total">
+              <label htmlFor="logo">Logo</label>
+              <div className="foto-campo">
+                {dados.logo ? (
+                  <img className="foto-previa" src={dados.logo} alt="" />
+                ) : (
+                  <span className="foto-previa" aria-hidden="true" />
+                )}
+                <input
+                  id="logo"
+                  type="text"
+                  value={dados.logo ?? ''}
+                  placeholder="https://…"
+                  onChange={(e) => atualizar({ logo: e.target.value || null })}
+                />
+                <label className="btn btn-contorno btn-pequeno upload">
+                  {logoEnviando ? 'Enviando…' : 'Enviar'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={subirLogo}
+                    disabled={logoEnviando}
+                  />
+                </label>
+              </div>
+              <small>Sem logo, o cardápio usa as iniciais do nome.</small>
+            </div>
+
             <div className="campo">
               <label htmlFor="pacote">Pacote</label>
               <select
                 id="pacote"
                 value={dados.pacote}
-                onChange={(e) => atualizar({ pacote: e.target.value as Pacote })}
+                disabled={dados.status === 'teste'}
+                onChange={(e) =>
+                  atualizar({ pacote: e.target.value as Pacote, molde: null })
+                }
               >
                 <option value="simples">Simples</option>
                 <option value="completo">Completo</option>
               </select>
+              {dados.status === 'teste' && <small>Todo teste roda no Simples.</small>}
+            </div>
+
+            <div className="campo">
+              <label htmlFor="molde">Molde</label>
+              <select
+                id="molde"
+                value={dados.molde ?? ''}
+                onChange={(e) => atualizar({ molde: e.target.value || null })}
+              >
+                <option value="">Padrão do pacote</option>
+                {moldes.map((molde) => (
+                  <option key={molde.slug} value={molde.slug}>
+                    {molde.nome} · {molde.nicho}
+                  </option>
+                ))}
+              </select>
+              <small>
+                {dados.status === 'teste'
+                  ? 'O teste usa os moldes do Simples.'
+                  : 'Novos moldes entram a cada semana.'}
+              </small>
             </div>
 
             <div className="campo">
@@ -504,7 +597,14 @@ export default function ClienteEditor() {
               <select
                 id="status"
                 value={dados.status}
-                onChange={(e) => atualizar({ status: e.target.value as Status })}
+                onChange={(e) => {
+                  const status = e.target.value as Status;
+                  atualizar(
+                    status === 'teste'
+                      ? { status, pacote: 'simples', molde: null }
+                      : { status },
+                  );
+                }}
               >
                 <option value="dev">Exemplo (interno, noindex)</option>
                 <option value="teste">Teste (noindex, com prazo)</option>

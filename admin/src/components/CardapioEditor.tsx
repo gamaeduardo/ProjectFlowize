@@ -15,6 +15,9 @@ const TIPOS_ARTE = [
   { valor: 'doce', rotulo: 'Doce' },
   { valor: 'lata', rotulo: 'Lata' },
   { valor: 'copo', rotulo: 'Copo / vidro' },
+  { valor: 'burger', rotulo: 'Hambúrguer' },
+  { valor: 'taco', rotulo: 'Taco' },
+  { valor: 'pao', rotulo: 'Pão' },
 ];
 
 const ROTULOS_ETIQUETA: Record<string, string> = {
@@ -47,7 +50,7 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
   const mensagemLimite =
     pacote === 'simples'
       ? `O Simples comporta ${limite.itens} itens em ${limite.categorias} categorias. O Completo remove o limite.`
-      : 'Este cardápio atingiu o tamanho máximo do plano. Fale com o suporte para ampliar.';
+      : 'Este cardápio atingiu o tamanho máximo suportado. Fale com o suporte.';
 
   function alterarCategoria(indice: number, mudanca: Partial<Categoria>) {
     const proximas = copiar(categorias);

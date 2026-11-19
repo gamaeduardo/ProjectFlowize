@@ -1,0 +1,192 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "padoca",
+  "logo": "/moldes/padoca/logo.svg",
+  "nome": "Pão da Vila",
+  "slogan": "Padaria de bairro, forno ligado todo dia",
+  "endereco": "Rua das Flores, 12 · Vila Mariana, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "15–25 min",
+  "taxa": 4,
+  "horario": {
+    "abre": "06:00",
+    "fecha": "19:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Pães",
+      "itens": [
+        {
+          "nome": "Pão francês",
+          "desc": "Casca crocante, saído do forno a cada hora.",
+          "preco": 0.9,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#d99a55",
+              "#8a4b2a"
+            ],
+            "fundo": "#f6ead9"
+          }
+        },
+        {
+          "nome": "Pão de queijo",
+          "desc": "Mineiro, quentinho e puxa queijo.",
+          "opcoes": [
+            [
+              "Unidade",
+              4.5
+            ],
+            [
+              "6 unidades",
+              24
+            ]
+          ],
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#f1c04f",
+              "#b57a17"
+            ],
+            "fundo": "#f6ead9"
+          }
+        },
+        {
+          "nome": "Baguete artesanal",
+          "desc": "Fermentação lenta e casca fina.",
+          "preco": 12,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#e8c07a",
+              "#8a4b2a"
+            ],
+            "fundo": "#f6ead9"
+          }
+        },
+        {
+          "nome": "Broa de milho",
+          "esgotado": true,
+          "desc": "Receita da casa com erva-doce.",
+          "preco": 7,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#f1c04f",
+              "#c98438"
+            ],
+            "fundo": "#f6ead9"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Doces",
+      "itens": [
+        {
+          "nome": "Sonho de creme",
+          "desc": "Massa leve e creme de baunilha.",
+          "preco": 8,
+          "arte": {
+            "tipo": "doce",
+            "cores": [
+              "#fff6e0",
+              "#d99a55"
+            ],
+            "fundo": "#f6ead9"
+          }
+        },
+        {
+          "nome": "Torta de frango",
+          "desc": "Massa podre, recheio cremoso e crosta dourada.",
+          "opcoes": [
+            [
+              "Fatia",
+              11
+            ],
+            [
+              "Inteira",
+              58
+            ]
+          ],
+          "arte": {
+            "tipo": "doce",
+            "cores": [
+              "#e8c07a",
+              "#8a4b2a"
+            ],
+            "fundo": "#f6ead9"
+          }
+        },
+        {
+          "nome": "Café com leite",
+          "desc": "Coado na hora, do jeito de casa.",
+          "opcoes": [
+            [
+              "Pequeno",
+              5
+            ],
+            [
+              "Grande",
+              7
+            ]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#f6ead4",
+              "#6f4a2f"
+            ],
+            "fundo": "#f6ead9"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Suco de laranja",
+          "desc": "Feito na hora.",
+          "opcoes": [
+            [
+              "300ml",
+              8
+            ],
+            [
+              "500ml",
+              11
+            ]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#f1a02a",
+              "#fff6e0"
+            ],
+            "fundo": "#f6ead9"
+          }
+        },
+        {
+          "nome": "Refrigerante lata",
+          "desc": "Gelado.",
+          "preco": 6,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c8102e",
+              "#ffffff"
+            ],
+            "fundo": "#f6ead9"
+          }
+        }
+      ]
+    }
+  ]
+}

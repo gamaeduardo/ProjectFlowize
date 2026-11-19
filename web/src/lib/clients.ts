@@ -12,8 +12,9 @@ type LinhaCliente = {
   manutencao: boolean | null;
   whatsapp: string;
   instagram: string | null;
-  /** Ainda não é coluna no banco: chega quando a migration dos moldes rodar. */
+  /** Colunas criadas pela migration dos moldes. */
   logo: string | null;
+  molde: string | null;
   endereco: string | null;
   maps_url: string | null;
   analytics_website_id: string | null;
@@ -90,6 +91,7 @@ async function carregarDoSupabase(url: string, chave: string): Promise<Cliente[]
         nome: linha.nome,
         slogan: linha.slogan ?? undefined,
         logo: linha.logo ?? undefined,
+        molde: linha.molde ?? undefined,
         endereco: linha.endereco ?? undefined,
         maps_url: linha.maps_url ?? undefined,
         analytics_website_id: linha.analytics_website_id ?? undefined,

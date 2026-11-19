@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <g stroke="#b5342b" stroke-width="5" stroke-linecap="round">
+    <path d="M40 130V56"/>
+    <path d="M40 86c-12-6-18-16-18-28"/>
+    <path d="M40 86c12-6 18-16 18-28"/>
+    <path d="M40 110c-12-6-18-16-18-28"/>
+    <path d="M40 110c12-6 18-16 18-28"/>
+    <path d="M120 30v74"/>
+    <path d="M120 74c-12-6-18-16-18-28"/>
+    <path d="M120 74c12-6 18-16 18-28"/>
+    <path d="M120 98c-12-6-18-16-18-28"/>
+    <path d="M120 98c12-6 18-16 18-28"/>
+  </g>
+</svg>

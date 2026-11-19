@@ -1,0 +1,265 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "brasa",
+  "nome": "Tacos del Fuego",
+  "slogan": "Tortilha na chapa e molho picante",
+  "endereco": "Rua do Fogo, 210 · Pinheiros, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "20–30 min",
+  "taxa": 6,
+  "horario": {
+    "abre": "18:30",
+    "fecha": "00:30"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Tacos",
+      "itens": [
+        {
+          "nome": "Taco de Carne",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Carne desfiada, cebola roxa, coentro e molho de pimenta da casa.",
+          "ingredientes": [
+            "tortilha de milho",
+            "carne desfiada",
+            "cebola roxa",
+            "coentro",
+            "molho de pimenta"
+          ],
+          "porcao": "3 unidades",
+          "cor": "#2a211b",
+          "adicionais": [
+            {
+              "nome": "Guacamole",
+              "preco": 6
+            },
+            {
+              "nome": "Queijo",
+              "preco": 4
+            }
+          ],
+          "opcoes": [
+            [
+              "3 unidades",
+              32
+            ],
+            [
+              "6 unidades",
+              58
+            ]
+          ],
+          "arte": {
+            "tipo": "taco",
+            "cores": [
+              "#e0a02a",
+              "#5a3320"
+            ],
+            "fundo": "#2a211b"
+          }
+        },
+        {
+          "nome": "Taco de Frango",
+          "etiqueta": "picante",
+          "desc": "Frango grelhado, pico de gallo e molho chipotle.",
+          "ingredientes": [
+            "tortilha de milho",
+            "frango grelhado",
+            "pico de gallo",
+            "molho chipotle"
+          ],
+          "porcao": "3 unidades",
+          "cor": "#2a211b",
+          "opcoes": [
+            [
+              "3 unidades",
+              29
+            ],
+            [
+              "6 unidades",
+              52
+            ]
+          ],
+          "arte": {
+            "tipo": "taco",
+            "cores": [
+              "#e0a02a",
+              "#c0392b"
+            ],
+            "fundo": "#2a211b"
+          }
+        },
+        {
+          "nome": "Taco Vegano",
+          "etiqueta": "vegano",
+          "desc": "Cogumelos na chapa, feijão preto, abacate e limão.",
+          "ingredientes": [
+            "tortilha de milho",
+            "cogumelos",
+            "feijão preto",
+            "abacate",
+            "limão"
+          ],
+          "porcao": "3 unidades",
+          "cor": "#2a211b",
+          "opcoes": [
+            [
+              "3 unidades",
+              30
+            ]
+          ],
+          "arte": {
+            "tipo": "taco",
+            "cores": [
+              "#e0a02a",
+              "#4f8f3a"
+            ],
+            "fundo": "#2a211b"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Burritos",
+      "itens": [
+        {
+          "nome": "Burrito de Carne",
+          "destaque": 1,
+          "desc": "Arroz, feijão, carne, queijo e creme azedo enrolados na tortilha.",
+          "ingredientes": [
+            "tortilha de trigo",
+            "arroz",
+            "feijão",
+            "carne",
+            "queijo",
+            "creme azedo"
+          ],
+          "porcao": "1 pessoa",
+          "cor": "#2a211b",
+          "adicionais": [
+            {
+              "nome": "Guacamole",
+              "preco": 6
+            }
+          ],
+          "opcoes": [
+            [
+              "Inteiro",
+              36
+            ],
+            [
+              "Meio",
+              22
+            ]
+          ],
+          "arte": {
+            "tipo": "taco",
+            "cores": [
+              "#d99a55",
+              "#5a3320"
+            ],
+            "fundo": "#2a211b"
+          }
+        },
+        {
+          "nome": "Burrito de Queijo",
+          "etiqueta": "novo",
+          "desc": "Queijo derretido, feijão, milho e pimentão na tortilha tostada.",
+          "ingredientes": [
+            "tortilha de trigo",
+            "queijo",
+            "feijão",
+            "milho",
+            "pimentão"
+          ],
+          "porcao": "1 pessoa",
+          "cor": "#2a211b",
+          "opcoes": [
+            [
+              "Inteiro",
+              32
+            ]
+          ],
+          "arte": {
+            "tipo": "taco",
+            "cores": [
+              "#f1c04f",
+              "#e0a02a"
+            ],
+            "fundo": "#2a211b"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Extras e bebidas",
+      "itens": [
+        {
+          "nome": "Nachos com guacamole",
+          "desc": "Tortilhas crocantes e guacamole feita na hora.",
+          "porcao": "serve 2",
+          "opcoes": [
+            [
+              "Porção",
+              26
+            ]
+          ],
+          "arte": {
+            "tipo": "taco",
+            "cores": [
+              "#f1c04f",
+              "#4f8f3a"
+            ],
+            "fundo": "#2a211b"
+          }
+        },
+        {
+          "nome": "Água de horchata",
+          "desc": "Bebida gelada de arroz, canela e baunilha.",
+          "opcoes": [
+            [
+              "300ml",
+              12
+            ]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#f6ead4",
+              "#b57a17"
+            ],
+            "fundo": "#2a211b"
+          }
+        },
+        {
+          "nome": "Refrigerante mexicano",
+          "desc": "Garrafa 355ml, gelada.",
+          "opcoes": [
+            [
+              "Cola",
+              10
+            ],
+            [
+              "Limão",
+              10
+            ]
+          ],
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c8102e",
+              "#ffffff"
+            ],
+            "fundo": "#2a211b"
+          }
+        }
+      ]
+    }
+  ]
+}

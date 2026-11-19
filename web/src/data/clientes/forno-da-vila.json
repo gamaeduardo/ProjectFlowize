@@ -1,0 +1,251 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "forno",
+  "nome": "Forno da Vila",
+  "slogan": "Pizza de fermentação natural",
+  "endereco": "Rua das Palmeiras, 45 · Vila Madalena, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "40–50 min",
+  "taxa": 7,
+  "horario": {
+    "abre": "18:00",
+    "fecha": "23:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Pizzas",
+      "itens": [
+        {
+          "nome": "Margherita",
+          "destaque": 1,
+          "etiqueta": "classico",
+          "desc": "Molho de tomate San Marzano, mussarela de búfala, manjericão e azeite.",
+          "ingredientes": [
+            "molho San Marzano",
+            "mussarela de búfala",
+            "manjericão",
+            "azeite"
+          ],
+          "porcao": "8 fatias · serve 2",
+          "cor": "#f6dcc0",
+          "adicionais": [
+            {
+              "nome": "Borda de catupiry",
+              "preco": 9
+            },
+            {
+              "nome": "Búfala extra",
+              "preco": 8
+            }
+          ],
+          "opcoes": [
+            [
+              "Média",
+              42
+            ],
+            [
+              "Grande",
+              56
+            ]
+          ],
+          "arte": {
+            "tipo": "pizza",
+            "cores": [
+              "#d94a3a",
+              "#2f7d3b"
+            ],
+            "fundo": "#f6dcc0"
+          }
+        },
+        {
+          "nome": "Calabresa Artesanal",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Calabresa fatiada na hora, cebola roxa e orégano fresco.",
+          "ingredientes": [
+            "molho de tomate",
+            "mussarela",
+            "calabresa artesanal",
+            "cebola roxa",
+            "orégano"
+          ],
+          "porcao": "8 fatias · serve 2",
+          "cor": "#f3d9c4",
+          "adicionais": [
+            {
+              "nome": "Borda de catupiry",
+              "preco": 9
+            },
+            {
+              "nome": "Calabresa extra",
+              "preco": 10
+            }
+          ],
+          "opcoes": [
+            [
+              "Média",
+              45
+            ],
+            [
+              "Grande",
+              59
+            ]
+          ],
+          "arte": {
+            "tipo": "pizza",
+            "cores": [
+              "#b5342b",
+              "#e9e3d0"
+            ],
+            "fundo": "#f3d9c4"
+          }
+        },
+        {
+          "nome": "Pistache e Mel",
+          "etiqueta": "novo",
+          "desc": "Creme de pistache, mussarela de búfala, mel e flor de sal.",
+          "ingredientes": [
+            "creme de pistache",
+            "mussarela de búfala",
+            "mel",
+            "flor de sal"
+          ],
+          "porcao": "8 fatias · serve 2",
+          "cor": "#eef0d8",
+          "opcoes": [
+            [
+              "Grande",
+              68
+            ]
+          ],
+          "arte": {
+            "tipo": "pizza",
+            "cores": [
+              "#8fb339",
+              "#dbe8a6"
+            ],
+            "fundo": "#eef0d8"
+          }
+        },
+        {
+          "nome": "Quatro Queijos",
+          "esgotado": true,
+          "desc": "Mussarela, gorgonzola, parmesão e catupiry.",
+          "opcoes": [
+            [
+              "Média",
+              48
+            ],
+            [
+              "Grande",
+              62
+            ]
+          ],
+          "arte": {
+            "tipo": "pizza",
+            "cores": [
+              "#f1c04f",
+              "#e9e3d0"
+            ],
+            "fundo": "#f6e6c8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Para começar",
+      "itens": [
+        {
+          "nome": "Focaccia da casa",
+          "desc": "Assada no forno a lenha com alecrim e azeite.",
+          "porcao": "serve 2",
+          "opcoes": [
+            [
+              "Porção",
+              22
+            ]
+          ],
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#e8c07a",
+              "#b57a17"
+            ],
+            "fundo": "#f6dcc0"
+          }
+        },
+        {
+          "nome": "Burrata com tomate",
+          "etiqueta": "lowcal",
+          "desc": "Burrata cremosa, tomate confit e manjericão.",
+          "porcao": "serve 1",
+          "opcoes": [
+            [
+              "Porção",
+              32
+            ]
+          ],
+          "arte": {
+            "tipo": "doce",
+            "cores": [
+              "#fff6e0",
+              "#d94a3a"
+            ],
+            "fundo": "#f6e6c8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Vinho da casa",
+          "desc": "Tinto italiano, taça 150ml.",
+          "opcoes": [
+            [
+              "Taça",
+              24
+            ],
+            [
+              "Garrafa",
+              89
+            ]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#6b1f2a",
+              "#f6e6c8"
+            ],
+            "fundo": "#f3e2d4"
+          }
+        },
+        {
+          "nome": "Água com gás",
+          "desc": "Garrafa 500ml.",
+          "opcoes": [
+            [
+              "500ml",
+              7
+            ]
+          ],
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#8fb339",
+              "#ffffff"
+            ],
+            "fundo": "#eef0d8"
+          }
+        }
+      ]
+    }
+  ]
+}

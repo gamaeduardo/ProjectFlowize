@@ -1,0 +1,258 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "chapa",
+  "logo": "/moldes/chapa/logo.svg",
+  "nome": "Chapa Burger",
+  "slogan": "Hambúrguer na chapa, sem frescura",
+  "endereco": "Rua Aurora, 88 · Centro, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "25–35 min",
+  "taxa": 5,
+  "horario": {
+    "abre": "18:00",
+    "fecha": "23:30"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Burgers",
+      "itens": [
+        {
+          "nome": "Clássico da Chapa",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Pão brioche, blend 160g, queijo prato, alface, tomate e molho da casa.",
+          "ingredientes": [
+            "pão brioche",
+            "blend 160g",
+            "queijo prato",
+            "alface",
+            "tomate",
+            "molho da casa"
+          ],
+          "porcao": "1 pessoa",
+          "cor": "#f6e2cc",
+          "adicionais": [
+            {
+              "nome": "Bacon",
+              "preco": 6
+            },
+            {
+              "nome": "Ovo",
+              "preco": 4
+            },
+            {
+              "nome": "Cheddar extra",
+              "preco": 5
+            }
+          ],
+          "opcoes": [
+            [
+              "Simples",
+              29
+            ],
+            [
+              "Duplo",
+              39
+            ]
+          ],
+          "arte": {
+            "tipo": "burger",
+            "cores": [
+              "#e8a95a",
+              "#5a3320"
+            ],
+            "fundo": "#f6e2cc"
+          }
+        },
+        {
+          "nome": "Duplo Bacon",
+          "destaque": 1,
+          "etiqueta": "novo",
+          "desc": "Dois blends de 160g, cheddar cremoso, bacon crocante e cebola caramelizada.",
+          "ingredientes": [
+            "pão brioche",
+            "dois blends 160g",
+            "cheddar",
+            "bacon",
+            "cebola caramelizada"
+          ],
+          "porcao": "1 pessoa",
+          "cor": "#f3d9c4",
+          "adicionais": [
+            {
+              "nome": "Bacon extra",
+              "preco": 7
+            },
+            {
+              "nome": "Queijo extra",
+              "preco": 5
+            }
+          ],
+          "opcoes": [
+            [
+              "Duplo",
+              44
+            ]
+          ],
+          "arte": {
+            "tipo": "burger",
+            "cores": [
+              "#d99a55",
+              "#3b2216"
+            ],
+            "fundo": "#f3d9c4"
+          }
+        },
+        {
+          "nome": "Veggie da Casa",
+          "etiqueta": "vegano",
+          "desc": "Hambúrguer de grão-de-bico, queijo vegano, rúcula e maionese de castanha.",
+          "ingredientes": [
+            "pão brioche vegano",
+            "hambúrguer de grão-de-bico",
+            "queijo vegano",
+            "rúcula",
+            "maionese de castanha"
+          ],
+          "porcao": "1 pessoa",
+          "cor": "#e4edd9",
+          "opcoes": [
+            [
+              "Simples",
+              31
+            ]
+          ],
+          "arte": {
+            "tipo": "burger",
+            "cores": [
+              "#c9a35f",
+              "#4f8f3a"
+            ],
+            "fundo": "#e4edd9"
+          }
+        },
+        {
+          "nome": "Cheddar Melt",
+          "esgotado": true,
+          "desc": "Blend 160g, cheddar derretido na chapa e cebola crispy.",
+          "opcoes": [
+            [
+              "Simples",
+              32
+            ]
+          ],
+          "arte": {
+            "tipo": "burger",
+            "cores": [
+              "#e8a95a",
+              "#f2b02e"
+            ],
+            "fundo": "#f6e2cc"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Acompanhamentos",
+      "itens": [
+        {
+          "nome": "Batata rústica",
+          "desc": "Com páprica e maionese de alho.",
+          "porcao": "serve 2",
+          "opcoes": [
+            [
+              "Porção",
+              18
+            ]
+          ],
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#e8c07a",
+              "#b57a17"
+            ],
+            "fundo": "#f6e2cc"
+          }
+        },
+        {
+          "nome": "Onion rings",
+          "desc": "Seis anéis de cebola empanados e crocantes.",
+          "porcao": "6 unidades",
+          "opcoes": [
+            [
+              "Porção",
+              16
+            ]
+          ],
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#d99a55",
+              "#8a4b2a"
+            ],
+            "fundo": "#f6e2cc"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Refrigerante lata",
+          "desc": "Gelado.",
+          "opcoes": [
+            [
+              "Cola",
+              6
+            ],
+            [
+              "Guaraná",
+              6
+            ],
+            [
+              "Laranja",
+              6
+            ]
+          ],
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c8102e",
+              "#ffffff"
+            ],
+            "fundo": "#f4d9d9"
+          }
+        },
+        {
+          "nome": "Milkshake",
+          "desc": "Feito na hora com sorvete de baunilha.",
+          "opcoes": [
+            [
+              "Chocolate",
+              16
+            ],
+            [
+              "Morango",
+              16
+            ]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8d5c4",
+              "#6f4a2f"
+            ],
+            "fundo": "#f3ece4"
+          }
+        }
+      ]
+    }
+  ]
+}

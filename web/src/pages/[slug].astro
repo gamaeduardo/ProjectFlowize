@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Completo from '../components/menu/Completo.astro';
 import Simples from '../components/menu/Simples.astro';
+import Lista from '../components/menu/estruturas/Lista.astro';
+import Vitrine from '../components/menu/estruturas/Vitrine.astro';
 import { getClientes } from '../lib/clients';
-import { cssVars } from '../lib/theme';
+import { moldeDoCliente, pacoteDoCliente, temaDoCliente } from '../lib/moldes';
 import { BOT_UA } from '../lib/analytics';
 import type { MenuConfig } from '../lib/schema';
 
@@ -58,7 +60,9 @@ const jsonLd: Record<string, unknown> = {
   ...(cfg.horario ? { openingHours: `Mo-Su ${cfg.horario.abre}-${cfg.horario.fecha}` } : {}),
 };
 
-const cores = cssVars(cfg.cores);
+const tema = temaDoCliente(cfg);
+const molde = moldeDoCliente(cfg);
+const pacote = pacoteDoCliente(cfg);
 const whatsappManutencao = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(
   `Olá! Vi que o cardápio de ${cfg.nome} está em manutenção.`,
 )}`;
@@ -87,9 +91,14 @@ if (mostrarCardapio && (teste || ativo) && !contarVisitas) {
   umamiId={cfg.analytics_website_id}
 >
   {
-    cores && (
+    tema.vars && (
       <Fragment slot="head">
-        <style is:inline set:html={`:root{${cores}}`}></style>
+        {/*
+          O CSS dos componentes é injetado no fim do <head>, depois deste slot.
+          Repetir :root três vezes aumenta a especificidade e garante que o tema
+          do molde/cliente vença os padrões de Simples/Completo e do modo escuro.
+        */}
+        <style is:inline set:html={`:root:root:root{${tema.vars}}`}></style>
       </Fragment>
     )
   }
@@ -105,7 +114,15 @@ if (mostrarCardapio && (teste || ativo) && !contarVisitas) {
     ) : (
       <>
         <div id="cardapio" hidden={!mostrarCardapio}>
-          {cfg.pacote === 'simples' ? <Simples cfg={cfg} slug={slug} /> : <Completo cfg={cfg} slug={slug} />}
+          {molde && molde.estrutura === 'vitrine' ? (
+            <Vitrine cfg={cfg} slug={slug} molde={molde} />
+          ) : molde && molde.estrutura === 'lista' ? (
+            <Lista cfg={cfg} slug={slug} molde={molde} />
+          ) : pacote === 'simples' ? (
+            <Simples cfg={cfg} slug={slug} />
+          ) : (
+            <Completo cfg={cfg} slug={slug} />
+          )}
         </div>
 
         {!exemplo && (

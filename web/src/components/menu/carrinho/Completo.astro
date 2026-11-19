@@ -1,0 +1,139 @@
+---
+import { safeJson } from '../../../lib/format';
+import type { ItemComOpcoes, ItemPedido } from '../../../lib/menu';
+import type { MenuConfig } from '../../../lib/schema';
+
+interface Props {
+  cfg: MenuConfig;
+  slug: string;
+  itens: ItemPedido[];
+  todos: ItemComOpcoes[];
+  pagamentos: string[];
+  taxa: number;
+}
+
+const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
+---
+
+<div class="carrinho carrinho--completo">
+<div class="barra" id="barra">
+  <button class="btn" id="ver"><span id="qtdTxt"></span><span id="subTxt"></span></button>
+</div>
+
+<dialog id="dI">
+  <div class="big">
+    <button class="fx" id="fI" aria-label="Fechar">×</button>
+    <div class="a" id="iArt"></div>
+  </div>
+  <div class="sh">
+    <h2 id="iNome"></h2>
+    <p class="d" id="iDesc"></p>
+    <div class="ficha" id="iFicha" hidden>
+      <p id="iIng"></p>
+      <p id="iPor"></p>
+    </div>
+    <div id="iOps"></div>
+    <label class="campo">Observação<textarea id="iObs" rows="2" placeholder="Ex.: sem cebola"></textarea></label>
+    <div class="go">
+      <div class="q">
+        <button id="m" aria-label="Diminuir">−</button>
+        <b id="qn">1</b>
+        <button id="M" aria-label="Aumentar">+</button>
+      </div>
+      <button class="btn" id="add"><span>Adicionar</span><span id="aP"></span></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dC">
+  <form class="sh" id="form" method="dialog">
+    <h2>Seu pedido</h2>
+    <div id="lista"></div>
+    <fieldset aria-label="Entrega ou retirada">
+      <label><input type="radio" name="modo" value="Entrega" checked />Entrega</label>
+      <label><input type="radio" name="modo" value="Retirada" />Retirada</label>
+    </fieldset>
+    <label class="campo">Nome<input name="nome" required autocomplete="name" /></label>
+    <label class="campo" id="endBox"
+      >Endereço de entrega<input
+        name="end"
+        autocomplete="street-address"
+        placeholder="Rua, número, bairro"
+      /></label
+    >
+    <label class="campo"
+      >Pagamento<select name="pag" id="pag">
+        {pagamentos.map((pagamento) => <option>{pagamento}</option>)}
+      </select></label
+    >
+    <div style="margin-top:14px">
+      <div class="tot"><span>Subtotal</span><span id="tS"></span></div>
+      <div class="tot" id="tEB"><span>Entrega</span><span id="tE"></span></div>
+      <div class="tot f"><span>Total</span><span id="tT"></span></div>
+    </div>
+    <button class="btn" type="submit" style="margin-top:14px;width:100%;justify-content:center"
+      >Enviar pedido no WhatsApp</button
+    >
+    <button class="voltar" type="button" id="vC">Continuar escolhendo</button>
+  </form>
+</dialog>
+</div>
+
+<script
+  is:inline
+  type="application/json"
+  id="menu-data"
+  set:html={safeJson({
+    pacote: 'completo',
+    slug,
+    nome: cfg.nome,
+    whatsapp: cfg.whatsapp,
+    taxa,
+    horario: cfg.horario ?? null,
+    pagamentos,
+    itens,
+    todos,
+  })}
+/>
+
+<script>
+  import { iniciarCompleto } from '../../../scripts/cart-completo';
+  iniciarCompleto();
+</script>
+
+<style is:global>
+  .carrinho--completo dialog{border:0;padding:0;width:min(100%,560px);max-height:94dvh;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--fundo);color:var(--texto);overflow:auto}
+  .carrinho--completo dialog[open]{animation:sobe .28s ease-out}
+  @keyframes sobe{from{transform:translateY(40px);opacity:0}}
+  .carrinho--completo dialog::backdrop{background:rgba(0,0,0,.55)}
+  @media (prefers-reduced-motion:reduce){.carrinho--completo dialog[open]{animation:none}}
+  .carrinho--completo .fx{position:absolute;top:12px;left:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--fundo);display:grid;place-items:center;font-size:1.2rem;text-align:center;border:0;cursor:pointer;color:var(--texto)}
+  .carrinho--completo .big{height:230px;position:relative}.carrinho--completo .big .a{height:100%}
+  .carrinho--completo .big .a svg{width:100%;height:100%;display:block}
+  .carrinho--completo .sh{padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+  .carrinho--completo .sh h2{margin:0;font-size:1.6rem;letter-spacing:-.01em;font-family:var(--fonte-titulo,"Bricolage Grotesque",sans-serif)}.carrinho--completo .sh .d{color:var(--muted);margin:6px 0 0}
+  .carrinho--completo .ficha{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--superficie);font-size:.88rem;color:var(--muted)}
+  .carrinho--completo .ficha p{margin:0}
+  .carrinho--completo .ficha p + p{margin-top:4px}
+  .carrinho--completo .ficha b{color:var(--texto);font-weight:600}
+  .carrinho--completo .op{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:8px;border-radius:14px;background:var(--superficie);cursor:pointer}
+  .carrinho--completo .op span{flex:1}.carrinho--completo .op input{accent-color:var(--destaque);width:20px;height:20px}
+  .carrinho--completo .op:has(input:checked){outline:2px solid var(--destaque)}
+  .carrinho--completo .go{display:flex;gap:10px;margin-top:18px}
+  .carrinho--completo .q{display:flex;align-items:center;gap:14px;background:var(--superficie);border-radius:14px;padding:0 6px}
+  .carrinho--completo .q button{width:36px;height:46px;font-size:1.3rem;text-align:center;color:var(--destaque);font-weight:700;border:0;background:none;cursor:pointer}
+  .carrinho--completo .btn{flex:1;border-radius:14px;background:var(--destaque);color:var(--textoDestaque);padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;font:inherit;cursor:pointer}
+  .carrinho--completo .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha)}
+  .carrinho--completo .qtd{display:flex;align-items:center;gap:10px}.carrinho--completo .qtd button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--destaque);color:var(--destaque);font-weight:700;text-align:center;background:none;cursor:pointer;font:inherit}
+  .carrinho--completo fieldset{border:0;padding:0;margin:14px 0 0;display:flex;gap:8px}
+  .carrinho--completo fieldset label{flex:1;text-align:center;padding:10px;border-radius:12px;background:var(--superficie);font-weight:500;cursor:pointer}
+  .carrinho--completo fieldset input{position:absolute;opacity:0}
+  .carrinho--completo fieldset label:has(input:checked){background:var(--destaque);color:var(--textoDestaque)}
+  .carrinho--completo fieldset label:has(input:focus-visible){outline:3px solid var(--destaque);outline-offset:2px}
+  .carrinho--completo .campo{display:block;margin-top:12px;font-weight:500;font-size:.92rem}
+  .carrinho--completo .campo input,.carrinho--completo .campo select,.carrinho--completo .campo textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1.5px solid var(--linha);border-radius:12px;font:inherit;background:var(--fundo);color:var(--texto)}
+  .carrinho--completo .tot{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}.carrinho--completo .tot.f{color:var(--texto);font-weight:700;font-size:1.15rem;padding-top:10px}
+  .carrinho--completo .voltar{width:100%;text-align:center;color:var(--muted);padding:12px 0 0;background:none;border:0;font:inherit;cursor:pointer}
+  .carrinho--completo .barra{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:608px;margin:0 auto;z-index:6;display:none;box-shadow:0 10px 30px #0004;border-radius:16px}
+  .carrinho--completo .barra.on{display:block}.carrinho--completo .barra .btn{width:100%;padding:16px 18px}
+</style>

@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Marca from '../components/marca/Marca.astro';
 import Cardapinho from '../components/landing/Cardapinho.astro';
@@ -8,9 +9,12 @@ import { getClientes } from '../lib/clients';
 import { site, siteUrl, waLink } from '../lib/site';
 
 // A vitrine mostra clientes e exemplos internos. Testes em negociação e
-// cardápios desligados ficam fora.
+// cardápios desligados ficam fora. Exemplo novo só entra na vitrine quando a
+// prévia existe, para não deixar imagem quebrada na landing.
 const exemplos = (await getClientes()).filter(
-  ({ cfg }) => cfg.status === 'ativo' || cfg.status === 'dev',
+  ({ slug, cfg }) =>
+    (cfg.status === 'ativo' || cfg.status === 'dev') &&
+    existsSync(`public/exemplos/${slug}.png`),
 );
 
 const faixa = [

@@ -66,6 +66,8 @@ export const menuConfigSchema = z.object({
   status: z.enum(['dev', 'teste', 'ativo', 'inativo']),
   /** Logo do cliente. Sem ela, o cardápio usa as iniciais. */
   logo: z.string().optional(),
+  /** Molde escolhido (ver moldes.json). Sem ele, usa o desenho padrão do pacote. */
+  molde: z.string().optional(),
   /** Fim do teste (AAAA-MM-DD). Preservado depois da conversão. */
   teste_ate: z
     .string()

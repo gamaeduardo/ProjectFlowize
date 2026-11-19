@@ -1,0 +1,221 @@
+---
+import { artSvg } from '../../../lib/art';
+import { money } from '../../../lib/format';
+import { normalizarCompleto } from '../../../lib/menu';
+import type { Molde } from '../../../lib/moldes';
+import type { MenuConfig } from '../../../lib/schema';
+import Carrinho from '../carrinho/Completo.astro';
+
+interface Props {
+  cfg: MenuConfig;
+  slug: string;
+  molde: Molde;
+}
+
+const { cfg, slug, molde } = Astro.props;
+const { itens, todos, categorias } = normalizarCompleto(cfg);
+const destaques = todos.filter((item) => item.destaque).slice(0, 6);
+const pagamentos = cfg.pagamentos?.length ? cfg.pagamentos : ['Pix'];
+const taxa = cfg.taxa ?? 0;
+
+const nomeCurto = cfg.nome.split(/\s+/).filter((palavra) => palavra.length > 2);
+const iniciais = (
+  (nomeCurto[0]?.[0] ?? cfg.nome[0] ?? '') +
+  (nomeCurto[nomeCurto.length - 1]?.[0] ?? '')
+).toUpperCase();
+
+const ETIQUETAS: Record<string, string> = {
+  novo: 'Novo',
+  classico: 'Clássico',
+  popular: 'Popular',
+  vegano: 'Vegano',
+  picante: 'Picante',
+  lowcal: 'Leve',
+};
+
+const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
+  if (item.esgotado || item.ops.length === 0) return 'Esgotado';
+  const menor = Math.min(...item.ops.map((op) => op.preco));
+  return `${item.ops.length > 1 ? 'a partir de ' : ''}${money(menor)}`;
+};
+---
+
+<div class="molde molde--vitrine">
+<header class="hero" style={`--padrao:url('${molde.arte.pattern}')`}>
+  <div class="hero-arte" id="hero" aria-hidden="true">
+    <img src={molde.arte.hero} alt="" width="320" height="320" />
+  </div>
+
+  <div class="hero-topo">
+    <div class="marca">
+      {cfg.logo ? <img src={cfg.logo} alt="" width="52" height="52" /> : iniciais}
+    </div>
+    <span class="nicho">{molde.nicho}</span>
+  </div>
+
+  <h1>{cfg.nome}</h1>
+  {cfg.slogan && <p class="slogan">{cfg.slogan}</p>}
+
+  <div class="meta">
+    {cfg.horario && (
+      <span
+        id="statusLoja"
+        class="on"
+        data-abre={cfg.horario.abre}
+        data-fecha={cfg.horario.fecha}
+      />
+    )}
+    {cfg.tempo && <span>{cfg.tempo}</span>}
+    {taxa > 0 && <span>Entrega {money(taxa)}</span>}
+    {cfg.endereco && (
+      <span class="end">
+        {cfg.maps_url ? (
+          <a href={cfg.maps_url} target="_blank" rel="noopener">{cfg.endereco}</a>
+        ) : (
+          cfg.endereco
+        )}
+      </span>
+    )}
+  </div>
+</header>
+
+<nav class="cats" aria-label="Categorias">
+  {destaques.length > 0 && <a href="#destaques">Destaques</a>}
+  {categorias.map((categoria, i) => <a href={`#c${i}`}>{categoria.nome}</a>)}
+</nav>
+
+<main>
+  {
+    destaques.length > 0 && (
+      <section id="destaques" class="secao">
+        <h2>Destaques da casa</h2>
+        <div class="carrossel">
+          {destaques.map((item) => (
+            <button
+              class={`card destaque${item.esgotado ? ' esgotado' : ''}`}
+              data-i={item.i}
+              disabled={item.esgotado}
+            >
+              <span class="foto" style={item.cor ? `background:${item.cor}` : undefined}>
+                {item.etiqueta && (
+                  <span class={`etq etq-${item.etiqueta}`}>{ETIQUETAS[item.etiqueta]}</span>
+                )}
+                {item.foto ? (
+                  <img src={item.foto} alt="" loading="lazy" />
+                ) : (
+                  <Fragment set:html={artSvg(item.arte)} />
+                )}
+              </span>
+              <span class="texto">
+                <b>{item.nome}</b>
+                <span class="p">{precoTexto(item)}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    categorias.map((categoria, i) => (
+      <section id={`c${i}`} class="secao">
+        <h2>{categoria.nome}</h2>
+        <div class="grade">
+          {categoria.itens.map((item) => (
+            <button
+              class={`card${item.esgotado ? ' esgotado' : ''}`}
+              data-i={item.i}
+              disabled={item.esgotado}
+            >
+              <span class="foto" style={item.cor ? `background:${item.cor}` : undefined}>
+                {item.etiqueta && (
+                  <span class={`etq etq-${item.etiqueta}`}>{ETIQUETAS[item.etiqueta]}</span>
+                )}
+                {item.foto ? (
+                  <img src={item.foto} alt="" loading="lazy" />
+                ) : (
+                  <Fragment set:html={artSvg(item.arte)} />
+                )}
+              </span>
+              <span class="texto">
+                <b>{item.nome}</b>
+                {item.desc && <span class="d">{item.desc}</span>}
+                <span class="p">{precoTexto(item)}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</main>
+
+<footer class="rodape">
+  <span>{cfg.nome}</span>
+  <span>Cardápio digital Flowize</span>
+</footer>
+</div>
+
+<Carrinho cfg={cfg} slug={slug} itens={itens} todos={todos} pagamentos={pagamentos} taxa={taxa} />
+
+<style is:global>
+  :where(:root){--destaque:#ef5a2c;--textoDestaque:#fff8f2;--capa:#14100d;--fundo:#f7f1ea;--texto:#1d1512;--superficie:#efe3d6;--fonte-titulo:"Bricolage Grotesque","Instrument Sans",sans-serif;--fonte-texto:"Instrument Sans",system-ui,sans-serif;--raio:18px;--muted:color-mix(in srgb,var(--texto) 58%,var(--fundo));--linha:color-mix(in srgb,var(--texto) 13%,var(--fundo))}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:64px}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.45 var(--fonte-texto);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:left}
+  :focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
+  .molde--vitrine h1,.molde--vitrine h2,.molde--vitrine b,.molde--vitrine .p{font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.02em}
+
+  .molde--vitrine .hero{position:relative;overflow:hidden;background:var(--capa);color:var(--textoCapa);padding:calc(28px + env(safe-area-inset-top)) 22px 34px;min-height:330px}
+  .molde--vitrine .hero::after{content:"";position:absolute;inset:0;background-image:var(--padrao);background-repeat:repeat;background-size:180px;opacity:.06;pointer-events:none}
+  .molde--vitrine .hero-arte{position:absolute;right:-28px;bottom:-26px;width:190px;height:190px;opacity:.95;pointer-events:none;will-change:transform}
+  .molde--vitrine .hero-arte img{width:100%;height:100%;display:block;filter:drop-shadow(0 22px 26px #0006)}
+  .molde--vitrine .hero-topo{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .molde--vitrine .marca{width:52px;height:52px;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--textoCapa) 16%,transparent);display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:800;font-size:1.15rem}
+  .molde--vitrine .marca img{width:100%;height:100%;object-fit:cover}
+  .molde--vitrine .nicho{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
+  .molde--vitrine .hero h1{position:relative;z-index:1;margin:0;font-size:clamp(2.3rem,9vw,3.6rem);line-height:.98;max-width:11ch}
+  .molde--vitrine .slogan{position:relative;z-index:1;margin:12px 0 0;max-width:22ch;opacity:.82;font-size:1.02rem}
+  .molde--vitrine .meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:20px;max-width:220px;font-size:.88rem;opacity:.9}
+  .molde--vitrine .meta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .molde--vitrine .on{color:#7ee0a4;font-weight:600}.molde--vitrine .off{color:#ffb4a2;font-weight:600}
+  .molde--vitrine .end{max-width:100%}
+
+  .molde--vitrine .cats{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 20px;background:color-mix(in srgb,var(--fundo) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);scrollbar-width:none}
+  .molde--vitrine .cats a{flex:none;padding:8px 15px;border-radius:999px;background:var(--superficie);color:var(--texto);text-decoration:none;font-weight:600;font-size:.88rem}
+  .molde--vitrine .cats a:first-child{background:var(--destaque);color:var(--textoDestaque)}
+
+  .molde--vitrine main{max-width:980px;margin:0 auto;padding:0 20px 40px}
+  .molde--vitrine .secao{margin-top:30px}
+  .molde--vitrine .secao h2{font-size:clamp(1.4rem,5vw,1.8rem);margin:0 0 14px}
+  .molde--vitrine .carrossel{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .molde--vitrine .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media (min-width:760px){.molde--vitrine .grade{grid-template-columns:repeat(3,minmax(0,1fr))}.molde--vitrine .hero-arte{width:340px;height:340px;right:max(20px,calc((100vw - 980px)/2 + 20px));bottom:-40px}.molde--vitrine .slogan{max-width:34ch}.molde--vitrine .meta{max-width:520px}.molde--vitrine .hero{padding-left:max(22px,calc((100vw - 980px)/2 + 20px));padding-right:max(22px,calc((100vw - 980px)/2 + 20px))}.molde--vitrine .cats{padding-left:max(20px,calc((100vw - 980px)/2 + 20px));padding-right:max(20px,calc((100vw - 980px)/2 + 20px))}}
+
+  .molde--vitrine .card{position:relative;display:flex;flex-direction:column;background:var(--superficie);border-radius:var(--raio);overflow:hidden;box-shadow:0 1px 0 #0001;transition:transform .18s ease,box-shadow .18s ease}
+  .molde--vitrine .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px #0002}
+  .molde--vitrine .card.destaque{flex:0 0 236px;scroll-snap-align:start}
+  .molde--vitrine .card .foto{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--superficie)}
+  .molde--vitrine .card.destaque .foto{aspect-ratio:16/10}
+  .molde--vitrine .card .foto img,.molde--vitrine .card .foto svg{width:100%;height:100%;object-fit:cover;display:block}
+  .molde--vitrine .card .texto{display:flex;flex-direction:column;gap:4px;padding:12px 14px 16px}
+  .molde--vitrine .card b{font-size:1.04rem;line-height:1.18}
+  .molde--vitrine .card .d{color:var(--muted);font-size:.86rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .molde--vitrine .card .p{font-size:.95rem;margin-top:2px}
+  .molde--vitrine .card.esgotado{opacity:.62}
+  .molde--vitrine .card.esgotado .foto{filter:grayscale(1)}
+  .molde--vitrine .card.esgotado .p{color:var(--muted)}
+
+  .molde--vitrine .etq{position:absolute;top:10px;left:10px;z-index:1;font-family:var(--fonte-texto);font-size:.7rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:var(--fundo);color:var(--texto);box-shadow:0 1px 6px #0003}
+  .molde--vitrine .etq-novo{background:var(--destaque);color:var(--textoDestaque)}
+  .molde--vitrine .etq-classico{background:#3b332f;color:#fff}
+  .molde--vitrine .etq-popular{background:#f1c04f;color:#3a2a08}
+  .molde--vitrine .etq-vegano{background:#2f7d4f;color:#fff}
+  .molde--vitrine .etq-picante{background:#c0392b;color:#fff}
+  .molde--vitrine .etq-lowcal{background:#3b6ea8;color:#fff}
+
+  .molde--vitrine .rodape{display:flex;justify-content:space-between;gap:12px;max-width:980px;margin:0 auto;padding:20px 20px 32px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--linha)}
+</style>

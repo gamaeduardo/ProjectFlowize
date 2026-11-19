@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getClientes } from '../../lib/clients';
+import { temaDoCliente } from '../../lib/moldes';
 import { renderOg } from '../../lib/og';
 import type { MenuConfig } from '../../lib/schema';
 
@@ -11,11 +12,12 @@ export async function getStaticPaths() {
 export const GET: APIRoute = async ({ props }) => {
   const { cfg } = props as { cfg: MenuConfig };
 
+  const tema = temaDoCliente(cfg);
   const png = await renderOg({
     titulo: cfg.nome,
     subtitulo: cfg.slogan ?? '',
-    destaque: cfg.cores?.destaque ?? '#d62828',
-    fundo: cfg.cores?.capa ?? '#1c1210',
+    destaque: tema.cores.destaque ?? '#d62828',
+    fundo: tema.cores.capa ?? '#1c1210',
   });
 
   return new Response(png, {
