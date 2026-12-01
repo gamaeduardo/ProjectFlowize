@@ -218,7 +218,9 @@ categorias.forEach((categoria) =>
   .molde--vitrine .ver-todos:hover{text-decoration:underline;text-underline-offset:2px}
   .molde--vitrine .carrossel{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
   .molde--vitrine .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  @media (min-width:760px){.molde--vitrine .grade{grid-template-columns:repeat(3,minmax(0,1fr))}.molde--vitrine .hero-arte{width:340px;height:340px;right:max(20px,calc((100vw - 980px)/2 + 20px));bottom:-40px}.molde--vitrine .slogan{max-width:34ch}.molde--vitrine .meta{max-width:520px}.molde--vitrine .hero{padding-left:max(22px,calc((100vw - 980px)/2 + 20px));padding-right:max(22px,calc((100vw - 980px)/2 + 20px))}.molde--vitrine .cats{padding-left:max(20px,calc((100vw - 980px)/2 + 20px));padding-right:max(20px,calc((100vw - 980px)/2 + 20px))}}
+  @media (min-width:760px){.molde--vitrine .grade{grid-template-columns:repeat(3,minmax(0,1fr))}.molde--vitrine .hero-arte{width:340px;height:340px;right:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 980px)/2 + 20px));bottom:-40px}.molde--vitrine .slogan{max-width:34ch}.molde--vitrine .meta{max-width:520px}.molde--vitrine .hero{padding-left:max(22px,calc(((100vw - var(--flow-sidebar, 0px)) - 980px)/2 + 20px));padding-right:max(22px,calc(((100vw - var(--flow-sidebar, 0px)) - 980px)/2 + 20px))}.molde--vitrine .cats{padding-left:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 980px)/2 + 20px));padding-right:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 980px)/2 + 20px))}}
+  /* Com a lateral aberta em telas menores, a arte do herói encostaria no texto. */
+  @media (min-width:1024px) and (max-width:1279px){body.flow-com-lateral .molde--vitrine .hero-arte{display:none}}
 
   .molde--vitrine .card{position:relative;display:flex;flex-direction:column;background:var(--superficie);border-radius:var(--raio);overflow:hidden;box-shadow:0 1px 0 #0001;transition:transform .18s ease,box-shadow .18s ease}
   .molde--vitrine .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px #0002}

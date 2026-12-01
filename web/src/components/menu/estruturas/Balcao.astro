@@ -256,12 +256,12 @@ categorias.forEach((categoria) =>
   }
 
   @media (min-width:600px){
-    .molde--balcao .balcao{padding-left:max(20px,calc((100vw - 680px)/2 + 18px));padding-right:max(20px,calc((100vw - 680px)/2 + 18px));padding-top:calc(30px + env(safe-area-inset-top));padding-bottom:34px}
-    .molde--balcao .balcao-arte{width:250px;height:250px;right:max(20px,calc((100vw - 680px)/2 + 18px));bottom:-40px}
+    .molde--balcao .balcao{padding-left:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 680px)/2 + 18px));padding-right:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 680px)/2 + 18px));padding-top:calc(30px + env(safe-area-inset-top));padding-bottom:34px}
+    .molde--balcao .balcao-arte{width:250px;height:250px;right:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 680px)/2 + 18px));bottom:-40px}
     .molde--balcao .balcao h1{max-width:16ch}
     .molde--balcao .slogan{max-width:34ch}
     .molde--balcao .meta{max-width:none}
-    .molde--balcao .cats{padding-left:max(18px,calc((100vw - 680px)/2 + 18px));padding-right:max(18px,calc((100vw - 680px)/2 + 18px))}
+    .molde--balcao .cats{padding-left:max(18px,calc(((100vw - var(--flow-sidebar, 0px)) - 680px)/2 + 18px));padding-right:max(18px,calc(((100vw - var(--flow-sidebar, 0px)) - 680px)/2 + 18px))}
   }
 
   @media (min-width:760px){

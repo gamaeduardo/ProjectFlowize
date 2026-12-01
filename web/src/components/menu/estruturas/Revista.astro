@@ -290,7 +290,7 @@ categorias.forEach((categoria) =>
 
   @media (min-width:640px){
     .molde--revista .capa{padding-top:calc(30px + env(safe-area-inset-top));padding-bottom:44px}
-    .molde--revista .capa-arte{width:380px;height:380px;right:max(-40px,calc((100vw - 820px)/2 - 80px));top:-70px;opacity:.2}
+    .molde--revista .capa-arte{width:380px;height:380px;right:max(-40px,calc(((100vw - var(--flow-sidebar, 0px)) - 820px)/2 - 80px));top:-70px;opacity:.2}
     .molde--revista .capa h1{font-size:clamp(3rem,7vw,4.4rem)}
     .molde--revista .mosaico{grid-template-columns:repeat(3,minmax(0,1fr))}
     .molde--revista .mosaico-item.grande{grid-column:span 2;grid-row:span 2}

@@ -307,9 +307,9 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   .molde--lista .rodape{display:flex;justify-content:space-between;gap:12px;max-width:720px;margin:0 auto;padding:20px 18px 32px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--linha)}
 
   @media (min-width:560px){
-    .molde--lista .topo{padding-left:max(20px,calc((100vw - 720px)/2 + 18px));padding-right:max(20px,calc((100vw - 720px)/2 + 18px))}
-    .molde--lista .cats{padding-left:max(16px,calc((100vw - 720px)/2 + 18px));padding-right:max(16px,calc((100vw - 720px)/2 + 18px))}
-    .molde--lista .topo-arte{width:240px;height:240px;right:max(20px,calc((100vw - 720px)/2 + 18px));bottom:-30px}
+    .molde--lista .topo{padding-left:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 720px)/2 + 18px));padding-right:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 720px)/2 + 18px))}
+    .molde--lista .cats{padding-left:max(16px,calc(((100vw - var(--flow-sidebar, 0px)) - 720px)/2 + 18px));padding-right:max(16px,calc(((100vw - var(--flow-sidebar, 0px)) - 720px)/2 + 18px))}
+    .molde--lista .topo-arte{width:240px;height:240px;right:max(20px,calc(((100vw - var(--flow-sidebar, 0px)) - 720px)/2 + 18px));bottom:-30px}
     .molde--lista .topo h1{max-width:12ch}
     .molde--lista .topo p{max-width:36ch}
   }

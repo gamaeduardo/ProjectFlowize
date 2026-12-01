@@ -16,67 +16,144 @@ const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
 ---
 
 <div class="carrinho carrinho--completo">
-<div class="barra" id="barra">
-  <button class="btn" id="ver"><span id="qtdTxt"></span><span id="subTxt"></span></button>
-</div>
-
-<dialog id="dI">
-  <div class="big">
-    <button class="fx" id="fI" aria-label="Fechar">×</button>
-    <div class="a" id="iArt"></div>
+  <div class="barra" id="barra">
+    <button class="btn" id="ver" type="button">
+      <span id="qtdTxt"></span><span id="subTxt"></span>
+    </button>
   </div>
-  <div class="sh">
-    <h2 id="iNome"></h2>
-    <p class="d" id="iDesc"></p>
-    <div class="ficha" id="iFicha" hidden>
-      <p id="iIng"></p>
-      <p id="iPor"></p>
-    </div>
-    <div id="iOps"></div>
-    <label class="campo">Observação<textarea id="iObs" rows="2" placeholder="Ex.: sem cebola"></textarea></label>
-    <div class="go">
-      <div class="q">
-        <button id="m" aria-label="Diminuir">−</button>
-        <b id="qn">1</b>
-        <button id="M" aria-label="Aumentar">+</button>
+
+  <!-- Desktop: carrinho lateral fixo -->
+  <aside class="lateral" id="lateral" aria-label="Seu pedido">
+    <div class="lateral-host" id="lateralHost"></div>
+  </aside>
+
+  <!-- Mobile: folha do carrinho -->
+  <dialog id="dC" aria-label="Seu pedido">
+    <button class="fx" id="fC" type="button" aria-label="Fechar">×</button>
+    <div id="mobileHost">
+      <!-- UI compartilhada: o JS move entre a folha e a lateral -->
+      <div class="carrinho-ui" id="carrinhoUI">
+        <form id="form">
+          <div class="passo" data-passo="1">
+            <div class="passo-topo">
+              <div>
+                <span class="passo-rotulo">Etapa 1 de 2</span>
+                <h2>Seu pedido</h2>
+              </div>
+              <span class="passo-qtd" id="passoQtd"></span>
+            </div>
+
+            <div class="lista" id="lista"></div>
+            <div class="vazio" id="vazio" hidden>
+              <p>Seu pedido está vazio.</p>
+              <small>Toque em um item do cardápio para começar.</small>
+            </div>
+
+            <div class="sugestoes" id="sugestoesBox" hidden>
+              <h3>Complete seu pedido</h3>
+              <div class="sugestoes-lista" id="sugestoes"></div>
+            </div>
+
+            <div class="resumo">
+              <div class="tot"><span>Subtotal</span><span id="sS"></span></div>
+              <div class="tot" id="sEB"><span>Entrega</span><span id="sE"></span></div>
+              <div class="tot f"><span>Total</span><span id="sT"></span></div>
+            </div>
+
+            <button class="btn primario" type="button" id="continuar">Continuar</button>
+          </div>
+
+          <div class="passo" data-passo="2" hidden>
+            <button class="voltar-topo" type="button" id="voltar">← Voltar aos itens</button>
+            <div class="passo-topo">
+              <div>
+                <span class="passo-rotulo">Etapa 2 de 2</span>
+                <h2>Finalizar pedido</h2>
+              </div>
+            </div>
+
+            <fieldset class="modalidade" aria-label="Como você quer receber">
+              <label><input type="radio" name="modo" value="Entrega" checked />Entrega</label>
+              <label><input type="radio" name="modo" value="Retirada" />Retirada</label>
+              <label><input type="radio" name="modo" value="Mesa" />Mesa</label>
+            </fieldset>
+
+            <label class="campo">Nome<input name="nome" required autocomplete="name" /></label>
+            <label class="campo" id="endBox"
+              >Endereço de entrega<input
+                name="end"
+                autocomplete="street-address"
+                placeholder="Rua, número, bairro"
+              /></label
+            >
+            <label class="campo" id="mesaBox" hidden
+              >Número da mesa<input name="mesa" inputmode="numeric" placeholder="Ex.: 12"
+            /></label>
+            <label class="campo"
+              >Pagamento<select name="pag" id="pag">
+                {pagamentos.map((pagamento) => <option>{pagamento}</option>)}
+              </select></label
+            >
+            <label class="campo" id="trocoBox" hidden
+              >Troco para<input name="troco" inputmode="decimal" placeholder="Ex.: 100,00"
+            /></label>
+            <label class="campo"
+              >Cupom de desconto<input name="cupom" placeholder="Ex.: BEMVINDO10"
+            /></label>
+            <small class="dica">O cupom é conferido pelo estabelecimento no WhatsApp.</small>
+
+            <div class="resumo">
+              <div class="tot"><span>Subtotal</span><span id="tS"></span></div>
+              <div class="tot" id="tEB"><span>Entrega</span><span id="tE"></span></div>
+              <div class="tot f"><span>Total</span><span id="tT"></span></div>
+            </div>
+
+            <button class="btn primario" type="submit" id="enviar"
+              >Enviar pedido no WhatsApp</button
+            >
+            <p class="rodape">Você será levado ao WhatsApp para confirmar.</p>
+          </div>
+        </form>
+
+        <div class="passo confirma" data-passo="3" hidden role="status" aria-live="polite">
+          <span class="confirma-icone" aria-hidden="true">✓</span>
+          <h2>Pedido enviado!</h2>
+          <p>Se o WhatsApp não abriu, use o botão abaixo para enviar a mensagem.</p>
+          <p class="confirma-total">Total: <b id="confirmaTotal"></b></p>
+          <a class="btn primario" id="abrirZap" href="#" target="_blank" rel="noopener"
+            >Abrir WhatsApp</a
+          >
+          <button class="btn secundario" type="button" id="novoPedido">Fazer novo pedido</button>
+        </div>
       </div>
-      <button class="btn" id="add"><span>Adicionar</span><span id="aP"></span></button>
     </div>
-  </div>
-</dialog>
+  </dialog>
 
-<dialog id="dC">
-  <form class="sh" id="form" method="dialog">
-    <h2>Seu pedido</h2>
-    <div id="lista"></div>
-    <fieldset aria-label="Entrega ou retirada">
-      <label><input type="radio" name="modo" value="Entrega" checked />Entrega</label>
-      <label><input type="radio" name="modo" value="Retirada" />Retirada</label>
-    </fieldset>
-    <label class="campo">Nome<input name="nome" required autocomplete="name" /></label>
-    <label class="campo" id="endBox"
-      >Endereço de entrega<input
-        name="end"
-        autocomplete="street-address"
-        placeholder="Rua, número, bairro"
-      /></label
-    >
-    <label class="campo"
-      >Pagamento<select name="pag" id="pag">
-        {pagamentos.map((pagamento) => <option>{pagamento}</option>)}
-      </select></label
-    >
-    <div style="margin-top:14px">
-      <div class="tot"><span>Subtotal</span><span id="tS"></span></div>
-      <div class="tot" id="tEB"><span>Entrega</span><span id="tE"></span></div>
-      <div class="tot f"><span>Total</span><span id="tT"></span></div>
+  <dialog id="dI">
+    <div class="big">
+      <button class="fx" id="fI" aria-label="Fechar">×</button>
+      <div class="a" id="iArt"></div>
     </div>
-    <button class="btn" type="submit" style="margin-top:14px;width:100%;justify-content:center"
-      >Enviar pedido no WhatsApp</button
-    >
-    <button class="voltar" type="button" id="vC">Continuar escolhendo</button>
-  </form>
-</dialog>
+    <div class="sh">
+      <h2 id="iNome"></h2>
+      <p class="d" id="iDesc"></p>
+      <div class="ficha" id="iFicha" hidden>
+        <p id="iIng"></p>
+        <p id="iPor"></p>
+      </div>
+      <div id="iOps"></div>
+      <div id="iAdd"></div>
+      <label class="campo">Observação<textarea id="iObs" rows="2" placeholder="Ex.: sem cebola"></textarea></label>
+      <div class="go">
+        <div class="q">
+          <button id="m" aria-label="Diminuir">−</button>
+          <b id="qn">1</b>
+          <button id="M" aria-label="Aumentar">+</button>
+        </div>
+        <button class="btn" id="add"><span>Adicionar</span><span id="aP"></span></button>
+      </div>
+    </div>
+  </dialog>
 </div>
 
 <script
@@ -108,6 +185,7 @@ const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
   .carrinho--completo dialog::backdrop{background:rgba(0,0,0,.55)}
   @media (prefers-reduced-motion:reduce){.carrinho--completo dialog[open]{animation:none}}
   .carrinho--completo .fx{position:absolute;top:12px;left:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--fundo);display:grid;place-items:center;font-size:1.2rem;text-align:center;border:0;cursor:pointer;color:var(--texto)}
+  .carrinho--completo #dC .fx{left:auto;right:12px}
   .carrinho--completo .big{height:230px;position:relative}.carrinho--completo .big .a{height:100%}
   .carrinho--completo .big .a svg{width:100%;height:100%;display:block}
   .carrinho--completo .sh{padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -116,14 +194,21 @@ const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
   .carrinho--completo .ficha p{margin:0}
   .carrinho--completo .ficha p + p{margin-top:4px}
   .carrinho--completo .ficha b{color:var(--texto);font-weight:600}
+  .carrinho--completo .add-rotulo{margin:14px 0 6px;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .carrinho--completo .op{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:8px;border-radius:14px;background:var(--superficie);cursor:pointer}
   .carrinho--completo .op span{flex:1}.carrinho--completo .op input{accent-color:var(--destaque);width:20px;height:20px}
   .carrinho--completo .op:has(input:checked){outline:2px solid var(--destaque)}
+  .carrinho--completo .op.add b{color:var(--destaque);font-size:.82rem;white-space:nowrap}
   .carrinho--completo .go{display:flex;gap:10px;margin-top:18px}
   .carrinho--completo .q{display:flex;align-items:center;gap:14px;background:var(--superficie);border-radius:14px;padding:0 6px}
   .carrinho--completo .q button{width:36px;height:46px;font-size:1.3rem;text-align:center;color:var(--destaque);font-weight:700;border:0;background:none;cursor:pointer}
   .carrinho--completo .btn{flex:1;border-radius:14px;background:var(--destaque);color:var(--textoDestaque);padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;font:inherit;cursor:pointer}
+  .carrinho--completo .btn.primario{width:100%;justify-content:center;text-align:center;text-decoration:none;margin-top:14px}
+  .carrinho--completo .btn.secundario{width:100%;justify-content:center;text-align:center;margin-top:8px;background:transparent;color:var(--texto);border:1.5px solid var(--linha)}
   .carrinho--completo .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha)}
+  .carrinho--completo .linha > span:first-child{flex:1;min-width:0;font-weight:500}
+  .carrinho--completo .linha small{color:var(--muted);font-weight:400}
+  .carrinho--completo .linha .extras{color:var(--destaque)}
   .carrinho--completo .qtd{display:flex;align-items:center;gap:10px}.carrinho--completo .qtd button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--destaque);color:var(--destaque);font-weight:700;text-align:center;background:none;cursor:pointer;font:inherit}
   .carrinho--completo fieldset{border:0;padding:0;margin:14px 0 0;display:flex;gap:8px}
   .carrinho--completo fieldset label{flex:1;text-align:center;padding:10px;border-radius:12px;background:var(--superficie);font-weight:500;cursor:pointer}
@@ -133,7 +218,48 @@ const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
   .carrinho--completo .campo{display:block;margin-top:12px;font-weight:500;font-size:.92rem}
   .carrinho--completo .campo input,.carrinho--completo .campo select,.carrinho--completo .campo textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1.5px solid var(--linha);border-radius:12px;font:inherit;background:var(--fundo);color:var(--texto)}
   .carrinho--completo .tot{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}.carrinho--completo .tot.f{color:var(--texto);font-weight:700;font-size:1.15rem;padding-top:10px}
-  .carrinho--completo .voltar{width:100%;text-align:center;color:var(--muted);padding:12px 0 0;background:none;border:0;font:inherit;cursor:pointer}
   .carrinho--completo .barra{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:608px;margin:0 auto;z-index:6;display:none;box-shadow:0 10px 30px #0004;border-radius:16px}
   .carrinho--completo .barra.on{display:block}.carrinho--completo .barra .btn{width:100%;padding:16px 18px}
+
+  /* Carrinho compartilhado entre a folha (mobile) e a lateral (desktop) */
+  .carrinho--completo .carrinho-ui{display:block;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));font-size:.95rem}
+  .carrinho--completo dialog .carrinho-ui{padding-top:56px}
+  .carrinho--completo .passo[hidden]{display:none}
+  .carrinho--completo .passo:focus{outline:none}
+  .carrinho--completo .passo-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .carrinho--completo .passo-rotulo{display:block;color:var(--muted);font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .carrinho--completo .passo-topo h2{margin:2px 0 0;font-size:1.5rem;letter-spacing:-.01em;font-family:var(--fonte-titulo,"Bricolage Grotesque",sans-serif)}
+  .carrinho--completo .passo-qtd{flex:none;color:var(--muted);font-size:.82rem;padding-top:4px;white-space:nowrap}
+  .carrinho--completo .lista{display:flex;flex-direction:column}
+  .carrinho--completo .vazio{padding:28px 0;text-align:center;color:var(--muted)}
+  .carrinho--completo .vazio p{margin:0 0 4px;font-weight:600;color:var(--texto)}
+  .carrinho--completo .sugestoes{margin-top:18px}
+  .carrinho--completo .sugestoes h3{margin:0 0 8px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .carrinho--completo .sugestoes-lista{display:flex;flex-direction:column;gap:6px}
+  .carrinho--completo .sugestao{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:var(--superficie);color:var(--texto);font:inherit;text-align:left;cursor:pointer}
+  .carrinho--completo .sugestao span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .carrinho--completo .sugestao b{font-size:.85rem;color:var(--muted)}
+  .carrinho--completo .sugestao .mais{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--destaque);color:var(--textoDestaque);font-weight:700;line-height:1}
+  .carrinho--completo .resumo{margin-top:18px;padding-top:12px;border-top:1px solid var(--linha)}
+  .carrinho--completo .voltar-topo{display:inline-flex;align-items:center;gap:4px;margin:0 0 14px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+  .carrinho--completo .dica{display:block;margin-top:4px;color:var(--muted);font-size:.76rem}
+  .carrinho--completo .rodape{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.76rem}
+  .carrinho--completo .confirma{text-align:center;padding:12px 0}
+  .carrinho--completo .confirma-icone{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--destaque);color:var(--textoDestaque);font-size:2rem;font-weight:700}
+  .carrinho--completo .confirma h2{margin:0 0 8px;font-family:var(--fonte-titulo,"Bricolage Grotesque",sans-serif);font-size:1.5rem}
+  .carrinho--completo .confirma p{margin:0 0 16px;color:var(--muted)}
+  .carrinho--completo .confirma .confirma-total{color:var(--texto);font-weight:600}
+  .carrinho--completo .confirma .btn{margin-top:8px}
+
+  @media (min-width:1024px){
+    .carrinho--completo .barra{display:none!important}
+    .carrinho--completo .lateral{position:fixed;top:0;right:0;bottom:0;z-index:40;display:none;flex-direction:column;width:360px;background:var(--fundo);border-left:1px solid var(--linha);box-shadow:-12px 0 40px #0002}
+    .carrinho--completo .lateral.on{display:flex}
+    .carrinho--completo .lateral-host{flex:1;overflow:auto;overscroll-behavior:contain}
+    .carrinho--completo .lateral .carrinho-ui{min-height:100%;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+    body.flow-com-lateral{--flow-sidebar:360px;padding-right:var(--flow-sidebar);padding-bottom:0}
+  }
+  @media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+    body{transition:padding-right .2s ease}
+  }
 </style>
