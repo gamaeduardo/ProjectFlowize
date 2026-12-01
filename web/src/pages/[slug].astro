@@ -5,6 +5,7 @@ import Simples from '../components/menu/Simples.astro';
 import Balcao from '../components/menu/estruturas/Balcao.astro';
 import Lista from '../components/menu/estruturas/Lista.astro';
 import Revista from '../components/menu/estruturas/Revista.astro';
+import Splash from '../components/menu/Splash.astro';
 import Vitrine from '../components/menu/estruturas/Vitrine.astro';
 import { getClientes } from '../lib/clients';
 import { moldeDoCliente, pacoteDoCliente, temaDoCliente } from '../lib/moldes';
@@ -128,6 +129,10 @@ if (mostrarCardapio && (teste || ativo) && !contarVisitas) {
             <Simples cfg={cfg} slug={slug} />
           ) : (
             <Completo cfg={cfg} slug={slug} />
+          )}
+
+          {pacote === 'completo' && cfg.splash !== false && (
+            <Splash cfg={cfg} slug={slug} molde={molde} />
           )}
         </div>
 

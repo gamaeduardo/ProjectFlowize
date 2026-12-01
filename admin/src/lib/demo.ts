@@ -30,6 +30,9 @@ type JsonCliente = {
   molde?: string;
   pacote: 'simples' | 'completo';
   status: 'dev' | 'teste' | 'ativo' | 'inativo';
+  splash?: boolean;
+  banners?: unknown;
+  faixa?: string;
   whatsapp: string;
   instagram?: string;
   endereco?: string;
@@ -52,6 +55,9 @@ function montar(slug: string, dados: JsonCliente): Cliente {
     status: dados.status,
     teste_ate: null,
     manutencao: false,
+    splash: dados.splash ?? true,
+    banners: (dados.banners as Cliente['banners']) ?? [],
+    faixa: dados.faixa ?? null,
     logo: dados.logo ?? null,
     molde: dados.molde ?? null,
     whatsapp: dados.whatsapp,

@@ -10,6 +10,10 @@ type LinhaCliente = {
   status: 'dev' | 'teste' | 'ativo' | 'inativo';
   teste_ate: string | null;
   manutencao: boolean | null;
+  /** Abertura curta, banners e faixa do Completo. */
+  splash: boolean | null;
+  banners: unknown;
+  faixa: string | null;
   whatsapp: string;
   instagram: string | null;
   /** Colunas criadas pela migration dos moldes. */
@@ -88,6 +92,9 @@ async function carregarDoSupabase(url: string, chave: string): Promise<Cliente[]
         status: linha.status,
         teste_ate: linha.teste_ate ?? undefined,
         manutencao: linha.manutencao ?? undefined,
+        splash: linha.splash ?? undefined,
+        banners: linha.banners ?? undefined,
+        faixa: linha.faixa ?? undefined,
         nome: linha.nome,
         slogan: linha.slogan ?? undefined,
         logo: linha.logo ?? undefined,

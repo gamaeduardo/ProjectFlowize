@@ -1,0 +1,86 @@
+---
+import type { Molde } from '../../lib/moldes';
+import type { MenuConfig } from '../../lib/schema';
+
+interface Props {
+  cfg: MenuConfig;
+  slug: string;
+  molde?: Molde;
+}
+
+const { cfg, slug, molde } = Astro.props;
+const nomeCurto = cfg.nome.split(/\s+/).filter((palavra) => palavra.length > 2);
+const iniciais = (
+  (nomeCurto[0]?.[0] ?? cfg.nome[0] ?? '') +
+  (nomeCurto[nomeCurto.length - 1]?.[0] ?? '')
+).toUpperCase();
+---
+
+<div
+  class="flow-splash"
+  id="flow-splash"
+  aria-hidden="true"
+  style={molde ? `--flow-padrao:url('${molde.arte.pattern}')` : undefined}
+>
+  {molde && <img class="flow-splash-arte" src={molde.arte.hero} alt="" width="320" height="320" />}
+  <div class="flow-splash-conteudo">
+    <span class="flow-splash-marca">
+      {cfg.logo ? <img src={cfg.logo} alt="" width="82" height="82" /> : iniciais}
+    </span>
+    <span class="flow-splash-nome">{cfg.nome}</span>
+    <span class="flow-splash-linha"></span>
+  </div>
+</div>
+
+<script is:inline define:vars={{ slug }}>
+  (() => {
+    const el = document.getElementById('flow-splash');
+    if (!el) return;
+
+    // Uma abertura por sessão, por cardápio.
+    const chave = 'flowize:splash:' + slug;
+    let jaMostrou = false;
+    try {
+      jaMostrou = sessionStorage.getItem(chave) === '1';
+      if (!jaMostrou) sessionStorage.setItem(chave, '1');
+    } catch {
+      // Modo privado: mostra uma vez por carregamento.
+    }
+    if (jaMostrou) {
+      el.remove();
+      return;
+    }
+
+    const reduzir = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if (reduzir) {
+      setTimeout(() => el.remove(), 260);
+      return;
+    }
+
+    setTimeout(() => {
+      el.classList.add('sai');
+      setTimeout(() => el.remove(), 320);
+    }, 640);
+  })();
+</script>
+
+<style is:global>
+  .flow-splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:var(--capa);color:var(--textoCapa);animation:flow-splash-auto .8s ease .1s forwards}
+  .flow-splash::after{content:"";position:absolute;inset:0;background-image:var(--flow-padrao);background-repeat:repeat;background-size:160px;opacity:.07;pointer-events:none}
+  .flow-splash-arte{position:absolute;right:-52px;bottom:-58px;width:260px;height:260px;opacity:.9;filter:drop-shadow(0 22px 28px #0007);pointer-events:none}
+  .flow-splash-conteudo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px;text-align:center;animation:flow-splash-entra .45s ease both}
+  .flow-splash-marca{display:grid;place-items:center;width:82px;height:82px;border-radius:24px;overflow:hidden;background:color-mix(in srgb,var(--textoCapa) 16%,transparent);font-family:var(--fonte-titulo,"Bricolage Grotesque",sans-serif);font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+  .flow-splash-marca img{width:100%;height:100%;object-fit:cover}
+  .flow-splash-nome{font-family:var(--fonte-titulo,"Bricolage Grotesque",sans-serif);font-size:clamp(1.5rem,6vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;max-width:15ch}
+  .flow-splash-linha{display:block;width:44px;height:2px;border-radius:2px;background:var(--destaque)}
+  .flow-splash.sai{animation:flow-splash-sai .3s ease forwards}
+
+  @keyframes flow-splash-entra{from{opacity:0;transform:translateY(10px) scale(.97)}}
+  @keyframes flow-splash-auto{to{opacity:0;visibility:hidden;pointer-events:none}}
+  @keyframes flow-splash-sai{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+  @media (prefers-reduced-motion:reduce){
+    .flow-splash{animation:flow-splash-auto .3s linear .2s forwards}
+    .flow-splash-conteudo,.flow-splash.sai{animation:none}
+  }
+</style>

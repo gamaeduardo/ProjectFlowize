@@ -254,5 +254,11 @@
         }
       ]
     }
-  ]
+  ],
+  "splash": true,
+  "banners": [
+    { "titulo": "Combo da casa", "texto": "Burger + fritas + bebida", "link": "#c0" },
+    { "titulo": "Happy hour", "texto": "Chopp gelado a partir das 18h", "link": "#c1" }
+  ],
+  "faixa": "Frete grátis acima de R$ 60 · Pedido direto no WhatsApp"
 }

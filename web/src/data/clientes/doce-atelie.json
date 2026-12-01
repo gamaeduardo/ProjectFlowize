@@ -173,5 +173,11 @@
         }
       ]
     }
-  ]
+  ],
+  "splash": true,
+  "banners": [
+    { "titulo": "Bolo do dia", "texto": "Fatias fresquinhas até acabar", "link": "#c0" },
+    { "titulo": "Kit festa", "texto": "Bolos, doces e velas em um só pedido", "link": "#c1" }
+  ],
+  "faixa": "Encomendas para festas com 2 dias de antecedência"
 }

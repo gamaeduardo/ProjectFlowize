@@ -1,0 +1,51 @@
+---
+import { iconeCategoria, iconeDestaque } from '../../lib/icones';
+
+interface Props {
+  categorias: Array<{ nome: string; foto?: string }>;
+  destaque?: { href: string; rotulo: string };
+  /** No Simples, o atalho fica só com texto. */
+  mostrarIcones?: boolean;
+}
+
+const { categorias, destaque, mostrarIcones = true } = Astro.props;
+---
+
+<nav class="cats" aria-label="Categorias">
+  {
+    destaque && (
+      <a href={destaque.href} data-busca-link class="cat-destaque">
+        {mostrarIcones && (
+          <span class="cat-mini" aria-hidden="true">
+            <Fragment set:html={iconeDestaque()} />
+          </span>
+        )}
+        <span>{destaque.rotulo}</span>
+      </a>
+    )
+  }
+  {
+    categorias.map((categoria, i) => (
+      <a href={`#c${i}`} data-busca-link>
+        {mostrarIcones && (
+          <span class="cat-mini" aria-hidden="true">
+            {categoria.foto ? (
+              <img src={categoria.foto} alt="" loading="lazy" width="20" height="20" />
+            ) : (
+              <Fragment set:html={iconeCategoria(categoria.nome)} />
+            )}
+          </span>
+        )}
+        <span>{categoria.nome}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<style is:global>
+  .cats a{display:inline-flex;align-items:center;gap:7px}
+  .cats .cat-mini{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;overflow:hidden;flex:none;background:color-mix(in srgb,var(--texto) 9%,transparent)}
+  .cats .cat-mini img{width:100%;height:100%;object-fit:cover;display:block}
+  .cats .cat-mini svg{width:13px;height:13px;display:block}
+  .cats .cat-destaque .cat-mini{background:color-mix(in srgb,var(--textoDestaque) 22%,transparent)}
+</style>

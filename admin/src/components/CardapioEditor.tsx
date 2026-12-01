@@ -136,6 +136,25 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
     }
   }
 
+  async function subirFotoCategoria(ci: number, evento: ChangeEvent<HTMLInputElement>) {
+    const arquivo = evento.target.files?.[0];
+    evento.target.value = '';
+    if (!arquivo) return;
+
+    const chave = `cat-${ci}`;
+    setErro('');
+    setEnviando(chave);
+
+    try {
+      const url = await enviarFoto(arquivo, slug);
+      alterarCategoria(ci, { foto: url });
+    } catch (e) {
+      setErro((e as Error).message);
+    } finally {
+      setEnviando('');
+    }
+  }
+
   async function subirFoto(ci: number, ii: number, evento: ChangeEvent<HTMLInputElement>) {
     const arquivo = evento.target.files?.[0];
     evento.target.value = '';
@@ -213,6 +232,34 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
                 ×
               </button>
             </div>
+          </div>
+
+          <div className="campo largura-total" style={{ marginTop: 8 }}>
+            <label htmlFor={`categoria-${ci}-foto`}>Foto da categoria</label>
+            <div className="foto-campo">
+              {categoria.foto ? (
+                <img className="foto-previa" src={categoria.foto} alt="" />
+              ) : (
+                <span className="foto-previa" aria-hidden="true" />
+              )}
+              <input
+                id={`categoria-${ci}-foto`}
+                type="text"
+                value={categoria.foto ?? ''}
+                placeholder="https://…"
+                onChange={(e) => alterarCategoria(ci, { foto: e.target.value || undefined })}
+              />
+              <label className="btn btn-contorno btn-pequeno upload">
+                {enviando === `cat-${ci}` ? 'Enviando…' : 'Enviar'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => subirFotoCategoria(ci, e)}
+                  disabled={enviando === `cat-${ci}`}
+                />
+              </label>
+            </div>
+            <small>Sem foto, o cardápio usa um ícone de linha.</small>
           </div>
 
           {categoria.itens.map((item, ii) => {

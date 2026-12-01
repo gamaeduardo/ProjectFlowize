@@ -154,5 +154,10 @@
         }
       ]
     }
-  ]
+  ],
+  "splash": false,
+  "banners": [
+    { "titulo": "Sanduíche + batata", "texto": "O clássico do beco", "link": "#c0" }
+  ],
+  "faixa": "Café da manhã servido até 11h"
 }

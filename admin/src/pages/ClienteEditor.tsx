@@ -1,5 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import BannersEditor from '../components/BannersEditor';
 import CardapioEditor from '../components/CardapioEditor';
 import ResultadoTeste from '../components/ResultadoTeste';
 import SeloStatus from '../components/SeloStatus';
@@ -40,6 +41,9 @@ function vazio(): ClienteEntrada {
     status: 'teste',
     teste_ate: somarDias(hojeISO(), 15),
     manutencao: false,
+    splash: true,
+    banners: [],
+    faixa: null,
     logo: null,
     molde: null,
     whatsapp: '',
@@ -66,7 +70,13 @@ function deCliente(cliente: Cliente): ClienteEntrada {
   delete copia.created_at;
   delete copia.updated_at;
   delete copia.published_at;
-  return copia as ClienteEntrada;
+  return {
+    ...vazio(),
+    ...copia,
+    splash: copia.splash ?? true,
+    banners: copia.banners ?? [],
+    faixa: copia.faixa ?? null,
+  } as ClienteEntrada;
 }
 
 /** Cliente novo a partir de um lead: aproveita nome, contato e bairro. */
@@ -182,6 +192,9 @@ export default function ClienteEditor() {
       status: dados.status,
       teste_ate: dados.teste_ate || undefined,
       manutencao: dados.manutencao,
+      splash: dados.splash,
+      banners: dados.banners,
+      faixa: dados.faixa?.trim() || undefined,
       nome: dados.nome.trim(),
       slogan: dados.slogan?.trim() || undefined,
       logo: dados.logo?.trim() || undefined,
@@ -593,6 +606,20 @@ export default function ClienteEditor() {
             </div>
 
             <div className="campo">
+              <label htmlFor="splash">Splash de abertura</label>
+              <label className="interruptor">
+                <input
+                  id="splash"
+                  type="checkbox"
+                  checked={dados.splash !== false}
+                  onChange={(e) => atualizar({ splash: e.target.checked })}
+                />
+                <span>Mostrar abertura curta ao abrir o cardápio</span>
+              </label>
+              <small>Só no Completo. Aparece uma vez por sessão e dura menos de 1 segundo.</small>
+            </div>
+
+            <div className="campo">
               <label htmlFor="status">Status</label>
               <select
                 id="status"
@@ -785,21 +812,39 @@ export default function ClienteEditor() {
       )}
 
       {aba === 'cardapio' && (
-        <div className="cartao">
-          <div className="cartao-topo">
-            <div>
-              <h2>Categorias e itens</h2>
-              <p>O cardápio é validado ao salvar. Itens sem preço nem opções não passam.</p>
+        <>
+          <div className="cartao">
+            <div className="cartao-topo">
+              <div>
+                <h2>Banners e faixa</h2>
+                <p>Blocos estáticos no topo do cardápio. Até 3 banners, sem autoplay.</p>
+              </div>
             </div>
+
+            <BannersEditor
+              banners={dados.banners}
+              faixa={dados.faixa}
+              slug={dados.slug}
+              onChange={(mudanca) => atualizar(mudanca)}
+            />
           </div>
 
-          <CardapioEditor
-            categorias={dados.categorias}
-            slug={dados.slug}
-            pacote={dados.pacote}
-            onChange={(categorias) => atualizar({ categorias })}
-          />
-        </div>
+          <div className="cartao">
+            <div className="cartao-topo">
+              <div>
+                <h2>Categorias e itens</h2>
+                <p>O cardápio é validado ao salvar. Itens sem preço nem opções não passam.</p>
+              </div>
+            </div>
+
+            <CardapioEditor
+              categorias={dados.categorias}
+              slug={dados.slug}
+              pacote={dados.pacote}
+              onChange={(categorias) => atualizar({ categorias })}
+            />
+          </div>
+        </>
       )}
 
       {aba === 'financeiro' && (

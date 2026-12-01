@@ -1,11 +1,15 @@
 ---
 import { artSvg } from '../../../lib/art';
+import { textoBusca } from '../../../lib/busca';
 import { money } from '../../../lib/format';
 import { normalizarCompleto, normalizarSimples } from '../../../lib/menu';
 import { pacoteDoCliente, type Molde } from '../../../lib/moldes';
 import type { Item, MenuConfig } from '../../../lib/schema';
+import Banners from '../Banners.astro';
+import Busca from '../Busca.astro';
 import CarrinhoCompleto from '../carrinho/Completo.astro';
 import CarrinhoSimples from '../carrinho/Simples.astro';
+import NavCategorias from '../NavCategorias.astro';
 
 interface Props {
   cfg: MenuConfig;
@@ -28,8 +32,14 @@ const categorias = (completo ? cheio.categorias : simples.categorias) as Array<{
   itens: ItemLista[];
 }>;
 
+const destaques = completo ? cheio.todos.filter((item) => item.destaque).slice(0, 6) : [];
 const pagamentos = cfg.pagamentos?.length ? cfg.pagamentos : ['Pix'];
 const taxa = cfg.taxa ?? 0;
+
+const categoriaDoItem = new Map<number, string>();
+categorias.forEach((categoria) =>
+  categoria.itens.forEach((item) => categoriaDoItem.set(item.i, categoria.nome)),
+);
 
 const nomeCurto = cfg.nome.split(/\s+/).filter((palavra) => palavra.length > 2);
 const iniciais = (
@@ -77,20 +87,65 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   }
 </header>
 
-<nav class="cats" aria-label="Categorias">
-  {categorias.map((categoria, i) => <a href={`#c${i}`}>{categoria.nome}</a>)}
-</nav>
+<Banners cfg={cfg} />
+<Busca cfg={cfg} slug={slug} />
+<NavCategorias
+  categorias={categorias}
+  mostrarIcones={completo}
+  destaque={destaques.length > 0 ? { href: '#destaques', rotulo: 'Mais pedidos' } : undefined}
+/>
 
 <main>
   {
+    destaques.length > 0 && (
+      <section id="destaques" data-busca-secao>
+        <div class="secao-cabeca">
+          <h2>Mais pedidos</h2>
+          <a class="ver-todos" href="#c0">Ver todos</a>
+        </div>
+        <div class="carrossel">
+          {destaques.map((item) => (
+            <button
+              class={`destaque-card${item.esgotado ? ' esgotado' : ''}`}
+              data-i={item.i}
+              data-busca-item
+              data-texto={textoBusca(item, categoriaDoItem.get(item.i) ?? '')}
+              disabled={item.esgotado}
+            >
+              <span class="destaque-foto" style={item.cor ? `background:${item.cor}` : undefined}>
+                {item.etiqueta ? (
+                  <span class={`etq etq-${item.etiqueta}`}>{ETIQUETAS[item.etiqueta]}</span>
+                ) : (
+                  <span class="etq etq-mais">Mais pedido</span>
+                )}
+                {item.foto ? (
+                  <img src={item.foto} alt="" loading="lazy" />
+                ) : (
+                  <Fragment set:html={artSvg(item.arte)} />
+                )}
+              </span>
+              <span class="destaque-txt">
+                <b>{item.nome}</b>
+                <span class="p">{precoTexto(item)}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
     categorias.map((categoria, i) => (
-      <section id={`c${i}`}>
+      <section id={`c${i}`} data-busca-secao>
         <h2>{categoria.nome}</h2>
         {categoria.itens.map((item) =>
           completo ? (
             <button
               class={`item${item.esgotado ? ' esgotado' : ''}`}
               data-i={item.i}
+              data-busca-item
+              data-texto={textoBusca(item, categoria.nome)}
               disabled={item.esgotado}
             >
               <span class="thumb" style={item.cor ? `background:${item.cor}` : undefined}>
@@ -183,6 +238,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
 
 <style is:global>
   :where(:root){--destaque:#8a4b2a;--textoDestaque:#fff8ef;--capa:#2b1c12;--fundo:#fffaf2;--texto:#2b1c12;--superficie:#f6ead9;--fonte-titulo:Georgia,"Times New Roman",serif;--fonte-texto:"Instrument Sans",system-ui,sans-serif;--raio:14px;--muted:color-mix(in srgb,var(--texto) 58%,var(--fundo));--linha:color-mix(in srgb,var(--texto) 13%,var(--fundo))}
+  .molde--lista{--flow-largura:720px;--flow-pad:18px}
   *{box-sizing:border-box}
   html{scroll-padding-top:64px}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -207,6 +263,19 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
 
   .molde--lista main{max-width:720px;margin:0 auto;padding:8px 18px 40px}
   .molde--lista section h2{font-size:1.5rem;margin:28px 0 4px}
+  .molde--lista .secao-cabeca{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 4px}
+  .molde--lista .secao-cabeca h2{margin:0}
+  .molde--lista .ver-todos{flex:none;color:var(--destaque);font-size:.8rem;font-weight:600;text-decoration:none;white-space:nowrap}
+  .molde--lista .ver-todos:hover{text-decoration:underline;text-underline-offset:2px}
+  .molde--lista .carrossel{display:flex;gap:12px;overflow-x:auto;margin:8px -18px 0;padding:0 18px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .molde--lista .destaque-card{display:flex;flex:0 0 150px;flex-direction:column;overflow:hidden;border-radius:var(--raio);background:var(--superficie);scroll-snap-align:start}
+  .molde--lista .destaque-foto{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--superficie)}
+  .molde--lista .destaque-foto img,.molde--lista .destaque-foto svg{width:100%;height:100%;object-fit:cover;display:block}
+  .molde--lista .destaque-txt{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}
+  .molde--lista .destaque-txt b{font-size:.92rem;line-height:1.2}
+  .molde--lista .destaque-txt .p{font-size:.86rem}
+  .molde--lista .destaque-card.esgotado{opacity:.6}
+  .molde--lista .destaque-card.esgotado .destaque-foto{filter:grayscale(1)}
   .molde--lista .item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;width:100%;padding:16px 0;border-bottom:1px solid var(--linha)}
   .molde--lista .item.sem-thumb{grid-template-columns:1fr auto}
   .molde--lista .item:last-child{border-bottom:0}
@@ -226,6 +295,8 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   .molde--lista .item.esgotado .thumb{filter:grayscale(1);opacity:.6}
 
   .molde--lista .etq{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--superficie);color:var(--texto);white-space:nowrap}
+  .molde--lista .destaque-foto .etq{position:absolute;top:8px;left:8px;z-index:1;box-shadow:0 1px 5px #0003}
+  .molde--lista .etq-mais{background:var(--destaque);color:var(--textoDestaque)}
   .molde--lista .etq-novo{background:var(--destaque);color:var(--textoDestaque)}
   .molde--lista .etq-classico{background:#3b332f;color:#fff}
   .molde--lista .etq-popular{background:#f1c04f;color:#3a2a08}

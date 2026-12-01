@@ -17,6 +17,14 @@ export const adicionalSchema = z.object({
   preco: z.number().nonnegative(),
 });
 
+/** Banner estático do Completo. Sem autoplay: é só um bloco de conteúdo. */
+export const bannerSchema = z.object({
+  titulo: z.string().min(1),
+  texto: z.string().optional(),
+  foto: z.string().optional(),
+  link: z.string().optional(),
+});
+
 export const itemSchema = z
   .object({
     nome: z.string().min(1),
@@ -42,6 +50,8 @@ export const itemSchema = z
 
 export const categoriaSchema = z.object({
   nome: z.string().min(1),
+  /** Foto da categoria; sem ela, o cardápio usa um ícone de linha. */
+  foto: z.string().optional(),
   itens: z.array(itemSchema).min(1),
 });
 
@@ -75,6 +85,12 @@ export const menuConfigSchema = z.object({
     .optional(),
   /** Pausa o cardápio com página amigável, sem mudar o status. */
   manutencao: z.boolean().optional(),
+  /** Abertura curta ao carregar. Só no Completo; ativa por padrão. */
+  splash: z.boolean().optional(),
+  /** Até 3 banners estáticos, sem autoplay. Só no Completo. */
+  banners: z.array(bannerSchema).max(3).optional(),
+  /** Faixa promocional em bloco. Só no Completo. */
+  faixa: z.string().optional(),
   nome: z.string().min(1),
   slogan: z.string().optional(),
   endereco: z.string().optional(),
@@ -134,4 +150,5 @@ export type Item = z.infer<typeof itemSchema>;
 export type Categoria = z.infer<typeof categoriaSchema>;
 export type Arte = z.infer<typeof arteSchema>;
 export type Adicional = z.infer<typeof adicionalSchema>;
+export type Banner = z.infer<typeof bannerSchema>;
 export type Etiqueta = z.infer<typeof etiquetaSchema>;

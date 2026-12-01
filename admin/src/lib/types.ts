@@ -1,9 +1,9 @@
 // Cópia fiel de web/src/lib/schema.ts.
 // Rode `npm run checar-schema` no admin depois de mudar o schema no site.
 
-import type { Categoria } from './schema';
+import type { Banner, Categoria } from './schema';
 
-export type { MenuConfig, Item, Categoria, Arte } from './schema';
+export type { MenuConfig, Item, Categoria, Arte, Banner } from './schema';
 
 export type Status = 'dev' | 'teste' | 'ativo' | 'inativo';
 export type Pacote = 'simples' | 'completo';
@@ -20,6 +20,12 @@ export type Cliente = {
   teste_ate: string | null;
   /** Pausa o cardápio sem mudar o status nem parar a cobrança. */
   manutencao: boolean;
+  /** Abertura curta ao carregar. Só no Completo; ativa por padrão. */
+  splash: boolean;
+  /** Até 3 banners estáticos, sem autoplay. Só no Completo. */
+  banners: Banner[];
+  /** Faixa promocional em bloco. Só no Completo. */
+  faixa: string | null;
   /** Logo do cliente. Sem ela, o cardápio usa as iniciais. */
   logo: string | null;
   /** Molde escolhido (ver moldes.json). */

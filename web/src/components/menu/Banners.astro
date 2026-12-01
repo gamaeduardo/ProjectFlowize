@@ -1,0 +1,63 @@
+---
+import { pacoteDoCliente } from '../../lib/moldes';
+import type { MenuConfig } from '../../lib/schema';
+
+interface Props {
+  cfg: MenuConfig;
+}
+
+const { cfg } = Astro.props;
+const completo = pacoteDoCliente(cfg) === 'completo';
+const banners = completo ? (cfg.banners ?? []).filter((banner) => banner.titulo.trim()) : [];
+const faixa = completo ? cfg.faixa?.trim() : '';
+
+const externo = (link?: string) => Boolean(link && /^https?:\/\//i.test(link));
+---
+
+{
+  (banners.length > 0 || faixa) && (
+    <section class="flow-banners" aria-label="Destaques da loja">
+      {faixa && <p class="flow-faixa">{faixa}</p>}
+      {banners.length > 0 && (
+        <div class="flow-banners-lista">
+          {banners.map((banner) => (
+            <a
+              class="flow-banner"
+              href={banner.link || undefined}
+              target={externo(banner.link) ? '_blank' : undefined}
+              rel={externo(banner.link) ? 'noopener' : undefined}
+            >
+              {banner.foto && (
+                <span class="flow-banner-foto">
+                  <img src={banner.foto} alt="" loading="lazy" />
+                </span>
+              )}
+              <span class="flow-banner-txt">
+                <b>{banner.titulo}</b>
+                {banner.texto && <span>{banner.texto}</span>}
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
+
+<style is:global>
+  .flow-banners{width:100%;max-width:var(--flow-largura,980px);margin:0 auto;padding:14px var(--flow-pad,20px) 0}
+  .flow-faixa{margin:0 0 10px;padding:10px 14px;border-radius:999px;background:var(--destaque);color:var(--textoDestaque,var(--tdest,#fff));font-size:.86rem;font-weight:600;line-height:1.3;text-align:center}
+  .flow-banners-lista{display:flex;gap:10px;overflow-x:auto;margin:0 calc(var(--flow-pad,20px) * -1);padding:0 var(--flow-pad,20px) 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .flow-banner{position:relative;display:flex;flex:0 0 86%;flex-direction:column;justify-content:flex-end;min-height:132px;max-width:380px;padding:16px;border-radius:var(--raio,18px);overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--destaque) 88%,#000),var(--capa,var(--hero,#1c1210)));color:var(--textoDestaque,var(--tdest,#fff));text-decoration:none;box-shadow:0 10px 26px #0002;scroll-snap-align:start}
+  .flow-banner-foto{position:absolute;inset:0;display:block}
+  .flow-banner-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .flow-banner-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 18%,#000b)}
+  .flow-banner-txt{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px}
+  .flow-banner-txt b{font-family:var(--fonte-titulo,"Bricolage Grotesque",sans-serif);font-size:1.15rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .flow-banner-txt span{font-size:.86rem;line-height:1.35;opacity:.92}
+
+  @media (min-width:760px){
+    .flow-banners-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));overflow:visible;margin:0;padding:0}
+    .flow-banner{flex:none;max-width:none;min-height:150px}
+  }
+</style>

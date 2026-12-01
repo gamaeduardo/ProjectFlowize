@@ -1,8 +1,12 @@
 ---
 import type { MenuConfig } from '../../lib/schema';
 import { artSvg } from '../../lib/art';
+import { textoBusca } from '../../lib/busca';
 import { money, safeJson } from '../../lib/format';
 import { normalizarCompleto } from '../../lib/menu';
+import Banners from './Banners.astro';
+import Busca from './Busca.astro';
+import NavCategorias from './NavCategorias.astro';
 
 interface Props {
   cfg: MenuConfig;
@@ -35,6 +39,11 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   const menor = Math.min(...item.ops.map((op) => op.preco));
   return `${item.ops.length > 1 ? 'a partir de ' : ''}${money(menor)}`;
 };
+
+const categoriaDoItem = new Map<number, string>();
+categorias.forEach((categoria) =>
+  categoria.itens.forEach((item) => categoriaDoItem.set(item.i, categoria.nome)),
+);
 ---
 <div class="menu menu--completo">
 
@@ -87,21 +96,28 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   </div>
 </section>
 
-<nav class="cats" aria-label="Categorias">
-  {destaques.length > 0 && <a href="#maisp">Mais pedidos</a>}
-  {categorias.map((categoria, i) => <a href={`#c${i}`}>{categoria.nome}</a>)}
-</nav>
+<Banners cfg={cfg} />
+<Busca cfg={cfg} slug={slug} />
+<NavCategorias
+  categorias={categorias}
+  destaque={destaques.length > 0 ? { href: '#maisp', rotulo: 'Mais pedidos' } : undefined}
+/>
 
 <main>
   {
     destaques.length > 0 && (
-      <section id="maisp">
-        <h2 class="s">Mais pedidos</h2>
+      <section id="maisp" data-busca-secao>
+        <div class="secao-cabeca">
+          <h2 class="s">Mais pedidos</h2>
+          <a class="ver-todos" href="#c0">Ver todos</a>
+        </div>
         <div class="car">
           {destaques.map((item) => (
             <button
               class={`card${item.esgotado ? ' esgotado' : ''}`}
               data-i={item.i}
+              data-busca-item
+              data-texto={textoBusca(item, categoriaDoItem.get(item.i) ?? '')}
               disabled={item.esgotado}
             >
               <span class="tags">
@@ -136,12 +152,14 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
 
   {
     categorias.map((categoria, i) => (
-      <section id={`c${i}`}>
+      <section id={`c${i}`} data-busca-secao>
         <h2 class="s">{categoria.nome}</h2>
         {categoria.itens.map((item) => (
           <button
             class={`row${item.esgotado ? ' esgotado' : ''}`}
             data-i={item.i}
+            data-busca-item
+            data-texto={textoBusca(item, categoria.nome)}
             disabled={item.esgotado}
           >
             <span class="x">
@@ -262,6 +280,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   :root:has(.menu--completo){--destaque:#d62828;--tdest:#fff;--fundo:#fff;--texto:#1f1a18;--sup:#f3efec;--hero:#1c1210;
   --muted:color-mix(in srgb,var(--texto) 60%,var(--fundo));--linha:color-mix(in srgb,var(--texto) 13%,var(--fundo));
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .menu--completo{--flow-largura:640px;--flow-pad:20px}
   @media (prefers-color-scheme:dark){:root:has(.menu--completo):not([data-theme="light"]){--fundo:#161110;--texto:#f4ede9;--sup:#241c1a}}
   :root:has(.menu--completo)[data-theme="dark"]{--fundo:#161110;--texto:#f4ede9;--sup:#241c1a}
   html:has(.menu--completo){background:var(--hero);scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -290,6 +309,10 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   .menu--completo .cats a:first-child{background:var(--destaque);color:var(--tdest)}
   .menu--completo main{max-width:640px;margin:0 auto}
   .menu--completo h2.s{font-size:1.35rem;margin:26px 20px 12px;letter-spacing:-.01em}
+  .menu--completo .secao-cabeca{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 20px 12px}
+  .menu--completo .secao-cabeca h2.s{margin:0}
+  .menu--completo .ver-todos{flex:none;color:var(--destaque);font-size:.82rem;font-weight:600;text-decoration:none;white-space:nowrap}
+  .menu--completo .ver-todos:hover{text-decoration:underline;text-underline-offset:2px}
   .menu--completo .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 6px;scrollbar-width:none}
   .menu--completo .card{position:relative;flex:0 0 156px;scroll-snap-align:start;background:var(--sup);border-radius:18px;overflow:hidden}
   .menu--completo .card .a{height:112px}.menu--completo .card .c{padding:10px 12px 12px;display:block}

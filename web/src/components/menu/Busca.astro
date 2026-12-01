@@ -1,0 +1,62 @@
+---
+import { pacoteDoCliente } from '../../lib/moldes';
+import type { MenuConfig } from '../../lib/schema';
+
+interface Props {
+  cfg: MenuConfig;
+  slug: string;
+}
+
+const { cfg, slug } = Astro.props;
+const completo = pacoteDoCliente(cfg) === 'completo';
+---
+
+{
+  completo && (
+    <div class="flow-busca" data-busca-slug={slug}>
+      <form class="flow-busca-form" role="search" data-busca>
+        <span class="flow-busca-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m16.5 16.5 4 4" />
+          </svg>
+        </span>
+        <input
+          class="flow-busca-input"
+          type="search"
+          placeholder="Buscar no cardápio"
+          aria-label="Buscar no cardápio"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button class="flow-busca-limpar" type="button" aria-label="Limpar busca" hidden>×</button>
+      </form>
+      <div class="flow-busca-hist" aria-label="Buscas recentes" hidden></div>
+      <p class="flow-busca-vazio" hidden>Nenhum item encontrado. Tente outro termo.</p>
+    </div>
+  )
+}
+
+<script>
+  import { iniciarBusca } from '../../scripts/busca';
+  iniciarBusca();
+</script>
+
+<style is:global>
+  .flow-busca{position:relative;z-index:4;width:100%;max-width:var(--flow-largura,980px);margin:0 auto;padding:12px var(--flow-pad,20px) 0}
+  .flow-busca-form{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border:1px solid var(--linha,color-mix(in srgb,var(--texto) 14%,var(--fundo)));border-radius:999px;background:var(--superficie,var(--sup,#f3efec));color:var(--texto)}
+  .flow-busca-icone{display:grid;place-items:center;flex:none;opacity:.55}
+  .flow-busca-icone svg{width:18px;height:18px}
+  .flow-busca-input{flex:1;min-width:0;padding:0;border:0;outline:none;background:none;color:inherit;font:inherit;font-size:.95rem}
+  .flow-busca-input::placeholder{color:var(--muted,color-mix(in srgb,var(--texto) 58%,var(--fundo)))}
+  .flow-busca-input::-webkit-search-cancel-button{display:none}
+  .flow-busca-limpar{display:grid;place-items:center;flex:none;width:28px;height:28px;border:0;border-radius:50%;background:color-mix(in srgb,var(--texto) 8%,transparent);color:inherit;font:inherit;font-size:1.1rem;line-height:1;cursor:pointer}
+  .flow-busca-limpar[hidden]{display:none}
+  .flow-busca-hist{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+  .flow-busca-hist[hidden]{display:none}
+  .flow-busca-hist-rotulo{margin-right:2px;color:var(--muted,color-mix(in srgb,var(--texto) 58%,var(--fundo)));font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .flow-busca-chip{padding:6px 12px;border:0;border-radius:999px;background:var(--superficie,var(--sup,#f3efec));color:var(--texto);font:inherit;font-size:.82rem;cursor:pointer}
+  .flow-busca-chip.limpar{background:none;color:var(--muted,color-mix(in srgb,var(--texto) 58%,var(--fundo)));text-decoration:underline;text-underline-offset:2px}
+  .flow-busca-vazio{margin:10px 0 0;color:var(--muted,color-mix(in srgb,var(--texto) 58%,var(--fundo)));font-size:.9rem}
+  .flow-busca-vazio[hidden]{display:none}
+</style>

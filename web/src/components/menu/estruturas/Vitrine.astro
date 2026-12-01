@@ -1,10 +1,14 @@
 ---
 import { artSvg } from '../../../lib/art';
+import { textoBusca } from '../../../lib/busca';
 import { money } from '../../../lib/format';
 import { normalizarCompleto } from '../../../lib/menu';
 import type { Molde } from '../../../lib/moldes';
 import type { MenuConfig } from '../../../lib/schema';
+import Banners from '../Banners.astro';
+import Busca from '../Busca.astro';
 import Carrinho from '../carrinho/Completo.astro';
+import NavCategorias from '../NavCategorias.astro';
 
 interface Props {
   cfg: MenuConfig;
@@ -38,6 +42,11 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   const menor = Math.min(...item.ops.map((op) => op.preco));
   return `${item.ops.length > 1 ? 'a partir de ' : ''}${money(menor)}`;
 };
+
+const categoriaDoItem = new Map<number, string>();
+categorias.forEach((categoria) =>
+  categoria.itens.forEach((item) => categoriaDoItem.set(item.i, categoria.nome)),
+);
 ---
 
 <div class="molde molde--vitrine">
@@ -79,26 +88,35 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   </div>
 </header>
 
-<nav class="cats" aria-label="Categorias">
-  {destaques.length > 0 && <a href="#destaques">Destaques</a>}
-  {categorias.map((categoria, i) => <a href={`#c${i}`}>{categoria.nome}</a>)}
-</nav>
+<Banners cfg={cfg} />
+<Busca cfg={cfg} slug={slug} />
+<NavCategorias
+  categorias={categorias}
+  destaque={destaques.length > 0 ? { href: '#destaques', rotulo: 'Mais pedidos' } : undefined}
+/>
 
 <main>
   {
     destaques.length > 0 && (
-      <section id="destaques" class="secao">
-        <h2>Destaques da casa</h2>
+      <section id="destaques" class="secao" data-busca-secao>
+        <div class="secao-cabeca">
+          <h2>Mais pedidos</h2>
+          <a class="ver-todos" href="#c0">Ver todos</a>
+        </div>
         <div class="carrossel">
           {destaques.map((item) => (
             <button
               class={`card destaque${item.esgotado ? ' esgotado' : ''}`}
               data-i={item.i}
+              data-busca-item
+              data-texto={textoBusca(item, categoriaDoItem.get(item.i) ?? '')}
               disabled={item.esgotado}
             >
               <span class="foto" style={item.cor ? `background:${item.cor}` : undefined}>
-                {item.etiqueta && (
+                {item.etiqueta ? (
                   <span class={`etq etq-${item.etiqueta}`}>{ETIQUETAS[item.etiqueta]}</span>
+                ) : (
+                  <span class="etq etq-mais">Mais pedido</span>
                 )}
                 {item.foto ? (
                   <img src={item.foto} alt="" loading="lazy" />
@@ -119,13 +137,15 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
 
   {
     categorias.map((categoria, i) => (
-      <section id={`c${i}`} class="secao">
+      <section id={`c${i}`} class="secao" data-busca-secao>
         <h2>{categoria.nome}</h2>
         <div class="grade">
           {categoria.itens.map((item) => (
             <button
               class={`card${item.esgotado ? ' esgotado' : ''}`}
               data-i={item.i}
+              data-busca-item
+              data-texto={textoBusca(item, categoria.nome)}
               disabled={item.esgotado}
             >
               <span class="foto" style={item.cor ? `background:${item.cor}` : undefined}>
@@ -161,6 +181,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
 
 <style is:global>
   :where(:root){--destaque:#ef5a2c;--textoDestaque:#fff8f2;--capa:#14100d;--fundo:#f7f1ea;--texto:#1d1512;--superficie:#efe3d6;--fonte-titulo:"Bricolage Grotesque","Instrument Sans",sans-serif;--fonte-texto:"Instrument Sans",system-ui,sans-serif;--raio:18px;--muted:color-mix(in srgb,var(--texto) 58%,var(--fundo));--linha:color-mix(in srgb,var(--texto) 13%,var(--fundo))}
+  .molde--vitrine{--flow-largura:980px;--flow-pad:20px}
   *{box-sizing:border-box}
   html{scroll-padding-top:64px}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -191,6 +212,10 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   .molde--vitrine main{max-width:980px;margin:0 auto;padding:0 20px 40px}
   .molde--vitrine .secao{margin-top:30px}
   .molde--vitrine .secao h2{font-size:clamp(1.4rem,5vw,1.8rem);margin:0 0 14px}
+  .molde--vitrine .secao-cabeca{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+  .molde--vitrine .secao-cabeca h2{margin:0}
+  .molde--vitrine .ver-todos{flex:none;color:var(--destaque);font-size:.82rem;font-weight:600;text-decoration:none;white-space:nowrap}
+  .molde--vitrine .ver-todos:hover{text-decoration:underline;text-underline-offset:2px}
   .molde--vitrine .carrossel{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
   .molde--vitrine .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   @media (min-width:760px){.molde--vitrine .grade{grid-template-columns:repeat(3,minmax(0,1fr))}.molde--vitrine .hero-arte{width:340px;height:340px;right:max(20px,calc((100vw - 980px)/2 + 20px));bottom:-40px}.molde--vitrine .slogan{max-width:34ch}.molde--vitrine .meta{max-width:520px}.molde--vitrine .hero{padding-left:max(22px,calc((100vw - 980px)/2 + 20px));padding-right:max(22px,calc((100vw - 980px)/2 + 20px))}.molde--vitrine .cats{padding-left:max(20px,calc((100vw - 980px)/2 + 20px));padding-right:max(20px,calc((100vw - 980px)/2 + 20px))}}
@@ -210,6 +235,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
   .molde--vitrine .card.esgotado .p{color:var(--muted)}
 
   .molde--vitrine .etq{position:absolute;top:10px;left:10px;z-index:1;font-family:var(--fonte-texto);font-size:.7rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:var(--fundo);color:var(--texto);box-shadow:0 1px 6px #0003}
+  .molde--vitrine .etq-mais{background:var(--destaque);color:var(--textoDestaque)}
   .molde--vitrine .etq-novo{background:var(--destaque);color:var(--textoDestaque)}
   .molde--vitrine .etq-classico{background:#3b332f;color:#fff}
   .molde--vitrine .etq-popular{background:#f1c04f;color:#3a2a08}
