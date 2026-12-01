@@ -86,7 +86,7 @@
     "nicho": "Bolos e doces",
     "estrutura": "revista",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Editorial doce, com fotos grandes e texto de vitrine.",
     "cores": {
       "destaque": "#c85a7a",
@@ -113,7 +113,7 @@
     "nicho": "Cozinha contemporânea",
     "estrutura": "revista",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Menu editorial, sóbrio, com seções e descrições longas.",
     "cores": {
       "destaque": "#4f5d3a",
@@ -140,7 +140,7 @@
     "nicho": "Sushi",
     "estrutura": "revista",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Composição limpa, contraste de tinta e vermelho, peças em destaque.",
     "cores": {
       "destaque": "#c0392b",
@@ -167,7 +167,7 @@
     "nicho": "Sanduíches",
     "estrutura": "lista",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Lista rápida, com foto redonda e preço na linha.",
     "cores": {
       "destaque": "#e8a72c",
@@ -194,7 +194,7 @@
     "nicho": "Açaí e sorvete",
     "estrutura": "lista",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Cores frias, montagem por tamanho e complementos.",
     "cores": {
       "destaque": "#6b3fa0",
@@ -248,7 +248,7 @@
     "nicho": "Almoço executivo",
     "estrutura": "lista",
     "pacote": "simples",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Lista objetiva, com o prato do dia e os tamanhos.",
     "cores": {
       "destaque": "#2f7d4f",
@@ -275,7 +275,7 @@
     "nicho": "Bebidas",
     "estrutura": "balcao",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Balcão rápido, com sabores, gelo e complementos.",
     "cores": {
       "destaque": "#1f5f8b",
@@ -302,7 +302,7 @@
     "nicho": "Cafeteria",
     "estrutura": "balcao",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Menu de balcão com grãos, métodos e acompanhamentos.",
     "cores": {
       "destaque": "#6f4a2f",
@@ -329,7 +329,7 @@
     "nicho": "Petiscos e cerveja",
     "estrutura": "balcao",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Clima de mesa de bar, porções e bebidas geladas.",
     "cores": {
       "destaque": "#d99a2b",
@@ -356,7 +356,7 @@
     "nicho": "Saudável e vegano",
     "estrutura": "balcao",
     "pacote": "completo",
-    "pronto": false,
+    "pronto": true,
     "descricao": "Leve, claro e com ingredientes em primeiro plano.",
     "cores": {
       "destaque": "#2f7d4f",

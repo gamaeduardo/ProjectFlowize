@@ -193,13 +193,13 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
 
   .molde--lista .topo{position:relative;overflow:hidden;background:var(--capa);color:var(--textoCapa);padding:calc(28px + env(safe-area-inset-top)) 20px 28px}
   .molde--lista .topo::after{content:"";position:absolute;inset:0;background-image:var(--padrao);background-repeat:repeat;background-size:160px;opacity:.06;pointer-events:none}
-  .molde--lista .topo-arte{position:absolute;right:-24px;bottom:-30px;width:200px;height:200px;opacity:.9;pointer-events:none}
+  .molde--lista .topo-arte{position:absolute;right:-14px;bottom:-18px;width:150px;height:150px;opacity:.95;pointer-events:none}
   .molde--lista .topo-arte img{width:100%;height:100%;display:block}
   .molde--lista .marca{position:relative;z-index:1;width:48px;height:48px;margin-bottom:14px;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--textoCapa) 16%,transparent);display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:800;font-size:1.1rem}
   .molde--lista .marca img{width:100%;height:100%;object-fit:cover}
   .molde--lista .nicho{position:relative;z-index:1;display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
-  .molde--lista .topo h1{position:relative;z-index:1;margin:6px 0 0;font-size:clamp(2.1rem,9vw,3.2rem);line-height:1;max-width:12ch}
-  .molde--lista .topo p{position:relative;z-index:1;margin:10px 0 0;max-width:20ch;opacity:.82}
+  .molde--lista .topo h1{position:relative;z-index:1;margin:6px 0 0;font-size:clamp(2.1rem,9vw,3.2rem);line-height:1;max-width:9ch}
+  .molde--lista .topo p{position:relative;z-index:1;margin:10px 0 0;max-width:18ch;opacity:.82}
   .molde--lista .status{position:relative;z-index:1;display:inline-block;margin-top:16px;padding:5px 12px;border-radius:99px;font-size:.84rem;font-weight:600;background:var(--textoCapa);color:var(--capa)}
 
   .molde--lista .cats{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:color-mix(in srgb,var(--fundo) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);scrollbar-width:none}
@@ -239,6 +239,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
     .molde--lista .topo{padding-left:max(20px,calc((100vw - 720px)/2 + 18px));padding-right:max(20px,calc((100vw - 720px)/2 + 18px))}
     .molde--lista .cats{padding-left:max(16px,calc((100vw - 720px)/2 + 18px));padding-right:max(16px,calc((100vw - 720px)/2 + 18px))}
     .molde--lista .topo-arte{width:240px;height:240px;right:max(20px,calc((100vw - 720px)/2 + 18px));bottom:-30px}
+    .molde--lista .topo h1{max-width:12ch}
     .molde--lista .topo p{max-width:36ch}
   }
 

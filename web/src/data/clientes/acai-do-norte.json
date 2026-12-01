@@ -1,0 +1,149 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "gelo",
+  "logo": "/moldes/gelo/logo.svg",
+  "nome": "Açaí do Norte",
+  "slogan": "Açaí de verdade, direto do Pará",
+  "endereco": "Rua das Palmeiras, 320 · Santana, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "20–30 min",
+  "taxa": 5,
+  "horario": {
+    "abre": "10:00",
+    "fecha": "22:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega"
+  ],
+  "categorias": [
+    {
+      "nome": "Açaí",
+      "itens": [
+        {
+          "nome": "Açaí tradicional",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Açaí batido na hora, cremoso, com banana e granola.",
+          "ingredientes": ["açaí", "banana", "granola"],
+          "porcao": "300, 500 ou 700 ml",
+          "cor": "#efe4f7",
+          "adicionais": [
+            { "nome": "Leite ninho", "preco": 4 },
+            { "nome": "Morango", "preco": 5 },
+            { "nome": "Paçoca", "preco": 3 }
+          ],
+          "opcoes": [
+            ["300 ml", 18],
+            ["500 ml", 24],
+            ["700 ml", 30]
+          ],
+          "arte": {
+            "tipo": "acai",
+            "cores": ["#5a2a6a", "#7a3a8a"],
+            "fundo": "#efe4f7"
+          }
+        },
+        {
+          "nome": "Açaí zero açúcar",
+          "destaque": 2,
+          "etiqueta": "lowcal",
+          "desc": "Polpa pura sem açúcar, com banana e chia.",
+          "ingredientes": ["açaí", "banana", "chia"],
+          "porcao": "300 ou 500 ml",
+          "cor": "#f2eaf8",
+          "opcoes": [
+            ["300 ml", 20],
+            ["500 ml", 26]
+          ],
+          "arte": {
+            "tipo": "acai",
+            "cores": ["#4a2a5a", "#6b3fa0"],
+            "fundo": "#f2eaf8"
+          }
+        },
+        {
+          "nome": "Açaí na tigela",
+          "destaque": 3,
+          "etiqueta": "novo",
+          "desc": "Tigela generosa com granola, banana, morango e leite condensado.",
+          "ingredientes": ["açaí", "granola", "banana", "morango", "leite condensado"],
+          "porcao": "1 pessoa",
+          "cor": "#f4ecfa",
+          "preco": 32,
+          "arte": {
+            "tipo": "acai",
+            "cores": ["#5a2a6a", "#c85a7a"],
+            "fundo": "#f4ecfa"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Sorvetes",
+      "itens": [
+        {
+          "nome": "Sorvete artesanal",
+          "desc": "Sabores da semana: chocolate belga, morango, coco e pistache.",
+          "ingredientes": ["leite", "creme", "sabor da semana"],
+          "porcao": "1 ou 2 bolas",
+          "cor": "#f7f0fa",
+          "opcoes": [
+            ["1 bola", 12],
+            ["2 bolas", 20]
+          ],
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#f3d9e6", "#c85a7a", "#7a4a2a"],
+            "fundo": "#f7f0fa"
+          }
+        },
+        {
+          "nome": "Milkshake de açaí",
+          "desc": "Açaí, sorvete de baunilha e leite, com chantilly.",
+          "ingredientes": ["açaí", "sorvete de baunilha", "leite", "chantilly"],
+          "porcao": "400 ml",
+          "cor": "#f0e8f8",
+          "preco": 26,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#6b3fa0", "#f3d9e6"],
+            "fundo": "#f0e8f8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Complementos",
+      "itens": [
+        {
+          "nome": "Granola da casa",
+          "desc": "Aveia, mel, castanhas e coco tostado.",
+          "ingredientes": ["aveia", "mel", "castanhas", "coco"],
+          "porcao": "porção extra",
+          "cor": "#f6efe6",
+          "preco": 3,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#e8c98a", "#c9a03a", "#7a4a2a"],
+            "fundo": "#f6efe6"
+          }
+        },
+        {
+          "nome": "Morango fresco",
+          "desc": "Morangos picados na hora.",
+          "ingredientes": ["morango"],
+          "porcao": "porção extra",
+          "cor": "#fbe8ee",
+          "preco": 5,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#e86a6a", "#c0392b", "#f7d9e0"],
+            "fundo": "#fbe8ee"
+          }
+        }
+      ]
+    }
+  ]
+}

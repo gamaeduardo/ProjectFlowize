@@ -18,6 +18,15 @@ const TIPOS_ARTE = [
   { valor: 'burger', rotulo: 'Hambúrguer' },
   { valor: 'taco', rotulo: 'Taco' },
   { valor: 'pao', rotulo: 'Pão' },
+  { valor: 'bolo', rotulo: 'Bolo' },
+  { valor: 'prato', rotulo: 'Prato' },
+  { valor: 'sushi', rotulo: 'Sushi' },
+  { valor: 'acai', rotulo: 'Açaí' },
+  { valor: 'marmita', rotulo: 'Marmita' },
+  { valor: 'cafe', rotulo: 'Café' },
+  { valor: 'cerveja', rotulo: 'Cerveja' },
+  { valor: 'salada', rotulo: 'Salada' },
+  { valor: 'porcao', rotulo: 'Porção' },
 ];
 
 const ROTULOS_ETIQUETA: Record<string, string> = {

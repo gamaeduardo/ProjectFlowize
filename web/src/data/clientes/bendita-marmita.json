@@ -1,0 +1,114 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "marmita",
+  "logo": "/moldes/marmita/logo.svg",
+  "nome": "Bendita Marmita",
+  "slogan": "Almoço de casa, entregue quentinho",
+  "endereco": "Rua dos Cozinheiros, 45 · Vila Mariana, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "30–45 min",
+  "taxa": 6,
+  "horario": {
+    "abre": "11:00",
+    "fecha": "15:00"
+  },
+  "pagamentos": ["Pix", "Dinheiro", "Cartão na entrega"],
+  "categorias": [
+    {
+      "nome": "Marmitas",
+      "itens": [
+        {
+          "nome": "Marmita do dia",
+          "desc": "Arroz, feijão, bife acebolado, salada e farofa. O prato muda todo dia.",
+          "opcoes": [
+            ["P", 22],
+            ["M", 27],
+            ["G", 32]
+          ],
+          "arte": {
+            "tipo": "marmita",
+            "cores": ["#2f7d4f", "#8a4b2a"],
+            "fundo": "#f7fbf6"
+          }
+        },
+        {
+          "nome": "Frango grelhado",
+          "etiqueta": "lowcal",
+          "desc": "Arroz integral, feijão, filé de frango, legumes no vapor e salada.",
+          "opcoes": [
+            ["P", 24],
+            ["M", 29],
+            ["G", 34]
+          ],
+          "arte": {
+            "tipo": "marmita",
+            "cores": ["#4f8f3a", "#d9a35a"],
+            "fundo": "#f7fbf6"
+          }
+        },
+        {
+          "nome": "Feijoada da casa",
+          "etiqueta": "popular",
+          "desc": "Feijoada completa com arroz, couve, farofa e laranja. Só às quartas.",
+          "esgotado": true,
+          "preco": 38,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#5a3320", "#a9d46b"],
+            "fundo": "#f7fbf6"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Porções",
+      "itens": [
+        {
+          "nome": "Porção de farofa",
+          "desc": "Farofa crocante com bacon e cebola.",
+          "preco": 8,
+          "arte": {
+            "tipo": "porcao",
+            "cores": ["#d9a35a", "#8a4b2a"],
+            "fundo": "#f7fbf6"
+          }
+        },
+        {
+          "nome": "Salada extra",
+          "desc": "Alface, tomate, pepino e cenoura com limão.",
+          "preco": 7,
+          "arte": {
+            "tipo": "salada",
+            "cores": ["#e8f2e6", "#7fb03a"],
+            "fundo": "#f7fbf6"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Suco de laranja",
+          "desc": "Feito na hora, 300 ml.",
+          "preco": 8,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#e0a02a", "#f1c04f"],
+            "fundo": "#f7fbf6"
+          }
+        },
+        {
+          "nome": "Refrigerante lata",
+          "preco": 6,
+          "arte": {
+            "tipo": "lata",
+            "cores": ["#c0392b", "#f4fbff"],
+            "fundo": "#f7fbf6"
+          }
+        }
+      ]
+    }
+  ]
+}

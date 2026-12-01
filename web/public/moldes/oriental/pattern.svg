@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <g fill="#c0392b">
+    <g transform="translate(38 40)">
+      <circle cx="0" cy="-11" r="7"/>
+      <circle cx="10" cy="-3" r="7"/>
+      <circle cx="6" cy="9" r="7"/>
+      <circle cx="-6" cy="9" r="7"/>
+      <circle cx="-10" cy="-3" r="7"/>
+    </g>
+    <g transform="translate(116 108)">
+      <circle cx="0" cy="-11" r="7"/>
+      <circle cx="10" cy="-3" r="7"/>
+      <circle cx="6" cy="9" r="7"/>
+      <circle cx="-6" cy="9" r="7"/>
+      <circle cx="-10" cy="-3" r="7"/>
+    </g>
+  </g>
+  <g fill="#1f2a2e" opacity=".45">
+    <circle cx="38" cy="40" r="4"/>
+    <circle cx="116" cy="108" r="4"/>
+  </g>
+  <g stroke="#c0392b" stroke-width="3" fill="none" opacity=".45">
+    <path d="M96 34c8-8 20-8 28 0M124 34c8-8 20-8 28 0"/>
+    <path d="M16 130c8-8 20-8 28 0M44 130c8-8 20-8 28 0"/>
+  </g>
+</svg>

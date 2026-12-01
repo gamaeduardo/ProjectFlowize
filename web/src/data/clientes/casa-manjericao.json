@@ -1,0 +1,151 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "restaurante",
+  "logo": "/moldes/restaurante/logo.svg",
+  "nome": "Casa Manjericão",
+  "slogan": "Cozinha de casa, com tempero de chef",
+  "endereco": "Rua do Mercado, 45 · Centro Histórico, Curitiba",
+  "whatsapp": "5511999999999",
+  "tempo": "50–70 min",
+  "taxa": 10,
+  "horario": {
+    "abre": "12:00",
+    "fecha": "23:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Entradas",
+      "itens": [
+        {
+          "nome": "Bruschetta de tomate",
+          "destaque": 2,
+          "etiqueta": "vegano",
+          "desc": "Pão de fermentação natural, tomates marinados, manjericão e azeite.",
+          "ingredientes": ["pão de fermentação natural", "tomate", "manjericão", "azeite"],
+          "porcao": "4 fatias",
+          "cor": "#f1efe2",
+          "preco": 26,
+          "arte": {
+            "tipo": "pao",
+            "cores": ["#d9b06a", "#b5342b"],
+            "fundo": "#f1efe2"
+          }
+        },
+        {
+          "nome": "Burrata da casa",
+          "destaque": 3,
+          "etiqueta": "novo",
+          "desc": "Burrata cremosa, tomate confit, pesto de manjericão e pão torrado.",
+          "ingredientes": ["burrata", "tomate confit", "pesto", "pão torrado"],
+          "porcao": "2 pessoas",
+          "cor": "#f7f4e8",
+          "preco": 38,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#f5f0dd", "#7a9a4a"],
+            "fundo": "#f7f4e8"
+          }
+        },
+        {
+          "nome": "Salada da horta",
+          "etiqueta": "lowcal",
+          "desc": "Folhas da estação, abóbora assada, sementes e vinagrete de limão.",
+          "ingredientes": ["folhas", "abóbora assada", "sementes", "limão"],
+          "porcao": "1 pessoa",
+          "cor": "#eef2e4",
+          "preco": 32,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#e7efd9", "#4f7d3a"],
+            "fundo": "#eef2e4"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Principais",
+      "itens": [
+        {
+          "nome": "Risoto de cogumelos",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Arroz arbóreo, mix de cogumelos, parmesão e manteiga de ervas.",
+          "ingredientes": ["arroz arbóreo", "cogumelos", "parmesão", "manteiga de ervas"],
+          "porcao": "1 pessoa",
+          "cor": "#f3efe2",
+          "preco": 58,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#e8dcc0", "#8a6a4a"],
+            "fundo": "#f3efe2"
+          }
+        },
+        {
+          "nome": "Frango na mostarda",
+          "desc": "Sobrecoxa assada, mostarda dijon, purê de mandioquinha e legumes.",
+          "ingredientes": ["sobrecoxa", "mostarda dijon", "mandioquinha", "legumes"],
+          "porcao": "1 pessoa",
+          "cor": "#f6ead2",
+          "preco": 52,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#f0d9a8", "#c98a3a"],
+            "fundo": "#f6ead2"
+          }
+        },
+        {
+          "nome": "Peixe do dia",
+          "etiqueta": "novo",
+          "desc": "Filé grelhado, crosta de ervas, arroz de coco e legumes salteados.",
+          "ingredientes": ["peixe fresco", "ervas", "arroz de coco", "legumes"],
+          "porcao": "1 pessoa",
+          "cor": "#eef2ea",
+          "preco": 68,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#f2efe2", "#6a9a8a"],
+            "fundo": "#eef2ea"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Sobremesas",
+      "itens": [
+        {
+          "nome": "Panna cotta de baunilha",
+          "desc": "Creme de baunilha, calda de frutas vermelhas e hortelã.",
+          "ingredientes": ["creme de baunilha", "frutas vermelhas", "hortelã"],
+          "porcao": "1 pessoa",
+          "cor": "#f7f0ec",
+          "preco": 24,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#fff8f2", "#b5342b", "#7a2a2a"],
+            "fundo": "#f7f0ec"
+          }
+        },
+        {
+          "nome": "Torta de chocolate",
+          "etiqueta": "classico",
+          "desc": "Chocolate 70%, ganache e flor de sal.",
+          "ingredientes": ["chocolate 70%", "ganache", "flor de sal"],
+          "porcao": "1 fatia",
+          "cor": "#f2e8e0",
+          "preco": 26,
+          "arte": {
+            "tipo": "bolo",
+            "cores": ["#4a2c1a", "#7a4a2a"],
+            "fundo": "#f2e8e0"
+          }
+        }
+      ]
+    }
+  ]
+}

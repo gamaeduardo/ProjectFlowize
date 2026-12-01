@@ -67,6 +67,17 @@ O painel fica em `admin.flowizehub.com`.
 - Ações rápidas: WhatsApp com mensagem de abordagem, Instagram e Maps
 - **Virar cliente**: abre o cadastro já preenchido e marca o lead como cliente ao salvar
 
+### Atualizações (fases em andamento)
+
+- Fase 0 — URL única em `pages.dev` para site e painel
+- Fase 1 — status `dev`, teste com prazo, manutenção e contadores
+- Fase 2 — régua dos pacotes: esgotado, etiqueta, ficha e limites
+- Fase 3 — catálogo de moldes (`moldes.json`) com as estruturas vitrine, revista, lista e balcão
+
+O catálogo tem 14 moldes prontos. Cada molde define estrutura, cores, fontes,
+raio e um pacote de arte (`hero`, `pattern` e `logo`) em `web/public/moldes/`.
+O painel só oferece os moldes do pacote efetivo do cliente.
+
 ## Rodar
 
 ```bash

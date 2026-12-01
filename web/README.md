@@ -59,6 +59,26 @@ Campos principais:
 - `foto`: caminho da imagem. Sem foto, o pacote completo usa a ilustração de `arte`.
 - `destaque: 1`: coloca o item em "Mais pedidos".
 
+## Moldes e estruturas
+
+O catálogo fica em `moldes.json`, na raiz do repositório, e é lido pelo site e
+pelo painel. Cada molde define:
+
+- `estrutura`: `vitrine`, `revista`, `lista` ou `balcao`
+- `pacote`: `simples` ou `completo`
+- `pronto`: só os prontos aparecem no painel e podem ser usados pelo cliente
+- `cores`, `fontes` e `raio`: tema padrão (as cores do cliente sobrescrevem)
+- `arte`: `hero`, `pattern` e `logo` em `public/moldes/<slug>/`
+
+As estruturas ficam em `src/components/menu/estruturas/`. Para criar um molde:
+
+1. Adicione a entrada em `moldes.json` com `pronto: false`.
+2. Crie os três SVGs em `public/moldes/<slug>/`.
+3. Implemente ou reutilize uma estrutura em `src/components/menu/estruturas/`.
+4. Marque `pronto: true` e crie um cliente de exemplo em
+   `src/data/clientes/<slug>.json` com `status: "dev"` e `molde: "<slug>"`.
+5. Rode o build e refaça o print da landing em `public/exemplos/<slug>.png`.
+
 ## Analytics (Umami Cloud — plano Hobby)
 
 1. Crie um website no Umami Cloud apontando para o domínio em uso

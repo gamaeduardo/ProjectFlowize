@@ -46,7 +46,9 @@ export function iniciarCompleto() {
     statusEl.textContent = aberto
       ? `Aberto até ${dados.horario.fecha}`
       : `Fechado · abre às ${dados.horario.abre}`;
-    statusEl.className = aberto ? 'on' : 'off';
+    // Mantém a classe base (`status` em algumas estruturas) e só alterna o estado.
+    statusEl.classList.toggle('on', aberto);
+    statusEl.classList.toggle('off', !aberto);
   }
 
   const carrinho: { id: number; qtd: number; obs: string }[] = [];

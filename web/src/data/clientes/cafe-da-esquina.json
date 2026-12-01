@@ -1,0 +1,140 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "cafe",
+  "logo": "/moldes/cafe/logo.svg",
+  "nome": "Café da Esquina",
+  "slogan": "Grão fresco, método na mão e conversa sem pressa",
+  "endereco": "Rua do Mercado, 31 · Centro Histórico, Curitiba",
+  "whatsapp": "5511999999999",
+  "tempo": "10–20 min",
+  "taxa": 0,
+  "horario": {
+    "abre": "07:00",
+    "fecha": "18:00"
+  },
+  "pagamentos": ["Pix", "Cartão", "Dinheiro"],
+  "categorias": [
+    {
+      "nome": "Cafés",
+      "itens": [
+        {
+          "nome": "Coado da casa",
+          "destaque": 1,
+          "etiqueta": "classico",
+          "desc": "Blend próprio de Minas, torra média, coado no filtro de pano.",
+          "ingredientes": ["grão 100% arábica", "água filtrada"],
+          "porcao": "200 ml",
+          "cor": "#f2e7d8",
+          "adicionais": [
+            { "nome": "Leite", "preco": 2 },
+            { "nome": "Canela", "preco": 1 }
+          ],
+          "opcoes": [
+            ["Pequeno", 8],
+            ["Grande", 11]
+          ],
+          "arte": {
+            "tipo": "cafe",
+            "cores": ["#fffaf3", "#6f4a2f"],
+            "fundo": "#f2e7d8"
+          }
+        },
+        {
+          "nome": "Cappuccino",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Espresso duplo, leite vaporizado e espuma cremosa com cacau.",
+          "ingredientes": ["espresso duplo", "leite", "cacau"],
+          "porcao": "240 ml",
+          "cor": "#f3e6dc",
+          "preco": 14,
+          "arte": {
+            "tipo": "cafe",
+            "cores": ["#e8dccb", "#6f4a2f"],
+            "fundo": "#f3e6dc"
+          }
+        },
+        {
+          "nome": "Cold brew",
+          "etiqueta": "novo",
+          "desc": "Extração a frio por 18 horas, servido com gelo e laranja.",
+          "ingredientes": ["café extraído a frio", "gelo", "laranja"],
+          "porcao": "300 ml",
+          "cor": "#e8dccb",
+          "preco": 16,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#4a2c1a", "#d9a35a"],
+            "fundo": "#e8dccb"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Para comer",
+      "itens": [
+        {
+          "nome": "Pão na chapa",
+          "etiqueta": "classico",
+          "desc": "Pão francês na manteiga, quentinho, com ou sem requeijão.",
+          "preco": 9,
+          "arte": {
+            "tipo": "pao",
+            "cores": ["#e0b06a", "#8a4b2a"],
+            "fundo": "#fffaf3"
+          }
+        },
+        {
+          "nome": "Croissant de amêndoas",
+          "desc": "Massa folhada, creme de amêndoas e açúcar de confeiteiro.",
+          "preco": 15,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#e0b06a", "#8a4b2a", "#fffaf3"],
+            "fundo": "#fffaf3"
+          }
+        },
+        {
+          "nome": "Torta de banana",
+          "desc": "Banana caramelizada, canela e massa de aveia.",
+          "esgotado": true,
+          "preco": 13,
+          "arte": {
+            "tipo": "bolo",
+            "cores": ["#e0a02a", "#8a4b2a"],
+            "fundo": "#fffaf3"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Grãos",
+      "itens": [
+        {
+          "nome": "Pacote 250 g",
+          "desc": "Blend da casa moído na hora ou em grão.",
+          "opcoes": [
+            ["Moído", 38],
+            ["Em grão", 38]
+          ],
+          "arte": {
+            "tipo": "lata",
+            "cores": ["#6f4a2f", "#f2e7d8"],
+            "fundo": "#fffaf3"
+          }
+        },
+        {
+          "nome": "Drip coffee (5 un.)",
+          "desc": "Sachês individuais para passar no copo.",
+          "preco": 28,
+          "arte": {
+            "tipo": "cafe",
+            "cores": ["#fffaf3", "#6f4a2f"],
+            "fundo": "#fffaf3"
+          }
+        }
+      ]
+    }
+  ]
+}

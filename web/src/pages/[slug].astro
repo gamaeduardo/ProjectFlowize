@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Completo from '../components/menu/Completo.astro';
 import Simples from '../components/menu/Simples.astro';
+import Balcao from '../components/menu/estruturas/Balcao.astro';
 import Lista from '../components/menu/estruturas/Lista.astro';
+import Revista from '../components/menu/estruturas/Revista.astro';
 import Vitrine from '../components/menu/estruturas/Vitrine.astro';
 import { getClientes } from '../lib/clients';
 import { moldeDoCliente, pacoteDoCliente, temaDoCliente } from '../lib/moldes';
@@ -116,8 +118,12 @@ if (mostrarCardapio && (teste || ativo) && !contarVisitas) {
         <div id="cardapio" hidden={!mostrarCardapio}>
           {molde && molde.estrutura === 'vitrine' ? (
             <Vitrine cfg={cfg} slug={slug} molde={molde} />
+          ) : molde && molde.estrutura === 'revista' ? (
+            <Revista cfg={cfg} slug={slug} molde={molde} />
           ) : molde && molde.estrutura === 'lista' ? (
             <Lista cfg={cfg} slug={slug} molde={molde} />
+          ) : molde && molde.estrutura === 'balcao' ? (
+            <Balcao cfg={cfg} slug={slug} molde={molde} />
           ) : pacote === 'simples' ? (
             <Simples cfg={cfg} slug={slug} />
           ) : (

@@ -58,6 +58,77 @@ export function artSvg(arte?: Arte): string {
       `<path d="M20 62c0-19 13-32 30-32s30 13 30 32c0 9-7 15-16 15H36c-9 0-16-6-16-15Z" fill="${cor(0)}"/>` +
       '<path d="M38 38l-7 11M50 36l-7 13M62 38l-7 11" stroke="#0003" stroke-width="2.4" stroke-linecap="round"/>' +
       `<path d="M26 66h48" stroke="${cor(1)}" stroke-width="3" stroke-linecap="round"/>`;
+  } else if (arte.tipo === 'bolo') {
+    forma =
+      `<path d="M24 44h52l-9 42H33Z" fill="${cor(0)}"/>` +
+      `<path d="M24 44c6-11 46-11 52 0Z" fill="${cor(1)}"/>` +
+      `<circle cx="50" cy="28" r="5" fill="${cor(1)}"/>` +
+      '<path d="M30 58h40M33 70h34" stroke="#fff6" stroke-width="2.4"/>';
+  } else if (arte.tipo === 'prato') {
+    forma =
+      '<circle cx="50" cy="50" r="34" fill="#f4efe7"/>' +
+      `<circle cx="50" cy="50" r="26" fill="${cor(0)}"/>` +
+      `<circle cx="42" cy="44" r="7" fill="${cor(1)}"/>` +
+      `<circle cx="58" cy="53" r="8" fill="${cor(1)}"/>` +
+      `<circle cx="47" cy="60" r="5" fill="${cor(0)}"/>` +
+      '<path d="M36 38c7 6 14 5 21 0" stroke="#fff9" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  } else if (arte.tipo === 'sushi') {
+    forma =
+      '<circle cx="50" cy="50" r="29" fill="#2f2a26"/>' +
+      `<circle cx="50" cy="50" r="22" fill="${cor(0)}"/>` +
+      `<circle cx="50" cy="50" r="9" fill="${cor(1)}"/>` +
+      '<circle cx="50" cy="50" r="3" fill="#fff5"/>' +
+      '<path d="M29 36l42 28" stroke="#0002" stroke-width="1.4"/>';
+  } else if (arte.tipo === 'marmita') {
+    forma =
+      `<rect x="20" y="34" width="60" height="46" rx="9" fill="${cor(0)}"/>` +
+      '<rect x="20" y="30" width="60" height="9" rx="4.5" fill="#0003"/>' +
+      '<rect x="25" y="40" width="24" height="34" rx="5" fill="#fff7"/>' +
+      `<rect x="54" y="40" width="21" height="15" rx="4" fill="${cor(1)}"/>` +
+      '<rect x="54" y="59" width="21" height="15" rx="4" fill="#7fb03a"/>' +
+      '<path d="M31 48h12M31 56h12M31 64h8" stroke="#fff6" stroke-width="2.4" stroke-linecap="round"/>';
+  } else if (arte.tipo === 'copo') {
+    forma =
+      `<path d="M33 26h34l-5 54c-.5 5-4.5 8-9.5 8H47.5c-5 0-9-3-9.5-8Z" fill="${cor(0)}"/>` +
+      `<ellipse cx="50" cy="26" rx="17" ry="5" fill="${cor(1)}"/>` +
+      '<path d="M64 10l-8 18" stroke="#fff8" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="44" cy="42" r="2.4" fill="#fff6"/><circle cx="56" cy="52" r="2" fill="#fff5"/><circle cx="48" cy="62" r="1.8" fill="#fff4"/>' +
+      `<path d="M36 34h28" stroke="${cor(1)}" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+  } else if (arte.tipo === 'cafe') {
+    forma =
+      '<ellipse cx="50" cy="82" rx="30" ry="6" fill="#0002"/>' +
+      `<path d="M26 38h42v20c0 13-9 22-21 22S26 71 26 58Z" fill="${cor(0)}"/>` +
+      `<path d="M68 43h5a9 9 0 0 1 0 18h-5" stroke="${cor(0)}" stroke-width="4.5" fill="none"/>` +
+      `<ellipse cx="47" cy="38" rx="21" ry="6" fill="${cor(1)}"/>` +
+      '<path d="M40 28c-3-5 3-7 0-12M52 28c-3-5 3-7 0-12" stroke="#fff7" stroke-width="3" stroke-linecap="round"/>';
+  } else if (arte.tipo === 'cerveja') {
+    forma =
+      `<path d="M33 32h30l-4 46c-.4 5-4 8-9 8h-4c-5 0-8.6-3-9-8Z" fill="${cor(0)}"/>` +
+      `<path d="M33 32h30l-1 11H34Z" fill="${cor(1)}"/>` +
+      '<path d="M31 24c0-4 4-7 9-7 2-4 7-4 10-2 3-3 9-2 10 2 5 0 8 3 8 7Z" fill="#fffaf0"/>' +
+      '<path d="M40 52h16M41 60h14" stroke="#fff5" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="46" cy="44" r="1.6" fill="#fff6"/><circle cx="55" cy="40" r="1.3" fill="#fff5"/>';
+  } else if (arte.tipo === 'salada') {
+    forma =
+      `<path d="M18 48h64c0 23-14 36-32 36S18 71 18 48Z" fill="${cor(0)}"/>` +
+      `<ellipse cx="50" cy="48" rx="32" ry="8" fill="${cor(1)}"/>` +
+      '<path d="M30 42c2-12 10-18 18-18-1 10-8 16-18 18Z" fill="#4f8f3a"/>' +
+      '<path d="M70 42c-2-12-10-18-18-18 1 10 8 16 18 18Z" fill="#7fb03a"/>' +
+      '<path d="M44 40c1-10 7-16 14-16 0 9-6 14-14 16Z" fill="#a9d46b"/>' +
+      '<circle cx="38" cy="47" r="4" fill="#c0392b"/><circle cx="58" cy="46" r="3.4" fill="#e0a02a"/><circle cx="49" cy="44" r="2.6" fill="#c0392b"/>';
+  } else if (arte.tipo === 'porcao') {
+    forma =
+      '<ellipse cx="50" cy="66" rx="32" ry="12" fill="#f4efe7"/>' +
+      '<ellipse cx="50" cy="63" rx="24" ry="8" fill="#e6ddcf"/>' +
+      `<path d="M30 58c0-14 9-24 20-24s20 10 20 24Z" fill="${cor(0)}"/>` +
+      `<path d="M36 54c4 6 24 6 28 0" stroke="${cor(1)}" stroke-width="3" stroke-linecap="round" fill="none"/>` +
+      '<circle cx="43" cy="42" r="3" fill="#f1c04f"/><circle cx="57" cy="40" r="2.6" fill="#c0392b"/><circle cx="50" cy="47" r="2.4" fill="#7fb03a"/>';
+  } else if (arte.tipo === 'acai') {
+    forma =
+      `<path d="M32 34h36l-5 44c-1 5-5 8-10 8H47c-5 0-9-3-10-8Z" fill="${cor(0)}"/>` +
+      `<ellipse cx="50" cy="34" rx="18" ry="6" fill="${cor(1)}"/>` +
+      '<circle cx="43" cy="32" r="3" fill="#f1c04f"/><circle cx="55" cy="31" r="2.6" fill="#7fb03a"/><circle cx="49" cy="29" r="2.4" fill="#c0392b"/>' +
+      '<path d="M62 18l-7 18" stroke="#fff8" stroke-width="3.5" stroke-linecap="round"/>';
   } else {
     forma =
       '<path d="M30 28H70L64 82H36Z" fill="#fff8"/>' +

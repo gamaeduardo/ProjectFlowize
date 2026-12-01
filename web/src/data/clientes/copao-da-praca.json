@@ -1,0 +1,140 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "copao",
+  "logo": "/moldes/copao/logo.svg",
+  "nome": "Copão da Praça",
+  "slogan": "Gelo, fruta e aquele copão de verdade",
+  "endereco": "Praça das Palmeiras, 12 · Centro, Santos",
+  "whatsapp": "5511999999999",
+  "tempo": "15–25 min",
+  "taxa": 4,
+  "horario": {
+    "abre": "10:00",
+    "fecha": "22:00"
+  },
+  "pagamentos": ["Pix", "Cartão", "Dinheiro"],
+  "categorias": [
+    {
+      "nome": "Copões",
+      "itens": [
+        {
+          "nome": "Copão de açaí",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Açaí cremoso, banana, granola e leite condensado no copo de 700 ml.",
+          "ingredientes": ["açaí", "banana", "granola", "leite condensado"],
+          "porcao": "700 ml",
+          "cor": "#efe4f7",
+          "adicionais": [
+            { "nome": "Morango", "preco": 4 },
+            { "nome": "Paçoca", "preco": 3 },
+            { "nome": "Nutella", "preco": 6 }
+          ],
+          "opcoes": [
+            ["500 ml", 18],
+            ["700 ml", 23]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#6b3fa0", "#d7c4ea"],
+            "fundo": "#efe4f7"
+          }
+        },
+        {
+          "nome": "Copão de morango",
+          "destaque": 1,
+          "etiqueta": "novo",
+          "desc": "Morango batido com leite, gelo e chantilly por cima.",
+          "ingredientes": ["morango", "leite", "gelo", "chantilly"],
+          "porcao": "700 ml",
+          "cor": "#fde8ec",
+          "opcoes": [
+            ["500 ml", 16],
+            ["700 ml", 21]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#c0392b", "#f7c9d6"],
+            "fundo": "#fde8ec"
+          }
+        },
+        {
+          "nome": "Copão de limão",
+          "desc": "Limão batido na hora, gelo e um toque de hortelã.",
+          "ingredientes": ["limão", "gelo", "hortelã", "açúcar"],
+          "porcao": "700 ml",
+          "cor": "#f6f7e8",
+          "preco": 14,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#7fb03a", "#d9e8b8"],
+            "fundo": "#f6f7e8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Sorvetes",
+      "itens": [
+        {
+          "nome": "Casquinha",
+          "desc": "Sorvete artesanal em casquinha crocante.",
+          "preco": 9,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#f3c9d6", "#7a4a2a", "#f1c04f"],
+            "fundo": "#fdf8ff"
+          }
+        },
+        {
+          "nome": "Pote 400 ml",
+          "etiqueta": "popular",
+          "desc": "Escolha dois sabores e dois complementos.",
+          "opcoes": [
+            ["1 sabor", 16],
+            ["2 sabores", 20]
+          ],
+          "arte": {
+            "tipo": "acai",
+            "cores": ["#6b3fa0", "#efe4f7"],
+            "fundo": "#fdf8ff"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Complementos",
+      "itens": [
+        {
+          "nome": "Granola da casa",
+          "desc": "Aveia, mel e castanhas tostadas.",
+          "preco": 3,
+          "arte": {
+            "tipo": "porcao",
+            "cores": ["#d9a35a", "#8a4b2a"],
+            "fundo": "#fdf8ff"
+          }
+        },
+        {
+          "nome": "Leite em pó",
+          "preco": 3,
+          "arte": {
+            "tipo": "lata",
+            "cores": ["#f4fbff", "#1f5f8b"],
+            "fundo": "#fdf8ff"
+          }
+        },
+        {
+          "nome": "Paçoca",
+          "preco": 4,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#d9a35a", "#8a4b2a", "#f4efe7"],
+            "fundo": "#fdf8ff"
+          }
+        }
+      ]
+    }
+  ]
+}

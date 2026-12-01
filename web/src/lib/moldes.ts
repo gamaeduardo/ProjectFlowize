@@ -64,5 +64,12 @@ export function temaDoCliente(cfg: MenuConfig): { cores: Record<string, string>;
   // capa, que pode ser clara ou escura. Este token resolve os dois casos.
   const textCapa = `--textoCapa:${textoSobre(cores.capa)};`;
 
-  return { cores, vars: cssVars(cores) + textCapa + extras };
+  // Cada estrutura tem seus próprios padrões, mas as quatro dividem a mesma
+  // página de build. Definir aqui garante que o tema do molde/cliente mande,
+  // sem depender de qual bloco de CSS sobrou na folha compartilhada.
+  const derivadas =
+    '--muted:color-mix(in srgb,var(--texto) 58%,var(--fundo));' +
+    '--linha:color-mix(in srgb,var(--texto) 14%,var(--fundo));';
+
+  return { cores, vars: cssVars(cores) + textCapa + derivadas + extras };
 }

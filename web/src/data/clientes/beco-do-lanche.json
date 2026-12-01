@@ -1,0 +1,158 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "lanche",
+  "logo": "/moldes/lanche/logo.svg",
+  "nome": "Beco do Lanche",
+  "slogan": "Sanduíche de verdade, sem pressa",
+  "endereco": "Rua do Beco, 12 · Vila Madalena, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "25–40 min",
+  "taxa": 6,
+  "horario": {
+    "abre": "11:30",
+    "fecha": "22:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Sanduíches",
+      "itens": [
+        {
+          "nome": "Bauru na baguete",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Rosbife, queijo derretido, tomate e pepino em conserva na baguete crocante.",
+          "ingredientes": ["baguete", "rosbife", "queijo", "tomate", "pepino"],
+          "porcao": "1 pessoa",
+          "cor": "#f7ead2",
+          "adicionais": [
+            { "nome": "Ovo", "preco": 4 },
+            { "nome": "Bacon", "preco": 6 }
+          ],
+          "opcoes": [
+            ["Inteiro", 28],
+            ["Meio", 18]
+          ],
+          "arte": {
+            "tipo": "pao",
+            "cores": ["#e0b06a", "#c0392b"],
+            "fundo": "#f7ead2"
+          }
+        },
+        {
+          "nome": "Frango com catupiry",
+          "destaque": 2,
+          "desc": "Frango desfiado, catupiry, milho e orégano no pão de brioche.",
+          "ingredientes": ["pão brioche", "frango", "catupiry", "milho", "orégano"],
+          "porcao": "1 pessoa",
+          "cor": "#f9f0dc",
+          "preco": 26,
+          "arte": {
+            "tipo": "pao",
+            "cores": ["#e8b96a", "#f1d27a"],
+            "fundo": "#f9f0dc"
+          }
+        },
+        {
+          "nome": "Vegetariano da casa",
+          "etiqueta": "vegano",
+          "desc": "Abobrinha grelhada, berinjela, rúcula e pasta de castanha.",
+          "ingredientes": ["abobrinha", "berinjela", "rúcula", "pasta de castanha"],
+          "porcao": "1 pessoa",
+          "cor": "#eef3e6",
+          "preco": 24,
+          "arte": {
+            "tipo": "pao",
+            "cores": ["#e8d9b0", "#4f8f3a"],
+            "fundo": "#eef3e6"
+          }
+        },
+        {
+          "nome": "Misto quente",
+          "etiqueta": "classico",
+          "desc": "Pão de forma, presunto e queijo na chapa, bem dourado.",
+          "ingredientes": ["pão de forma", "presunto", "queijo"],
+          "porcao": "1 pessoa",
+          "cor": "#f8eed8",
+          "preco": 14,
+          "arte": {
+            "tipo": "pao",
+            "cores": ["#e8c98a", "#e0a02a"],
+            "fundo": "#f8eed8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Porções",
+      "itens": [
+        {
+          "nome": "Batata rústica",
+          "destaque": 3,
+          "desc": "Batatas com casca, alecrim e maionese de alho da casa.",
+          "ingredientes": ["batata", "alecrim", "maionese de alho"],
+          "porcao": "2 pessoas",
+          "cor": "#f6e6c8",
+          "preco": 24,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#f0d08a", "#c98a3a"],
+            "fundo": "#f6e6c8"
+          }
+        },
+        {
+          "nome": "Polenta frita",
+          "desc": "Palitos de polenta crocantes com parmesão e páprica.",
+          "ingredientes": ["polenta", "parmesão", "páprica"],
+          "porcao": "2 pessoas",
+          "cor": "#f8efd8",
+          "preco": 22,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#f5e3a8", "#c9a03a"],
+            "fundo": "#f8efd8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Refrigerante lata",
+          "desc": "Lata 350 ml, gelada.",
+          "porcao": "350 ml",
+          "cor": "#f1ece4",
+          "preco": 7,
+          "arte": {
+            "tipo": "lata",
+            "cores": ["#c0392b", "#f1c04f"],
+            "fundo": "#f1ece4"
+          }
+        },
+        {
+          "nome": "Suco natural",
+          "desc": "Laranja, limão ou maracujá, feito na hora.",
+          "ingredientes": ["fruta", "água", "gelo"],
+          "porcao": "500 ml",
+          "cor": "#f6efdc",
+          "opcoes": [
+            ["Laranja", 10],
+            ["Limão", 10],
+            ["Maracujá", 11]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#f1c04f", "#e8a72c"],
+            "fundo": "#f6efdc"
+          }
+        }
+      ]
+    }
+  ]
+}

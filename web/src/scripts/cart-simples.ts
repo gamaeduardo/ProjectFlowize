@@ -29,6 +29,8 @@ export function iniciarSimples() {
     statusEl.textContent = aberto
       ? `Aberto até ${dados.horario.fecha}`
       : `Fechado · abre às ${dados.horario.abre}`;
+    statusEl.classList.toggle('on', aberto);
+    statusEl.classList.toggle('off', !aberto);
   }
 
   const carrinho: Record<number, number> = {};

@@ -1,0 +1,130 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "verde",
+  "logo": "/moldes/verde/logo.svg",
+  "nome": "Verde no Prato",
+  "slogan": "Comida leve, ingrediente fresco e sabor de verdade",
+  "endereco": "Alameda das Acácias, 77 · Jardins, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "25–40 min",
+  "taxa": 8,
+  "horario": {
+    "abre": "11:00",
+    "fecha": "20:00"
+  },
+  "pagamentos": ["Pix", "Cartão", "Dinheiro"],
+  "categorias": [
+    {
+      "nome": "Bowls",
+      "itens": [
+        {
+          "nome": "Bowl verde",
+          "destaque": 1,
+          "etiqueta": "vegano",
+          "desc": "Quinoa, grão-de-bico, abacate, folhas, tomate e molho de tahine.",
+          "ingredientes": ["quinoa", "grão-de-bico", "abacate", "folhas", "tomate", "tahine"],
+          "porcao": "500 g",
+          "cor": "#e8f2e6",
+          "adicionais": [
+            { "nome": "Ovo", "preco": 4 },
+            { "nome": "Frango grelhado", "preco": 8 },
+            { "nome": "Sementes", "preco": 3 }
+          ],
+          "opcoes": [
+            ["Médio", 32],
+            ["Grande", 39]
+          ],
+          "arte": {
+            "tipo": "salada",
+            "cores": ["#f7fbf6", "#7fb03a"],
+            "fundo": "#e8f2e6"
+          }
+        },
+        {
+          "nome": "Bowl mediterrâneo",
+          "destaque": 1,
+          "etiqueta": "novo",
+          "desc": "Cuscuz marroquino, berinjela assada, tomate seco, húmus e zaatar.",
+          "ingredientes": ["cuscuz", "berinjela", "tomate seco", "húmus", "zaatar"],
+          "porcao": "500 g",
+          "cor": "#f3ecdc",
+          "preco": 36,
+          "arte": {
+            "tipo": "salada",
+            "cores": ["#f3ecdc", "#d9a35a"],
+            "fundo": "#f3ecdc"
+          }
+        },
+        {
+          "nome": "Bowl de frango",
+          "etiqueta": "lowcal",
+          "desc": "Frango grelhado, arroz integral, brócolis, cenoura e molho de limão.",
+          "ingredientes": ["frango", "arroz integral", "brócolis", "cenoura", "limão"],
+          "porcao": "500 g",
+          "cor": "#f7fbf6",
+          "preco": 34,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#a9d46b", "#d9a35a"],
+            "fundo": "#f7fbf6"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Saladas",
+      "itens": [
+        {
+          "nome": "Salada da casa",
+          "desc": "Folhas variadas, pepino, tomate, cenoura e vinagrete de limão.",
+          "preco": 24,
+          "arte": {
+            "tipo": "salada",
+            "cores": ["#f7fbf6", "#a9d46b"],
+            "fundo": "#f7fbf6"
+          }
+        },
+        {
+          "nome": "Salada de grão-de-bico",
+          "desc": "Grão-de-bico, tomate, cebola roxa, salsinha e azeite.",
+          "preco": 26,
+          "arte": {
+            "tipo": "salada",
+            "cores": ["#f3ecdc", "#e0a02a"],
+            "fundo": "#f3ecdc"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Sucos",
+      "itens": [
+        {
+          "nome": "Suco verde",
+          "etiqueta": "vegano",
+          "desc": "Couve, maçã, limão, gengibre e água de coco.",
+          "ingredientes": ["couve", "maçã", "limão", "gengibre", "água de coco"],
+          "porcao": "400 ml",
+          "cor": "#e8f2e6",
+          "preco": 14,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#4f8f3a", "#a9d46b"],
+            "fundo": "#e8f2e6"
+          }
+        },
+        {
+          "nome": "Água de coco",
+          "desc": "Natural, gelada, 300 ml.",
+          "preco": 8,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#f4fbff", "#d7ecf8"],
+            "fundo": "#f7fbf6"
+          }
+        }
+      ]
+    }
+  ]
+}

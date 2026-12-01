@@ -1,0 +1,177 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "confeitaria",
+  "logo": "/moldes/confeitaria/logo.svg",
+  "nome": "Doce Ateliê",
+  "slogan": "Bolos e doces feitos no dia, com calma",
+  "endereco": "Rua das Camélias, 210 · Jardins, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "40–60 min",
+  "taxa": 8,
+  "horario": {
+    "abre": "09:00",
+    "fecha": "19:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega"
+  ],
+  "categorias": [
+    {
+      "nome": "Bolos",
+      "itens": [
+        {
+          "nome": "Bolo de chocolate",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Massa úmida de cacau, recheio de ganache meio amargo e cobertura cremosa.",
+          "ingredientes": [
+            "cacau 50%",
+            "ganache meio amargo",
+            "creme de leite fresco",
+            "manteiga"
+          ],
+          "porcao": "12 fatias",
+          "cor": "#fbe9ee",
+          "opcoes": [
+            ["Fatia", 14],
+            ["Inteiro", 120]
+          ],
+          "arte": {
+            "tipo": "bolo",
+            "cores": ["#6b3a2a", "#f3c9d6"],
+            "fundo": "#fbe9ee"
+          }
+        },
+        {
+          "nome": "Bolo de cenoura",
+          "destaque": 2,
+          "etiqueta": "classico",
+          "desc": "Cenoura fresca, especiarias e uma camada generosa de brigadeiro de panela.",
+          "ingredientes": ["cenoura", "farinha", "ovos", "brigadeiro de panela"],
+          "porcao": "12 fatias",
+          "cor": "#fdf1e4",
+          "opcoes": [
+            ["Fatia", 12],
+            ["Inteiro", 98]
+          ],
+          "arte": {
+            "tipo": "bolo",
+            "cores": ["#d98b3a", "#5a3320"],
+            "fundo": "#fdf1e4"
+          }
+        },
+        {
+          "nome": "Torta de limão",
+          "destaque": 3,
+          "etiqueta": "novo",
+          "desc": "Base de biscoito, creme de limão siciliano e merengue maçaricado.",
+          "ingredientes": ["limão siciliano", "biscoito", "merengue", "creme de leite"],
+          "porcao": "10 fatias",
+          "cor": "#f6f7e8",
+          "opcoes": [
+            ["Fatia", 16],
+            ["Inteira", 135]
+          ],
+          "arte": {
+            "tipo": "pizza",
+            "cores": ["#f1e27a", "#fff6c9", "#9bbf5a"],
+            "fundo": "#f6f7e8"
+          }
+        },
+        {
+          "nome": "Bolo de morango",
+          "desc": "Pão de ló leve, chantilly e morangos frescos da estação.",
+          "esgotado": true,
+          "ingredientes": ["pão de ló", "chantilly", "morangos"],
+          "porcao": "12 fatias",
+          "cor": "#fde8ec",
+          "preco": 130,
+          "arte": {
+            "tipo": "bolo",
+            "cores": ["#f7d9e0", "#c0392b"],
+            "fundo": "#fde8ec"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Doces finos",
+      "itens": [
+        {
+          "nome": "Brigadeiro gourmet",
+          "etiqueta": "popular",
+          "desc": "Cacau nobre, granulado belga e aquele ponto de colher.",
+          "ingredientes": ["cacau nobre", "leite condensado", "granulado belga"],
+          "porcao": "unidade",
+          "cor": "#f7e6d8",
+          "preco": 5,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#4a2c1a", "#7a4a2a", "#2f1d12"],
+            "fundo": "#f7e6d8"
+          }
+        },
+        {
+          "nome": "Beijinho de coco",
+          "desc": "Coco fresco, cravo e açúcar cristal.",
+          "ingredientes": ["coco fresco", "leite condensado", "cravo"],
+          "porcao": "unidade",
+          "cor": "#fbf5ea",
+          "preco": 4.5,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#fffaf0", "#e8dcc6", "#c9b79a"],
+            "fundo": "#fbf5ea"
+          }
+        },
+        {
+          "nome": "Brownie com nozes",
+          "etiqueta": "novo",
+          "desc": "Casquinha por fora, centro cremoso e nozes tostadas.",
+          "ingredientes": ["chocolate 70%", "manteiga", "nozes", "ovos"],
+          "porcao": "1 fatia",
+          "cor": "#f3e6dc",
+          "preco": 9,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#3b2418", "#5a3a24", "#c9a06a"],
+            "fundo": "#f3e6dc"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Encomendas",
+      "itens": [
+        {
+          "nome": "Kit festa 20 pessoas",
+          "desc": "Bolo de 2 kg, 40 docinhos e 20 forminhas personalizadas.",
+          "ingredientes": ["bolo 2 kg", "40 docinhos", "forminhas"],
+          "porcao": "20 pessoas",
+          "cor": "#fbe9ee",
+          "preco": 260,
+          "arte": {
+            "tipo": "bolo",
+            "cores": ["#f3c9d6", "#c85a7a"],
+            "fundo": "#fbe9ee"
+          }
+        },
+        {
+          "nome": "Caixa degustação",
+          "desc": "Seis doces finos escolhidos pela confeiteira, embalados para presente.",
+          "ingredientes": ["6 doces finos", "embalagem presente"],
+          "porcao": "6 unidades",
+          "cor": "#fdf1e4",
+          "preco": 48,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#f3c9d6", "#c85a7a", "#7a4a2a"],
+            "fundo": "#fdf1e4"
+          }
+        }
+      ]
+    }
+  ]
+}

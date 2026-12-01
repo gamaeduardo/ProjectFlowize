@@ -1,0 +1,141 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "boteco",
+  "logo": "/moldes/boteco/logo.svg",
+  "nome": "Boteco do Zé",
+  "slogan": "Petisco na mesa e cerveja gelada",
+  "endereco": "Rua da Ladeira, 210 · Santa Teresa, Rio de Janeiro",
+  "whatsapp": "5511999999999",
+  "tempo": "20–35 min",
+  "taxa": 7,
+  "horario": {
+    "abre": "17:00",
+    "fecha": "00:30"
+  },
+  "pagamentos": ["Pix", "Dinheiro", "Cartão na entrega"],
+  "categorias": [
+    {
+      "nome": "Para dividir",
+      "itens": [
+        {
+          "nome": "Porção de bolinho",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Oito bolinhos de bacalhau, casquinha crocante e limão.",
+          "ingredientes": ["bacalhau", "batata", "salsinha", "limão"],
+          "porcao": "8 unidades",
+          "cor": "#f1e4cc",
+          "adicionais": [
+            { "nome": "Molho da casa", "preco": 3 },
+            { "nome": "Pimenta", "preco": 0 }
+          ],
+          "preco": 32,
+          "arte": {
+            "tipo": "porcao",
+            "cores": ["#d9a35a", "#8a4b2a"],
+            "fundo": "#f1e4cc"
+          }
+        },
+        {
+          "nome": "Calabresa acebolada",
+          "destaque": 1,
+          "desc": "Calabresa fatiada na chapa com cebola e pão de alho.",
+          "ingredientes": ["calabresa", "cebola", "pão de alho"],
+          "porcao": "Serve 2",
+          "cor": "#f3d9c4",
+          "preco": 38,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#c0392b", "#e0a02a"],
+            "fundo": "#f3d9c4"
+          }
+        },
+        {
+          "nome": "Batata com cheddar",
+          "etiqueta": "novo",
+          "desc": "Batata rústica, cheddar cremoso e bacon em cubos.",
+          "ingredientes": ["batata", "cheddar", "bacon"],
+          "porcao": "Serve 2",
+          "cor": "#f6e2cc",
+          "preco": 34,
+          "arte": {
+            "tipo": "porcao",
+            "cores": ["#f1c04f", "#e0a02a"],
+            "fundo": "#f6e2cc"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas geladas",
+      "itens": [
+        {
+          "nome": "Chope artesanal",
+          "etiqueta": "popular",
+          "desc": "Pilsen da casa, servido no copo gelado.",
+          "ingredientes": ["malte", "lúpulo", "água"],
+          "porcao": "300 ml",
+          "cor": "#fbf5e9",
+          "opcoes": [
+            ["300 ml", 12],
+            ["500 ml", 18]
+          ],
+          "arte": {
+            "tipo": "cerveja",
+            "cores": ["#e0a02a", "#f1c04f"],
+            "fundo": "#fbf5e9"
+          }
+        },
+        {
+          "nome": "Caipirinha",
+          "desc": "Cachaça artesanal, limão, açúcar e bastante gelo.",
+          "ingredientes": ["cachaça", "limão", "açúcar", "gelo"],
+          "porcao": "350 ml",
+          "cor": "#f6f7e8",
+          "preco": 22,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#7fb03a", "#d9e8b8"],
+            "fundo": "#f6f7e8"
+          }
+        },
+        {
+          "nome": "Refrigerante lata",
+          "preco": 7,
+          "arte": {
+            "tipo": "lata",
+            "cores": ["#c0392b", "#f4fbff"],
+            "fundo": "#fbf5e9"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Sanduíches",
+      "itens": [
+        {
+          "nome": "Bauru do Zé",
+          "desc": "Pão francês, rosbife, queijo derretido, tomate e pepino.",
+          "preco": 26,
+          "arte": {
+            "tipo": "pao",
+            "cores": ["#e0b06a", "#8a4b2a"],
+            "fundo": "#fbf5e9"
+          }
+        },
+        {
+          "nome": "Misto quente",
+          "etiqueta": "classico",
+          "desc": "Pão de forma, presunto e queijo na chapa.",
+          "preco": 16,
+          "arte": {
+            "tipo": "pao",
+            "cores": ["#f1c04f", "#e0a02a"],
+            "fundo": "#fbf5e9"
+          }
+        }
+      ]
+    }
+  ]
+}

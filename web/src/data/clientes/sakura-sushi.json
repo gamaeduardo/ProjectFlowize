@@ -1,0 +1,177 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "oriental",
+  "logo": "/moldes/oriental/logo.svg",
+  "nome": "Sakura Sushi",
+  "slogan": "Peças frescas, montadas na hora",
+  "endereco": "Av. das Cerejeiras, 900 · Moema, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "35–50 min",
+  "taxa": 9,
+  "horario": {
+    "abre": "18:00",
+    "fecha": "23:30"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega"
+  ],
+  "categorias": [
+    {
+      "nome": "Combinados",
+      "itens": [
+        {
+          "nome": "Combinado Sakura",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Sashimi, niguiri, uramaki e hossomaki com salmão, atum e peixe branco.",
+          "ingredientes": ["salmão", "atum", "peixe branco", "arroz japonês", "nori"],
+          "porcao": "24 ou 36 peças",
+          "cor": "#f7efe9",
+          "opcoes": [
+            ["24 peças", 89],
+            ["36 peças", 129]
+          ],
+          "arte": {
+            "tipo": "sushi",
+            "cores": ["#f4e6d4", "#d94a3a"],
+            "fundo": "#f7efe9"
+          }
+        },
+        {
+          "nome": "Combinado Vegano",
+          "etiqueta": "vegano",
+          "desc": "Uramaki de pepino, avocado, cenoura e gergelim tostado.",
+          "ingredientes": ["pepino", "avocado", "cenoura", "gergelim", "arroz"],
+          "porcao": "16 peças",
+          "cor": "#eef3e6",
+          "preco": 64,
+          "arte": {
+            "tipo": "sushi",
+            "cores": ["#e9f0d9", "#4f8f3a"],
+            "fundo": "#eef3e6"
+          }
+        },
+        {
+          "nome": "Combinado Executivo",
+          "desc": "12 peças variadas, missoshiro e sunomono.",
+          "ingredientes": ["12 peças", "missoshiro", "sunomono"],
+          "porcao": "1 pessoa",
+          "cor": "#f2eee8",
+          "preco": 56,
+          "arte": {
+            "tipo": "sushi",
+            "cores": ["#f4e6d4", "#e0a02a"],
+            "fundo": "#f2eee8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Peças avulsas",
+      "itens": [
+        {
+          "nome": "Sashimi de salmão",
+          "destaque": 2,
+          "etiqueta": "novo",
+          "desc": "Doze fatias de salmão fresco, sem arroz, com wasabi e shoyu.",
+          "ingredientes": ["salmão fresco", "wasabi", "shoyu"],
+          "porcao": "12 fatias",
+          "cor": "#fbeae6",
+          "preco": 62,
+          "arte": {
+            "tipo": "sushi",
+            "cores": ["#f7d9c9", "#e86a4a"],
+            "fundo": "#fbeae6"
+          }
+        },
+        {
+          "nome": "Uramaki filadélfia",
+          "desc": "Salmão, cream cheese e cebolinha, enrolados com arroz por fora.",
+          "ingredientes": ["salmão", "cream cheese", "cebolinha", "arroz"],
+          "porcao": "8 peças",
+          "cor": "#f6f0e8",
+          "preco": 32,
+          "arte": {
+            "tipo": "sushi",
+            "cores": ["#fff6ea", "#e0a02a"],
+            "fundo": "#f6f0e8"
+          }
+        },
+        {
+          "nome": "Hot roll",
+          "etiqueta": "picante",
+          "desc": "Salmão empanado e frito, molho tarê e gergelim.",
+          "ingredientes": ["salmão", "panko", "tarê", "gergelim"],
+          "porcao": "8 peças",
+          "cor": "#f8e6d8",
+          "preco": 34,
+          "arte": {
+            "tipo": "sushi",
+            "cores": ["#f0c28a", "#c0392b"],
+            "fundo": "#f8e6d8"
+          }
+        },
+        {
+          "nome": "Temaki de salmão",
+          "desc": "Cone de nori com arroz, salmão e cream cheese.",
+          "ingredientes": ["nori", "arroz", "salmão", "cream cheese"],
+          "porcao": "1 unidade",
+          "cor": "#f4efe6",
+          "preco": 28,
+          "arte": {
+            "tipo": "sushi",
+            "cores": ["#f7e8d8", "#d94a3a"],
+            "fundo": "#f4efe6"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Cozinha quente",
+      "itens": [
+        {
+          "nome": "Yakisoba de legumes",
+          "etiqueta": "vegano",
+          "desc": "Macarrão oriental, legumes salteados e molho da casa.",
+          "ingredientes": ["macarrão", "legumes", "molho oriental"],
+          "porcao": "1 pessoa",
+          "cor": "#f1ece2",
+          "preco": 42,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#e8dcc0", "#c98a3a"],
+            "fundo": "#f1ece2"
+          }
+        },
+        {
+          "nome": "Guioza de porco",
+          "desc": "Seis pastéis orientais grelhados, recheio de porco e legumes.",
+          "ingredientes": ["massa de guioza", "porco", "repolho", "cebolinha"],
+          "porcao": "6 unidades",
+          "cor": "#f6ead8",
+          "preco": 26,
+          "arte": {
+            "tipo": "prato",
+            "cores": ["#f0d9a8", "#8a5a3a"],
+            "fundo": "#f6ead8"
+          }
+        },
+        {
+          "nome": "Chá verde gelado",
+          "desc": "Infusão de chá verde, sem açúcar, 500 ml.",
+          "ingredientes": ["chá verde", "água", "gelo"],
+          "porcao": "500 ml",
+          "cor": "#eef3e6",
+          "preco": 8,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#cfe0a8", "#7fb03a"],
+            "fundo": "#eef3e6"
+          }
+        }
+      ]
+    }
+  ]
+}
