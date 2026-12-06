@@ -52,21 +52,21 @@ categorias.forEach((categoria) =>
 ---
 
 <div class="molde molde--revista">
-<header class="capa" style={`--padrao:url('${molde.arte.pattern}')`}>
-  <div class="capa-arte" aria-hidden="true">
+<header class="capa" data-foto="pattern" data-rotulo="Padrão de fundo" style={`--padrao:url('${molde.arte.pattern}')`}>
+  <div class="capa-arte" data-foto="hero" data-rotulo="Arte do herói" aria-hidden="true">
     <img src={molde.arte.hero} alt="" width="320" height="320" />
   </div>
 
   <div class="capa-conteudo">
     <div class="capa-topo">
-      <div class="marca">
+      <div class="marca" data-campo="logo" data-tipo="logo" data-rotulo="Logo">
         {cfg.logo ? <img src={cfg.logo} alt="" width="48" height="48" /> : iniciais}
       </div>
       <span class="nicho">{molde.nicho}</span>
     </div>
 
-    <h1>{cfg.nome}</h1>
-    {cfg.slogan && <p class="slogan">{cfg.slogan}</p>}
+    <h1 data-campo="nome">{cfg.nome}</h1>
+    <p class="slogan" data-campo="slogan" hidden={!cfg.slogan}>{cfg.slogan}</p>
 
     <div class="meta">
       {cfg.horario && (
@@ -77,17 +77,15 @@ categorias.forEach((categoria) =>
           data-fecha={cfg.horario.fecha}
         />
       )}
-      {cfg.tempo && <span>{cfg.tempo}</span>}
-      {taxa > 0 && <span>Entrega {money(taxa)}</span>}
-      {cfg.endereco && (
-        <span class="end">
-          {cfg.maps_url ? (
-            <a href={cfg.maps_url} target="_blank" rel="noopener">{cfg.endereco}</a>
-          ) : (
-            cfg.endereco
-          )}
-        </span>
-      )}
+      <span data-campo="tempo" hidden={!cfg.tempo}>{cfg.tempo}</span>
+      <span data-campo="taxa" hidden={!taxa}>Entrega {money(taxa)}</span>
+      <span class="end" data-campo="endereco" hidden={!cfg.endereco}>
+        {cfg.maps_url ? (
+          <a href={cfg.maps_url} target="_blank" rel="noopener">{cfg.endereco}</a>
+        ) : (
+          cfg.endereco
+        )}
+      </span>
     </div>
 
     <span class="expediente">{total} itens no cardápio</span>
@@ -121,7 +119,7 @@ categorias.forEach((categoria) =>
               data-texto={textoBusca(item, categoriaDoItem.get(item.i) ?? '')}
               disabled={item.esgotado}
             >
-              <span class="mosaico-foto" style={item.cor ? `background:${item.cor}` : undefined}>
+              <span class="mosaico-foto" data-foto={`destaque-${indice}`} data-rotulo={item.nome} style={item.cor ? `background:${item.cor}` : undefined}>
                 {item.etiqueta ? (
                   <span class={`etq etq-${item.etiqueta}`}>{ETIQUETAS[item.etiqueta]}</span>
                 ) : (
@@ -199,7 +197,7 @@ categorias.forEach((categoria) =>
 </main>
 
 <footer class="rodape">
-  <span>{cfg.nome}</span>
+  <span data-campo="nome">{cfg.nome}</span>
   <span>Cardápio digital Flowize</span>
 </footer>
 </div>

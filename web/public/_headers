@@ -8,6 +8,13 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
+# As prévias do playground abrem dentro do painel (iframe). O site continua
+# com DENY; só estas rotas liberam os domínios do Flowize como ancestrais.
+# A regra precisa vir depois do `/*` para poder remover o X-Frame-Options.
+/preview/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self' https://flowize-admin.pages.dev http://localhost:5174 http://127.0.0.1:5174
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 

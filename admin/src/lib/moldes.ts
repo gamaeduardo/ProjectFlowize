@@ -14,6 +14,10 @@ export type Molde = {
   pacote: 'simples' | 'completo';
   pronto: boolean;
   descricao: string;
+  cores: Record<string, string>;
+  fontes: { titulo: string; texto: string };
+  raio: string;
+  arte: { hero: string; pattern: string; logo: string };
 };
 
 export const MOLDES = dados as Molde[];

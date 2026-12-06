@@ -112,7 +112,12 @@ const itens = [
     height: 520px;
     overflow: hidden;
     border-radius: 36px;
-    background: #fff;
+    /*
+     * O bezel do celular é maior que a tela. O branco puro atrás da capa
+     * aparecia como uma linha clara no canto arredondado do topo; pintar os
+     * primeiros pixels de escuro mata a emenda sem mexer no conteúdo.
+     */
+    background: linear-gradient(#1c1210 0 10px, #fff 10px);
     color: #1f1a18;
     font-family: 'Instrument Sans', system-ui, sans-serif;
   }

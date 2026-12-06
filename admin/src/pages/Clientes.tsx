@@ -79,6 +79,9 @@ export default function Clientes() {
           </p>
         </div>
         <div className="acoes">
+          <Link className="btn btn-contorno" to="/playground">
+            Playground de moldes
+          </Link>
           <button
             className="btn btn-contorno"
             type="button"

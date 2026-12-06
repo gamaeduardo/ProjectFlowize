@@ -64,17 +64,17 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
 ---
 
 <div class="molde molde--lista">
-<header class="topo" style={`--padrao:url('${molde.arte.pattern}')`}>
-  <div class="topo-arte" aria-hidden="true">
+<header class="topo" data-foto="pattern" data-rotulo="Padrão de fundo" style={`--padrao:url('${molde.arte.pattern}')`}>
+  <div class="topo-arte" data-foto="hero" data-rotulo="Arte do herói" aria-hidden="true">
     <img src={molde.arte.hero} alt="" width="220" height="220" />
   </div>
 
-  <div class="marca">
+  <div class="marca" data-campo="logo" data-tipo="logo" data-rotulo="Logo">
     {cfg.logo ? <img src={cfg.logo} alt="" width="48" height="48" /> : iniciais}
   </div>
   <span class="nicho">{molde.nicho}</span>
-  <h1>{cfg.nome}</h1>
-  {cfg.slogan && <p>{cfg.slogan}</p>}
+  <h1 data-campo="nome">{cfg.nome}</h1>
+  <p data-campo="slogan" hidden={!cfg.slogan}>{cfg.slogan}</p>
   {
     cfg.horario && (
       <span
@@ -104,7 +104,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
           <a class="ver-todos" href="#c0">Ver todos</a>
         </div>
         <div class="carrossel">
-          {destaques.map((item) => (
+          {destaques.map((item, indice) => (
             <button
               class={`destaque-card${item.esgotado ? ' esgotado' : ''}`}
               data-i={item.i}
@@ -112,7 +112,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
               data-texto={textoBusca(item, categoriaDoItem.get(item.i) ?? '')}
               disabled={item.esgotado}
             >
-              <span class="destaque-foto" style={item.cor ? `background:${item.cor}` : undefined}>
+              <span class="destaque-foto" data-foto={`destaque-${indice}`} data-rotulo={item.nome} style={item.cor ? `background:${item.cor}` : undefined}>
                 {item.etiqueta ? (
                   <span class={`etq etq-${item.etiqueta}`}>{ETIQUETAS[item.etiqueta]}</span>
                 ) : (
@@ -210,7 +210,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
 </main>
 
 <footer class="rodape">
-  <span>{cfg.nome}</span>
+  <span data-campo="nome">{cfg.nome}</span>
   <span>Cardápio digital Flowize</span>
 </footer>
 </div>

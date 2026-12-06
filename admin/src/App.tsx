@@ -9,6 +9,7 @@ import Analytics from './pages/Analytics';
 import Financeiro from './pages/Financeiro';
 import Leads from './pages/Leads';
 import Login from './pages/Login';
+import Playground from './pages/Playground';
 import Testes from './pages/Testes';
 
 export default function App() {
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/leads" element={<Leads />} />
           <Route path="/testes" element={<Testes />} />
+          <Route path="/playground" element={<Playground />} />
           <Route path="*" element={<Navigate to="/clientes" replace />} />
         </Routes>
       </Layout>

@@ -50,21 +50,21 @@ categorias.forEach((categoria) =>
 ---
 
 <div class="molde molde--balcao">
-<header class="balcao" style={`--padrao:url('${molde.arte.pattern}')`}>
-  <div class="balcao-arte" aria-hidden="true">
+<header class="balcao" data-foto="pattern" data-rotulo="Padrão de fundo" style={`--padrao:url('${molde.arte.pattern}')`}>
+  <div class="balcao-arte" data-foto="hero" data-rotulo="Arte do herói" aria-hidden="true">
     <img src={molde.arte.hero} alt="" width="240" height="240" />
   </div>
 
   <div class="balcao-conteudo">
     <div class="balcao-topo">
-      <div class="marca">
+      <div class="marca" data-campo="logo" data-tipo="logo" data-rotulo="Logo">
         {cfg.logo ? <img src={cfg.logo} alt="" width="44" height="44" /> : iniciais}
       </div>
       <span class="nicho">{molde.nicho}</span>
     </div>
 
-    <h1>{cfg.nome}</h1>
-    {cfg.slogan && <p class="slogan">{cfg.slogan}</p>}
+    <h1 data-campo="nome">{cfg.nome}</h1>
+    <p class="slogan" data-campo="slogan" hidden={!cfg.slogan}>{cfg.slogan}</p>
 
     <div class="meta">
       {cfg.horario && (
@@ -75,8 +75,8 @@ categorias.forEach((categoria) =>
           data-fecha={cfg.horario.fecha}
         />
       )}
-      {cfg.tempo && <span>{cfg.tempo}</span>}
-      {taxa > 0 && <span>Entrega {money(taxa)}</span>}
+      <span data-campo="tempo" hidden={!cfg.tempo}>{cfg.tempo}</span>
+      <span data-campo="taxa" hidden={!taxa}>Entrega {money(taxa)}</span>
     </div>
   </div>
 </header>
@@ -97,7 +97,7 @@ categorias.forEach((categoria) =>
           <a class="ver-todos" href="#c0">Ver todos</a>
         </div>
         <div class="fila">
-          {destaques.map((item) => (
+          {destaques.map((item, indice) => (
             <button
               class={`atalho${item.esgotado ? ' esgotado' : ''}`}
               data-i={item.i}
@@ -105,7 +105,7 @@ categorias.forEach((categoria) =>
               data-texto={textoBusca(item, categoriaDoItem.get(item.i) ?? '')}
               disabled={item.esgotado}
             >
-              <span class="atalho-foto" style={item.cor ? `background:${item.cor}` : undefined}>
+              <span class="atalho-foto" data-foto={`destaque-${indice}`} data-rotulo={item.nome} style={item.cor ? `background:${item.cor}` : undefined}>
                 {item.foto ? (
                   <img src={item.foto} alt="" loading="lazy" />
                 ) : (
@@ -168,8 +168,8 @@ categorias.forEach((categoria) =>
 </main>
 
 <footer class="rodape">
-  <span>{cfg.nome}</span>
-  <span>{cfg.endereco || 'Cardápio digital Flowize'}</span>
+  <span data-campo="nome">{cfg.nome}</span>
+  <span data-campo="endereco" hidden={!cfg.endereco}>{cfg.endereco || 'Cardápio digital Flowize'}</span>
 </footer>
 </div>
 

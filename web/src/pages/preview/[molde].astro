@@ -1,0 +1,303 @@
+---
+import Base from '../../layouts/Base.astro';
+import Balcao from '../../components/menu/estruturas/Balcao.astro';
+import Lista from '../../components/menu/estruturas/Lista.astro';
+import Revista from '../../components/menu/estruturas/Revista.astro';
+import Vitrine from '../../components/menu/estruturas/Vitrine.astro';
+import { MOLDES, temaDoCliente, type Molde } from '../../lib/moldes';
+import { dadosIniciais, demoDoMolde } from '../../lib/playground';
+import type { MenuConfig } from '../../lib/schema';
+
+/**
+ * Prévia de um molde para o playground do painel.
+ *
+ * A página é estática: cada molde usa um cardápio de demonstração local, nunca
+ * um cliente do banco. O painel abre esta rota num iframe e envia as variáveis
+ * por `postMessage`; nada aqui publica, salva ou conta pedidos.
+ */
+export function getStaticPaths() {
+  return MOLDES.filter((molde) => molde.pronto).map((molde) => {
+    const demo = demoDoMolde(molde);
+    const cfg: MenuConfig = {
+      ...demo.cfg,
+      status: 'dev',
+      splash: false,
+      molde: molde.slug,
+    };
+    return { params: { molde: molde.slug }, props: { molde, cfg } };
+  });
+}
+
+interface Props {
+  molde: Molde;
+  cfg: MenuConfig;
+}
+
+const { molde, cfg } = Astro.props;
+const slug = `preview-${molde.slug}`;
+const tema = temaDoCliente(cfg);
+const inicial = dadosIniciais(molde, cfg);
+---
+
+<Base title={`${cfg.nome} · Prévia`} robots="noindex,nofollow">
+  <Fragment slot="head">
+    <script is:inline>
+      window.__FLOWIZE_PLAYGROUND__ = true;
+    </script>
+    {
+      tema.vars && (
+        <style is:inline set:html={`:root:root:root{${tema.vars}}`}></style>
+      )
+    }
+  </Fragment>
+
+  <div id="cardapio">
+    {
+      molde.estrutura === 'vitrine' ? (
+        <Vitrine cfg={cfg} slug={slug} molde={molde} />
+      ) : molde.estrutura === 'revista' ? (
+        <Revista cfg={cfg} slug={slug} molde={molde} />
+      ) : molde.estrutura === 'lista' ? (
+        <Lista cfg={cfg} slug={slug} molde={molde} />
+      ) : (
+        <Balcao cfg={cfg} slug={slug} molde={molde} />
+      )
+    }
+  </div>
+
+  <script is:inline define:vars={{ moldeSlug: molde.slug, estrutura: molde.estrutura, inicial }}>
+    (() => {
+      window.__FLOWIZE_PLAYGROUND__ = true;
+
+      const ROTULOS_COR = {
+        destaque: 'Destaque',
+        textoDestaque: 'Texto sobre o destaque',
+        capa: 'Fundo da capa',
+        fundo: 'Fundo da página',
+        texto: 'Texto',
+        superficie: 'Superfícies',
+      };
+      const MAPA_COR = { textoDestaque: 'tdest', superficie: 'sup', capa: 'hero' };
+
+      const raiz = document.documentElement;
+      const estado = { ...inicial };
+
+      function iniciais(texto) {
+        const partes = String(texto || '')
+          .split(/\s+/)
+          .filter((palavra) => palavra.length > 2);
+        const letras =
+          (partes[0]?.[0] || String(texto || '')[0] || '') +
+          (partes.length > 1 ? partes[partes.length - 1][0] : '');
+        return letras.toUpperCase() || 'FL';
+      }
+
+      function valorCor(chave) {
+        const lido = getComputedStyle(raiz).getPropertyValue('--' + chave).trim();
+        return lido || estado.cores?.[chave] || '';
+      }
+
+      function catalogoCores() {
+        return Object.keys(ROTULOS_COR)
+          .map((chave) => ({ chave, rotulo: ROTULOS_COR[chave], valor: valorCor(chave) }))
+          .filter((item) => item.valor);
+      }
+
+      function srcDe(el) {
+        if (!el) return '';
+        if (el.tagName === 'IMG') return el.getAttribute('src') || '';
+        const img = el.querySelector('img');
+        if (img) return img.getAttribute('src') || '';
+        if (el.dataset.foto === 'pattern') {
+          const estilo = el.style.getPropertyValue('--padrao') || '';
+          return estilo.replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '') || estado.pattern || '';
+        }
+        return '';
+      }
+
+      function catalogoFotos() {
+        const vistos = new Map();
+        document.querySelectorAll('[data-foto]').forEach((el) => {
+          const chave = el.dataset.foto;
+          if (!chave || vistos.has(chave)) return;
+          vistos.set(chave, {
+            chave,
+            rotulo: el.dataset.rotulo || chave,
+            valor: srcDe(el),
+          });
+        });
+        return Array.from(vistos.values());
+      }
+
+      function catalogoCampos() {
+        const vistos = new Map();
+        document.querySelectorAll('[data-campo]').forEach((el) => {
+          const chave = el.dataset.campo;
+          if (!chave || vistos.has(chave)) return;
+          const tipo = el.dataset.tipo || 'texto';
+          const valor = tipo === 'logo' ? srcDe(el) : (el.textContent || '').trim();
+          vistos.set(chave, { chave, rotulo: el.dataset.rotulo || chave, tipo, valor });
+        });
+        return Array.from(vistos.values());
+      }
+
+      function definirFoto(el, url) {
+        if (!el) return;
+        if (el.tagName === 'IMG') {
+          el.setAttribute('src', url || estado.hero || '');
+          return;
+        }
+        if (el.dataset.foto === 'pattern') {
+          el.style.setProperty('--padrao', `url('${url || estado.pattern || ''}')`);
+          return;
+        }
+        const img = el.querySelector('img');
+        if (url) {
+          if (img) {
+            img.setAttribute('src', url);
+            return;
+          }
+          if (el.dataset.originalHtml == null) el.dataset.originalHtml = el.innerHTML;
+          el.innerHTML = '';
+          const nova = document.createElement('img');
+          nova.src = url;
+          nova.alt = '';
+          nova.loading = 'lazy';
+          el.appendChild(nova);
+        } else if (el.dataset.originalHtml != null) {
+          el.innerHTML = el.dataset.originalHtml;
+          delete el.dataset.originalHtml;
+        }
+      }
+
+      function definirLogo(el, url, nome) {
+        if (!el) return;
+        if (url) {
+          el.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = '';
+          img.width = 48;
+          img.height = 48;
+          el.appendChild(img);
+        } else {
+          el.textContent = iniciais(nome);
+        }
+      }
+
+      function aplicar(dados) {
+        if (!dados || typeof dados !== 'object') return;
+        Object.assign(estado, dados);
+
+        if (typeof dados.nome === 'string') {
+          document.querySelectorAll('[data-campo="nome"]').forEach((el) => {
+            el.textContent = dados.nome || 'Seu cardápio';
+          });
+          document.title = (dados.nome || 'Prévia') + ' · Cardápio';
+        }
+        if (typeof dados.slogan === 'string') {
+          document.querySelectorAll('[data-campo="slogan"]').forEach((el) => {
+            el.textContent = dados.slogan;
+            el.hidden = !dados.slogan.trim();
+          });
+        }
+        if (typeof dados.logo === 'string') {
+          document.querySelectorAll('[data-campo="logo"]').forEach((el) => {
+            definirLogo(el, dados.logo.trim(), dados.nome || estado.nome);
+          });
+        }
+        if (typeof dados.endereco === 'string') {
+          document.querySelectorAll('[data-campo="endereco"]').forEach((el) => {
+            el.textContent = dados.endereco;
+            el.hidden = !dados.endereco.trim();
+          });
+        }
+        if (typeof dados.tempo === 'string') {
+          document.querySelectorAll('[data-campo="tempo"]').forEach((el) => {
+            el.textContent = dados.tempo;
+            el.hidden = !dados.tempo.trim();
+          });
+        }
+        if (typeof dados.taxa === 'number') {
+          document.querySelectorAll('[data-campo="taxa"]').forEach((el) => {
+            el.textContent =
+              'Entrega ' +
+              dados.taxa.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            el.hidden = !dados.taxa;
+          });
+        }
+        if (typeof dados.hero === 'string') {
+          document.querySelectorAll('[data-foto="hero"]').forEach((el) => {
+            definirFoto(el, dados.hero.trim());
+          });
+        }
+        if (typeof dados.pattern === 'string') {
+          document.querySelectorAll('[data-foto="pattern"]').forEach((el) => {
+            definirFoto(el, dados.pattern.trim());
+          });
+        }
+        if (dados.cores && typeof dados.cores === 'object') {
+          Object.entries(dados.cores).forEach(([chave, valor]) => {
+            if (!chave || typeof valor !== 'string' || !valor.trim()) return;
+            raiz.style.setProperty('--' + chave, valor.trim());
+            if (MAPA_COR[chave]) raiz.style.setProperty('--' + MAPA_COR[chave], valor.trim());
+          });
+        }
+        if (dados.fotos && typeof dados.fotos === 'object') {
+          Object.entries(dados.fotos).forEach(([chave, url]) => {
+            document.querySelectorAll('[data-foto="' + chave.replace(/"/g, '') + '"]').forEach((el) => {
+              definirFoto(el, typeof url === 'string' ? url.trim() : '');
+            });
+          });
+        }
+
+        // Confirma o estado atual para o painel. Sem isso, uma mensagem
+        // "pronto" que já estava na fila poderia devolver valores antigos.
+        enviar('pronto');
+      }
+
+      function enviar(tipo) {
+        const mensagem = {
+          fonte: 'flowize-preview',
+          tipo,
+          molde: moldeSlug,
+          estrutura,
+          campos: catalogoCampos(),
+          fotos: catalogoFotos(),
+          cores: catalogoCores(),
+          dados: estado,
+        };
+        try {
+          parent.postMessage(mensagem, '*');
+        } catch {
+          /* sem painel: a prévia continua funcionando sozinha */
+        }
+      }
+
+      window.addEventListener('message', (evento) => {
+        const dados = evento.data;
+        if (!dados || dados.fonte !== 'flowize-playground') return;
+        if (dados.tipo === 'aplicar') aplicar(dados.dados);
+        if (dados.tipo === 'catalogo') enviar('pronto');
+      });
+
+      function iniciar() {
+        aplicar(inicial);
+        enviar('pronto');
+        window.addEventListener('load', () => enviar('pronto'));
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', iniciar);
+      } else {
+        iniciar();
+      }
+    })();
+  </script>
+</Base>
+
+<style is:global>
+  [hidden] {
+    display: none !important;
+  }
+</style>

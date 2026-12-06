@@ -1,5 +1,11 @@
+/** O preview do playground é só demonstração: não pode contar visita nem pedido. */
+function noPlayground(): boolean {
+  return Boolean((window as unknown as { __FLOWIZE_PLAYGROUND__?: boolean }).__FLOWIZE_PLAYGROUND__);
+}
+
 /** Envia um evento para o Umami, sem quebrar a página se ele não estiver carregado. */
 export function track(evento: string) {
+  if (noPlayground()) return;
   try {
     const umami = (window as unknown as { umami?: { track: (nome: string) => void } }).umami;
     umami?.track(evento);
@@ -18,6 +24,7 @@ export type TipoPedido = 'iniciado' | 'enviado';
  * automação, simplesmente não conta.
  */
 export function registrarPedido(slug: string, tipo: TipoPedido) {
+  if (noPlayground()) return;
   try {
     const url = import.meta.env.PUBLIC_SUPABASE_URL;
     const chave = import.meta.env.PUBLIC_SUPABASE_KEY;
