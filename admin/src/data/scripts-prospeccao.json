@@ -1,0 +1,487 @@
+[
+  {
+    "slug": "primeiro-contato-whatsapp",
+    "situacao": "primeiro-contato",
+    "titulo": "Primeiro contato no WhatsApp (Google Maps)",
+    "objetivo": "Conseguir uma resposta curta e a permissão para mandar um exemplo.",
+    "quando_usar": [
+      "Você achou o negócio no Google Maps e tem o WhatsApp.",
+      "O perfil não tem cardápio digital ou o link da bio está quebrado."
+    ],
+    "mensagem": "Oi, [nome]! Tudo bem? Meu nome é [seu nome], da Flowize. Vi o [negócio] no Maps e reparei que o cardápio ainda é pelo WhatsApp/Instagram. Eu monto cardápios digitais com pedido direto no WhatsApp, sem comissão de marketplace. Posso te mandar um exemplo de 30 segundos com o nome do seu negócio?",
+    "respostas": [
+      {
+        "pergunta": "Quem é você?",
+        "resposta": "Sou [seu nome], da Flowize. A gente cria cardápios digitais para restaurantes e lanchonetes aqui da região. Se quiser, te mando o link do site e um exemplo antes de qualquer coisa."
+      },
+      {
+        "pergunta": "Já tenho cardápio no Instagram.",
+        "resposta": "Perfeito, o Instagram continua sendo a vitrine. O cardápio resolve a parte do pedido: o cliente escolhe, monta o carrinho e cai no seu WhatsApp com tudo pronto. Quer ver como fica com o seu menu?"
+      },
+      {
+        "pergunta": "Agora não.",
+        "resposta": "Sem problema. Posso te mandar o exemplo e você olha quando fizer sentido? Se não gostar, é só ignorar."
+      }
+    ],
+    "relacionadas": ["direct-instagram", "follow-up-dois-dias", "objecao-instagram"],
+    "dicas": [
+      "Personalize com o nome do negócio na primeira linha; isso muda a taxa de resposta.",
+      "Mande no máximo três linhas antes do exemplo. Áudio só depois que a pessoa responder.",
+      "Evite “posso apresentar meu serviço?”; já entregue a ideia e peça permissão para o exemplo."
+    ],
+    "tags": ["whatsapp", "maps", "frio"],
+    "ordem": 1
+  },
+  {
+    "slug": "direct-instagram",
+    "situacao": "primeiro-contato",
+    "titulo": "Direct no Instagram",
+    "objetivo": "Puxar conversa a partir de um story ou post recente.",
+    "quando_usar": [
+      "O negócio é ativo no Instagram e tem link fraco ou nenhum cardápio.",
+      "Você quer elogiar algo real antes de falar de proposta."
+    ],
+    "mensagem": "Oi, [nome]! Curti demais o [prato/post recente] — deu vontade de pedir. Vi que vocês atendem pelo direct e queria te mostrar uma ideia: um cardápio digital com o pedido pronto no WhatsApp, sem comissão. Posso te mandar o exemplo de 30 segundos?",
+    "respostas": [
+      {
+        "pergunta": "Manda.",
+        "resposta": "Fechado! É esse aqui: [link]. Repara que o cliente escolhe os itens, adicionais e já cai no seu WhatsApp com o pedido montado. Quer que eu monte uma prévia com o nome de vocês?"
+      },
+      {
+        "pergunta": "Quanto custa?",
+        "resposta": "Depende do tamanho do cardápio, mas começa em [valor] por mês, sem comissão por pedido. Antes de falar de preço, posso te mostrar funcionando com o seu menu?"
+      },
+      {
+        "pergunta": "Não trabalho com pedidos.",
+        "resposta": "Entendi. Mesmo para quem só divulga, o cardápio serve como link único na bio, com preço e descrição sempre atualizados. Faz sentido ver?"
+      }
+    ],
+    "relacionadas": ["primeiro-contato-whatsapp", "objecao-instagram", "apresentar-exemplo"],
+    "dicas": [
+      "Comente ou reaja a um post antes do direct; a mensagem não cai como estranha.",
+      "Nunca copie a mesma mensagem para dez perfis no mesmo dia. O Instagram limita e a resposta cai.",
+      "Se a pessoa responder um story, comece por ali; é a melhor abertura."
+    ],
+    "tags": ["instagram", "social"],
+    "ordem": 2
+  },
+  {
+    "slug": "abordagem-presencial",
+    "situacao": "primeiro-contato",
+    "titulo": "Abordagem presencial em 30 segundos",
+    "objetivo": "Sair do balcão com o WhatsApp do dono ou uma visita marcada.",
+    "quando_usar": [
+      "O negócio é perto e você consegue falar com o responsável.",
+      "Vale mostrar o cardápio no seu celular, em vez de explicar no ar."
+    ],
+    "mensagem": "Oi, tudo bem? Sou [seu nome], da Flowize. A gente faz cardápio digital com pedido direto no WhatsApp para lanchonetes e restaurantes. Vi que o [negócio] tem bastante movimento — posso te mostrar em 30 segundos como ficaria o de vocês? Se fizer sentido, eu mando o link depois.",
+    "respostas": [
+      {
+        "pergunta": "Agora não, estou no movimento.",
+        "resposta": "Tranquilo! Deixo meu cartão/QR e te chamo no WhatsApp amanhã no meio da tarde. Qual o melhor número?"
+      },
+      {
+        "pergunta": "Isso é caro?",
+        "resposta": "Não é comissão por pedido, é uma mensalidade. O cardápio se paga com poucos pedidos. Posso te mandar a tabela junto com o exemplo?"
+      },
+      {
+        "pergunta": "Quem cuida disso é [sócio/filho].",
+        "resposta": "Perfeito, consigo falar direto com ele? Se preferir, te mando um resumo para você repassar."
+      }
+    ],
+    "relacionadas": ["primeiro-contato-whatsapp", "proposta-preco", "fechamento-proximo-passo"],
+    "dicas": [
+      "Escolha horário de vale: 14h–17h costuma ser melhor que horário de pico.",
+      "Leve o celular com um cardápio real aberto; demonstração vence discurso.",
+      "Registre o lead no painel no mesmo dia, com o melhor horário de contato."
+    ],
+    "tags": ["presencial", "local"],
+    "ordem": 3
+  },
+  {
+    "slug": "qualificacao-perguntas",
+    "situacao": "qualificacao",
+    "titulo": "Perguntas para qualificar sem interrogar",
+    "objetivo": "Descobrir volume, canal atual e urgência em três perguntas.",
+    "quando_usar": [
+      "A pessoa respondeu ao primeiro contato e quer conversar.",
+      "Você precisa saber se vale mandar proposta completa ou só um exemplo."
+    ],
+    "mensagem": "Boa! Para eu te mostrar algo útil, me conta rapidinho: 1) hoje os pedidos chegam mais por WhatsApp, direct ou telefone? 2) vocês fazem entrega ou é mais salão/retirada? 3) tem algum cardápio em PDF ou site para eu ver os itens?",
+    "respostas": [
+      {
+        "pergunta": "Só WhatsApp.",
+        "resposta": "É o caso de quase todo mundo. O cardápio organiza esse WhatsApp: o cliente monta o pedido e você recebe tudo separado, sem ficar perguntando item por item."
+      },
+      {
+        "pergunta": "Tenho iFood.",
+        "resposta": "O iFood resolve descoberta, mas cobra comissão. O cardápio é para o cliente que já te conhece pedir direto, sem taxa. Os dois podem conviver."
+      },
+      {
+        "pergunta": "Não tenho cardápio pronto.",
+        "resposta": "Sem problema. Eu monto a partir do que você me passar ou de um PDF/print. Me manda o que tiver e eu organizo."
+      }
+    ],
+    "relacionadas": ["apresentar-exemplo", "objecao-marketplace"],
+    "dicas": [
+      "Faça uma pergunta por vez no WhatsApp; três perguntas seguidas viram formulário.",
+      "Anote as respostas no campo Notas do lead para não repetir a pergunta depois.",
+      "Se a pessoa não souber responder, ofereça opções: “mais WhatsApp ou mais salão?”."
+    ],
+    "tags": ["qualificação", "descoberta"],
+    "ordem": 4
+  },
+  {
+    "slug": "apresentar-exemplo",
+    "situacao": "demonstracao",
+    "titulo": "Como apresentar o exemplo em 30 segundos",
+    "objetivo": "Fazer a pessoa se imaginar usando o cardápio.",
+    "quando_usar": [
+      "A pessoa autorizou receber o link.",
+      "Você já sabe o canal principal e o tipo de pedido."
+    ],
+    "mensagem": "Montei uma prévia com o nome de vocês: [link]. Repara em três coisas: o cliente vê foto, descrição e preço; escolhe adicionais e monta o carrinho; no fim, o pedido cai no seu WhatsApp já escrito. É esse link que vai no QR da mesa e na bio. O que você mudaria no visual?",
+    "respostas": [
+      {
+        "pergunta": "Ficou bonito, mas não tenho fotos.",
+        "resposta": "Dá para começar sem foto ou com fotos simples do celular. O importante é o pedido chegar organizado; a gente melhora as imagens depois."
+      },
+      {
+        "pergunta": "Dá para colocar promoção?",
+        "resposta": "Dá. Tem faixa de aviso e banners no pacote completo, além de etiquetas como “novo” e “popular” nos itens."
+      },
+      {
+        "pergunta": "O cliente consegue pedir sozinho?",
+        "resposta": "Sim. Ele escolhe, adiciona ao carrinho e finaliza. Você recebe o resumo no WhatsApp e confirma como já faz hoje."
+      }
+    ],
+    "relacionadas": ["qualificacao-perguntas", "proposta-preco", "objecao-sem-tempo"],
+    "dicas": [
+      "Mande o link antes do áudio; o exemplo abre a conversa.",
+      "Peça uma opinião (“o que mudaria?”) em vez de “gostou?”; isso gera resposta.",
+      "Se possível, use o nome real do negócio na prévia."
+    ],
+    "tags": ["demonstração", "exemplo"],
+    "ordem": 5
+  },
+  {
+    "slug": "proposta-preco",
+    "situacao": "proposta",
+    "titulo": "Apresentar preço depois do valor",
+    "objetivo": "Explicar o que está incluso e ancorar o preço no custo de um marketplace.",
+    "quando_usar": [
+      "A pessoa viu o exemplo e perguntou quanto custa.",
+      "Você já entendeu o volume e o canal principal."
+    ],
+    "mensagem": "O cardápio completo fica [valor]/mês: link próprio, QR code, pedido no WhatsApp, até 3 banners, abertura com a marca e suporte para atualizar o menu. Sem comissão por pedido e sem taxa de setup. No Simples, fica [valor] e atende quem está começando. Posso ativar um teste de 15 dias no Simples para você sentir na prática?",
+    "respostas": [
+      {
+        "pergunta": "Achei caro.",
+        "resposta": "Entendo. Só para comparar: se o marketplace cobra 20% em um pedido de R$ 50, são R$ 10 por pedido. Com 15 pedidos no mês, a mensalidade já se paga. E aqui o cliente é seu, não da plataforma."
+      },
+      {
+        "pergunta": "Tem fidelidade?",
+        "resposta": "Não. É mês a mês; você pode cancelar quando quiser. O trial de 15 dias é no Simples e não pede cartão."
+      },
+      {
+        "pergunta": "O que muda do Simples para o Completo?",
+        "resposta": "O Simples tem o essencial: cardápio, carrinho e pedido no WhatsApp. O Completo libera vitrine/revista, banners, splash com a marca, mais itens e o visual completo."
+      }
+    ],
+    "relacionadas": ["objecao-preco", "fechamento-proximo-passo", "qualificacao-perguntas"],
+    "dicas": [
+      "Nunca mande só o preço; mande o que está incluso e o próximo passo.",
+      "Use o número do pedido médio da própria pessoa para fazer a conta.",
+      "Trial de 15 dias é sempre no Simples; deixe isso claro antes de ativar."
+    ],
+    "tags": ["preço", "proposta", "trial"],
+    "ordem": 6
+  },
+  {
+    "slug": "objecao-instagram",
+    "situacao": "objecoes",
+    "titulo": "“Já tenho Instagram e cardápio no direct”",
+    "objetivo": "Mostrar que o cardápio complementa o Instagram, não substitui.",
+    "quando_usar": [
+      "A pessoa usa o Instagram como única vitrine.",
+      "Ela acha que o direct já resolve o pedido."
+    ],
+    "mensagem": "Faz sentido, o Instagram é onde o cliente descobre vocês. O cardápio entra depois: em vez de o cliente perguntar preço, sabor e taxa no direct, ele abre o link, monta o pedido e cai no WhatsApp pronto. Você responde menos mensagem e vende mais no mesmo atendimento. Quer ver com o menu de vocês?",
+    "respostas": [
+      {
+        "pergunta": "Mas eu gosto de atender no direct.",
+        "resposta": "E vai continuar atendendo. O cardápio só tira a parte repetitiva de copiar item, preço e endereço. O atendimento humano fica com você."
+      },
+      {
+        "pergunta": "Meu cliente é mais velho e não usa link.",
+        "resposta": "O QR code na mesa e o link na bio resolvem. Quem pede por telefone continua pedindo; quem prefere ler o menu no celular ganha essa opção."
+      }
+    ],
+    "relacionadas": ["objecao-marketplace", "apresentar-exemplo", "proposta-preco"],
+    "dicas": [
+      "Não fale mal do Instagram; ele é aliado.",
+      "Mostre a diferença entre descobrir (Instagram) e pedir (cardápio)."
+    ],
+    "tags": ["objeção", "instagram"],
+    "ordem": 7
+  },
+  {
+    "slug": "objecao-marketplace",
+    "situacao": "objecoes",
+    "titulo": "“O iFood já resolve / marketplace é melhor”",
+    "objetivo": "Posicionar o cardápio como canal direto, sem brigar com o marketplace.",
+    "quando_usar": [
+      "A pessoa já vende em aplicativo e acha que não precisa de outro canal.",
+      "Ela reclama da comissão, mas não vê alternativa."
+    ],
+    "mensagem": "O marketplace é ótimo para ser descoberto, só que cada pedido sai com comissão e o cliente fica na plataforma. O cardápio é o contrário: é para quem já te conhece pedir direto, sem taxa, e você fica com o contato. Não é trocar um pelo outro, é ter um canal próprio. Quer ver quanto sobra em um pedido de R$ 50 nos dois?",
+    "respostas": [
+      {
+        "pergunta": "Mas lá tem mais visibilidade.",
+        "resposta": "E deve continuar tendo. A ideia é mandar o cardápio junto no pedido entregue, no recibo e na bio: o cliente que gostou compra direto na próxima."
+      },
+      {
+        "pergunta": "Não quero mais um sistema.",
+        "resposta": "É um link, não um sistema para aprender. Você atualiza o menu quando quiser e recebe o pedido no WhatsApp que já usa."
+      }
+    ],
+    "relacionadas": ["objecao-instagram", "proposta-preco", "pos-venda-indicacao"],
+    "dicas": [
+      "Faça a conta com o pedido real da pessoa; comissão abstrata não convence.",
+      "Nunca prometa que ela vai sair do marketplace; ofereça o canal direto como complemento."
+    ],
+    "tags": ["objeção", "marketplace", "comissão"],
+    "ordem": 8
+  },
+  {
+    "slug": "objecao-preco",
+    "situacao": "objecoes",
+    "titulo": "“Está caro / não tenho orçamento agora”",
+    "objetivo": "Entender a objeção real antes de mexer no preço.",
+    "quando_usar": [
+      "A pessoa gostou do cardápio, mas travou no valor.",
+      "Ela compara com o que já paga em outras ferramentas."
+    ],
+    "mensagem": "Entendo. Antes de eu tentar ajustar, me ajuda a entender: o valor ficou acima do que você imaginava ou o momento não é para assumir mais uma mensalidade? Se for o momento, a gente pode começar no Simples ou deixar para o próximo mês. Se for o valor, te mostro a conta com o seu pedido médio para você decidir com número.",
+    "respostas": [
+      {
+        "pergunta": "Está acima do que eu imaginava.",
+        "resposta": "Faz sentido. O Simples resolve o essencial por menos: cardápio, carrinho e pedido no WhatsApp. Se depois fizer sentido, você migra para o Completo. Quer ver o Simples com o seu menu?"
+      },
+      {
+        "pergunta": "Não é o momento.",
+        "resposta": "Tranquilo. Posso te chamar no dia [data] ou você prefere que eu mande um resumo para pensar depois?"
+      },
+      {
+        "pergunta": "Meu concorrente cobra menos.",
+        "resposta": "Pode ser. Vale comparar o que está incluso: link próprio, QR, atualização do menu, suporte e visual. Se o concorrente atende, ótimo; se quiser, eu te mostro lado a lado com o seu cardápio."
+      }
+    ],
+    "relacionadas": ["proposta-preco", "objecao-sem-tempo", "follow-up-dois-dias"],
+    "dicas": [
+      "Nunca dê desconto na primeira objeção; primeiro descubra o motivo.",
+      "Se baixar o pacote, mantenha o trial no Simples e explique a diferença.",
+      "Preço é objeção de valor até prova contrária. Volte ao que a pessoa ganha."
+    ],
+    "tags": ["objeção", "preço", "negociação"],
+    "ordem": 9
+  },
+  {
+    "slug": "objecao-sem-tempo",
+    "situacao": "objecoes",
+    "titulo": "“Não tenho tempo / depois eu vejo”",
+    "objetivo": "Reduzir o esforço percebido e marcar um próximo passo concreto.",
+    "quando_usar": [
+      "A pessoa demonstrou interesse, mas empurrou a conversa.",
+      "Ela está no meio do movimento ou em época de pico."
+    ],
+    "mensagem": "Entendo, sei que o dia aí é corrido. A parte chata eu faço: você me manda o menu atual (foto, PDF ou print) e eu devolvo pronto para revisar. Não precisa parar o atendimento. Prefere que eu te chame [dia] de manhã ou [dia] à tarde?",
+    "respostas": [
+      {
+        "pergunta": "Vou pensar.",
+        "resposta": "Claro. Só para eu não te deixar no vácuo: o que faria você decidir? Se for o preço, te mando a tabela; se for o visual, te mostro outro exemplo."
+      },
+      {
+        "pergunta": "Me chama semana que vem.",
+        "resposta": "Fechado. Te chamo [dia] às [hora]. Se mudar alguma coisa, me avisa por aqui."
+      },
+      {
+        "pergunta": "Agora não dá.",
+        "resposta": "Sem problema. Deixo o exemplo salvo e te procuro quando fizer sentido. Qual o melhor período?"
+      }
+    ],
+    "relacionadas": ["follow-up-dois-dias", "fechamento-proximo-passo", "qualificacao-perguntas"],
+    "dicas": [
+      "Sempre proponha dois horários; “quando puder” nunca acontece.",
+      "Assuma o trabalho operacional: o cliente só revisa.",
+      "Anote a data combinada no follow-up do lead."
+    ],
+    "tags": ["objeção", "tempo"],
+    "ordem": 10
+  },
+  {
+    "slug": "follow-up-dois-dias",
+    "situacao": "follow-up",
+    "titulo": "Follow-up de 2 dias sem resposta",
+    "objetivo": "Reabrir a conversa com algo novo, não com cobrança.",
+    "quando_usar": [
+      "Você mandou o exemplo e a pessoa não respondeu em 2 dias úteis.",
+      "Ela visualizou, mas não deu retorno."
+    ],
+    "mensagem": "Oi, [nome]! Passando só para saber se o link abriu certinho. Se quiser, eu já deixo uma versão com [sugestão: os 3 itens mais vendidos / a promoção de terça] para você ver como fica. Vale a pena eu ajustar?",
+    "respostas": [
+      {
+        "pergunta": "Vi sim, depois te falo.",
+        "resposta": "Tranquilo. Deixo aqui o link e te chamo [dia]. Se preferir, já me diz o que quer mudar que eu adianto."
+      },
+      {
+        "pergunta": "Não é para agora.",
+        "resposta": "Entendi. Posso te chamar no próximo mês ou prefere que eu tire do follow-up?"
+      },
+      {
+        "pergunta": "Achei interessante.",
+        "resposta": "Que bom! O próximo passo é simples: me manda o menu atual e eu volto com a prévia pronta. Consigo começar hoje."
+      }
+    ],
+    "relacionadas": ["objecao-sem-tempo", "fechamento-proximo-passo"],
+    "dicas": [
+      "Follow-up com pergunta nova responde mais que “algum retorno?”.",
+      "Máximo de dois follow-ups sem resposta; depois, espaço.",
+      "Use o dado do exemplo (“o link abriu?”) para parecer cuidado, não cobrança."
+    ],
+    "tags": ["follow-up", "whatsapp"],
+    "ordem": 11
+  },
+  {
+    "slug": "fechamento-proximo-passo",
+    "situacao": "fechamento",
+    "titulo": "Fechar com próximo passo, não com “qualquer dúvida”",
+    "objetivo": "Sair da conversa com uma ação marcada.",
+    "quando_usar": [
+      "A pessoa gostou do exemplo e não levantou mais objeção.",
+      "Ela perguntou como começa."
+    ],
+    "mensagem": "Show. Então a gente faz assim: eu ativo o teste de 15 dias no Simples agora, você me manda o menu e o WhatsApp, e em até [prazo] eu devolvo o link pronto para revisar. Se gostar, a gente escolhe o pacote e publica. Pode ser por aqui mesmo?",
+    "respostas": [
+      {
+        "pergunta": "Pode ser.",
+        "resposta": "Fechado! Me manda: 1) menu em foto/PDF, 2) nome e WhatsApp do pedido, 3) endereço e horário. Assim que chegar, eu começo."
+      },
+      {
+        "pergunta": "Preciso falar com meu sócio.",
+        "resposta": "Claro. Quer que eu mande um resumo curto para você repassar? Posso incluir o que está incluso e o valor para facilitar."
+      },
+      {
+        "pergunta": "E se eu não gostar?",
+        "resposta": "Você revisa antes de publicar. Se não fizer sentido, não segue. O teste é justamente para isso."
+      }
+    ],
+    "relacionadas": ["proposta-preco", "implantacao-material"],
+    "dicas": [
+      "Nunca termine com “qualquer dúvida estou à disposição”; proponha o próximo passo.",
+      "Peça os três materiais em uma única mensagem numerada.",
+      "Ative o trial só depois do aceite; trial é sempre Simples."
+    ],
+    "tags": ["fechamento", "trial"],
+    "ordem": 12
+  },
+  {
+    "slug": "implantacao-material",
+    "situacao": "implantacao",
+    "titulo": "Coleta de material para publicar",
+    "objetivo": "Receber tudo o que falta em uma mensagem só.",
+    "quando_usar": [
+      "O cliente aceitou o teste ou fechou o pacote.",
+      "Você precisa montar o cardápio e publicar."
+    ],
+    "mensagem": "Para eu deixar seu cardápio no ar, me manda por aqui: 1) menu com itens e preços (foto, PDF ou print); 2) nome, endereço e horário de funcionamento; 3) WhatsApp que vai receber os pedidos; 4) logo, se tiver; 5) formas de pagamento e taxa de entrega. Pode mandar tudo junto que eu organizo.",
+    "respostas": [
+      {
+        "pergunta": "Não tenho o menu digitado.",
+        "resposta": "Sem problema, manda foto ou print que eu digito. Depois você revisa os nomes e preços antes de publicar."
+      },
+      {
+        "pergunta": "Não tenho logo.",
+        "resposta": "Tudo bem, o cardápio usa as iniciais do nome. Se quiser, depois a gente troca."
+      },
+      {
+        "pergunta": "Quanto tempo leva?",
+        "resposta": "Com o material em mãos, a primeira versão fica pronta em [prazo]. Você revisa e a gente publica."
+      }
+    ],
+    "relacionadas": ["fechamento-proximo-passo", "pos-venda-indicacao"],
+    "dicas": [
+      "Peça tudo numerado; material solto em cinco mensagens se perde.",
+      "Confirme preço e taxa antes de publicar, não depois.",
+      "Marque no painel quando o cardápio for publicado."
+    ],
+    "tags": ["implantação", "onboarding"],
+    "ordem": 13
+  },
+  {
+    "slug": "pos-venda-indicacao",
+    "situacao": "pos-venda",
+    "titulo": "Pós-entrega e pedido de indicação",
+    "objetivo": "Confirmar valor entregue e abrir a porta para indicação.",
+    "quando_usar": [
+      "O cardápio está no ar há alguns dias.",
+      "O cliente elogiou ou mandou um pedido pelo link."
+    ],
+    "mensagem": "Oi, [nome]! Vi que o cardápio já está recebendo pedidos — que bom. Queria saber se ficou faltando algum item ou se quer ajustar algo. E se você conhecer outro negócio que vive de WhatsApp, me indica? Eu cuido da conversa e você ganha [benefício: um mês / desconto] se fechar.",
+    "respostas": [
+      {
+        "pergunta": "Está tudo certo.",
+        "resposta": "Ótimo! Se puder, me manda o print de um pedido ou um depoimento curto. Isso ajuda demais. E fica de olho: dá para trocar banners e itens quando quiser."
+      },
+      {
+        "pergunta": "Quero mudar o preço de um item.",
+        "resposta": "Claro, me manda o item e o novo valor que eu atualizo. Se quiser, eu também ajusto a ordem dos destaques."
+      },
+      {
+        "pergunta": "Tenho um amigo que precisa.",
+        "resposta": "Perfeito! Me passa o contato ou o Instagram dele que eu falo em seu nome. Obrigado!"
+      }
+    ],
+    "relacionadas": ["objecao-marketplace", "implantacao-material"],
+    "dicas": [
+      "Peça indicação depois de um elogio ou de um pedido real, não na entrega.",
+      "Facilite: peça o @ ou o contato, não um “favor” genérico.",
+      "Registre a indicação como lead com a origem “indicação”."
+    ],
+    "tags": ["pós-venda", "indicação", "retenção"],
+    "ordem": 14
+  },
+  {
+    "slug": "reativacao-cliente-sumido",
+    "situacao": "pos-venda",
+    "titulo": "Reativar cliente que sumiu",
+    "objetivo": "Descobrir se o cardápio ainda faz sentido e reabrir o uso.",
+    "quando_usar": [
+      "O cliente está ativo, mas sem pedidos ou sem atualizar o menu há semanas.",
+      "Você quer evitar cancelamento silencioso."
+    ],
+    "mensagem": "Oi, [nome]! Tudo bem? Notei que o cardápio está no ar, mas faz um tempinho que não vejo pedido novo por ele. Aconteceu alguma coisa no atendimento ou quer que eu ajuste o menu para ficar mais fácil de pedir? Posso trocar os destaques e incluir uma promoção.",
+    "respostas": [
+      {
+        "pergunta": "O movimento caiu.",
+        "resposta": "Faz sentido. Uma opção é usar o banner para uma promoção de teste por duas semanas e mandar o link junto nos pedidos do WhatsApp. Quer que eu prepare?"
+      },
+      {
+        "pergunta": "Estou usando só o WhatsApp.",
+        "resposta": "O WhatsApp continua sendo o canal principal. Se o link estiver na bio e no QR, o cliente que já conhece pede sozinho. Posso te mandar um texto pronto para colar no status."
+      },
+      {
+        "pergunta": "Quero cancelar.",
+        "resposta": "Entendo. Antes de encerrar, me conta o que não funcionou? Se for ajuste, eu resolvo; se não fizer sentido, sigo com o cancelamento sem burocracia."
+      }
+    ],
+    "relacionadas": ["pos-venda-indicacao", "objecao-sem-tempo"],
+    "dicas": [
+      "Reative com uma ação concreta (promoção, ajuste), não com “saudades”.",
+      "Se o cliente quiser cancelar, escute antes de oferecer desconto.",
+      "Registre o motivo do cancelamento nas notas do cliente."
+    ],
+    "tags": ["retenção", "pós-venda", "cancelamento"],
+    "ordem": 15
+  }
+]

@@ -25,7 +25,10 @@ publicado nesse modo.
 1. Crie um projeto em [supabase.com](https://supabase.com).
 2. No **SQL Editor**, rode as migrations na ordem:
    `20261114120000_init.sql`, `20261114180000_financeiro.sql`,
-   `20261114200000_visitas.sql` e `20261114220000_leads.sql`.
+   `20261114200000_visitas.sql`, `20261114220000_leads.sql`,
+   `20261118120000_teste_manutencao.sql`, `20261118130000_moldes.sql`,
+   `20261201120000_features_completo.sql` e
+   `20261207120000_scripts_prospeccao.sql`.
 3. Opcional: rode `../supabase/seed.sql` para carregar os dois clientes de
    demonstração.
 4. Em **Authentication → Users**, crie o usuário do painel (e-mail + senha).
@@ -46,12 +49,15 @@ As migrations seguintes acrescentam:
 - `payments` + funções `registrar_pagamento` / `estornar_pagamento` (financeiro)
 - `pageviews` + RPC `registrar_visita` (contador de visitas do cardápio)
 - `leads` (funil de prospecção da aba **Leads**)
+- `prospecting_scripts` + RLS (biblioteca da aba **Scripts**)
 
 ## Abas do painel
 
 - **Clientes** — cadastro, editor de cardápio, status e **Publicar site**
 - **Leads** — prospecção com follow-up; **Virar cliente** abre o cadastro já
   preenchido e marca o lead como cliente ao salvar
+- **Scripts** — biblioteca de abordagens por etapa da negociação, com respostas,
+  relacionadas e dicas; CRUD manual e importação/exportação em JSON
 - **Financeiro** — vencimentos, cobrança no WhatsApp, recebimento e estorno
 - **Analytics** — visitas por cardápio (contador próprio; Umami é o detalhe)
 

@@ -1,3 +1,4 @@
+import scriptsProspeccao from '../data/scripts-prospeccao.json';
 import acai from '../../../web/src/data/clientes/acai-do-norte.json';
 import beco from '../../../web/src/data/clientes/beco-do-lanche.json';
 import boteco from '../../../web/src/data/clientes/boteco-do-ze.json';
@@ -16,6 +17,7 @@ import tacos from '../../../web/src/data/clientes/tacos-del-fuego.json';
 import verde from '../../../web/src/data/clientes/verde-no-prato.json';
 import { hojeISO, paraISO, somarDias } from './datas';
 import type { Cliente, Lead, Pagamento, Visita } from './types';
+import type { ScriptEntrada, ScriptProspeccao } from './scripts';
 
 /**
  * Modo demonstração: usa os mesmos JSONs de web/src/data/clientes e guarda as
@@ -355,6 +357,45 @@ export function lerLeadsDemo(): Lead[] {
 export function gravarLeadsDemo(leads: Lead[]): void {
   try {
     localStorage.setItem(CHAVE_LEADS, JSON.stringify(leads));
+  } catch {
+    // Sem espaço ou modo privado: o painel segue funcionando na sessão.
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scripts de prospecção                                                      */
+/* -------------------------------------------------------------------------- */
+
+const CHAVE_SCRIPTS = 'flowize:demo:scripts:v1';
+
+export function semearScriptsDemo(): ScriptProspeccao[] {
+  const agora = new Date().toISOString();
+  return (scriptsProspeccao as ScriptEntrada[]).map((script) => ({
+    ...script,
+    id: `demo-script-${script.slug}`,
+    created_at: agora,
+    updated_at: agora,
+  }));
+}
+
+export function lerScriptsDemo(): ScriptProspeccao[] {
+  try {
+    const bruto = localStorage.getItem(CHAVE_SCRIPTS);
+    if (!bruto) {
+      const semente = semearScriptsDemo();
+      gravarScriptsDemo(semente);
+      return semente;
+    }
+    const dados = JSON.parse(bruto) as ScriptProspeccao[];
+    return Array.isArray(dados) ? dados : semearScriptsDemo();
+  } catch {
+    return semearScriptsDemo();
+  }
+}
+
+export function gravarScriptsDemo(scripts: ScriptProspeccao[]): void {
+  try {
+    localStorage.setItem(CHAVE_SCRIPTS, JSON.stringify(scripts));
   } catch {
     // Sem espaço ou modo privado: o painel segue funcionando na sessão.
   }

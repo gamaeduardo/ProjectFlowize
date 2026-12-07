@@ -3,12 +3,15 @@ import {
   gravarDemo,
   gravarLeadsDemo,
   gravarPagamentosDemo,
+  gravarScriptsDemo,
   lerDemo,
   lerLeadsDemo,
   lerPagamentosDemo,
+  lerScriptsDemo,
   lerVisitasDemo,
   resetarDemo,
 } from './demo';
+import { slugUnico, type ScriptEntrada, type ScriptProspeccao } from './scripts';
 import { supabase } from './supabase';
 import type {
   Cliente,
@@ -466,4 +469,195 @@ export async function marcarLeadConvertido(leadId: string, clienteId: string): P
     .eq('id', leadId);
 
   if (error) throw new Error(traduzirLeads(mensagemDeErro(error)));
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scripts de prospecção                                                      */
+/* -------------------------------------------------------------------------- */
+
+function payloadScript(entrada: ScriptEntrada) {
+  return {
+    slug: entrada.slug,
+    situacao: entrada.situacao,
+    titulo: entrada.titulo.trim(),
+    objetivo: entrada.objetivo.trim(),
+    quando_usar: entrada.quando_usar.map((item) => item.trim()).filter(Boolean),
+    mensagem: entrada.mensagem.trim(),
+    respostas: entrada.respostas
+      .map((resposta) => ({
+        pergunta: resposta.pergunta.trim(),
+        resposta: resposta.resposta.trim(),
+      }))
+      .filter((resposta) => resposta.pergunta && resposta.resposta),
+    relacionadas: [...new Set(entrada.relacionadas.map((item) => item.trim()).filter(Boolean))],
+    dicas: entrada.dicas.map((item) => item.trim()).filter(Boolean),
+    tags: [...new Set(entrada.tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean))],
+    ordem: entrada.ordem,
+  };
+}
+
+function traduzirScripts(mensagem: string): string {
+  if (/does not exist|relation|schema cache|prospecting_scripts/i.test(mensagem)) {
+    return 'A tabela prospecting_scripts ainda não existe no banco. Rode supabase/migrations/20261207120000_scripts_prospeccao.sql no SQL Editor.';
+  }
+  return mensagem;
+}
+
+export async function listarScripts(): Promise<ScriptProspeccao[]> {
+  if (!supabase) {
+    return lerScriptsDemo();
+  }
+
+  const { data, error } = await supabase
+    .from('prospecting_scripts')
+    .select('*')
+    .order('ordem', { ascending: true })
+    .order('titulo', { ascending: true });
+
+  if (error) throw new Error(traduzirScripts(mensagemDeErro(error)));
+  return (data ?? []) as ScriptProspeccao[];
+}
+
+export async function salvarScript(
+  entrada: ScriptEntrada & { id?: string },
+): Promise<ScriptProspeccao> {
+  if (!supabase) {
+    await esperar(180);
+    const lista = lerScriptsDemo();
+    const agora = new Date().toISOString();
+    const usados = new Set(
+      lista.filter((script) => script.id !== entrada.id).map((script) => script.slug),
+    );
+    const dados = { ...payloadScript(entrada), slug: slugUnico(entrada.slug, usados) };
+
+    if (entrada.id) {
+      const indice = lista.findIndex((script) => script.id === entrada.id);
+      if (indice < 0) throw new Error('Script não encontrado.');
+      const atualizado: ScriptProspeccao = {
+        ...lista[indice],
+        ...dados,
+        updated_at: agora,
+      };
+      lista[indice] = atualizado;
+      gravarScriptsDemo(lista);
+      return atualizado;
+    }
+
+    const novo: ScriptProspeccao = {
+      ...dados,
+      id: `demo-script-${crypto.randomUUID()}`,
+      created_at: agora,
+      updated_at: agora,
+    };
+    lista.push(novo);
+    gravarScriptsDemo(lista);
+    return novo;
+  }
+
+  const { data: existentes, error: erroExistentes } = await supabase
+    .from('prospecting_scripts')
+    .select('id, slug');
+  if (erroExistentes) throw new Error(traduzirScripts(mensagemDeErro(erroExistentes)));
+
+  const usados = new Set(
+    (existentes ?? [])
+      .filter((script) => script.id !== entrada.id)
+      .map((script) => String(script.slug)),
+  );
+  const dados = { ...payloadScript(entrada), slug: slugUnico(entrada.slug, usados) };
+
+  const consulta = entrada.id
+    ? supabase.from('prospecting_scripts').update(dados).eq('id', entrada.id).select().single()
+    : supabase.from('prospecting_scripts').insert(dados).select().single();
+
+  const { data, error } = await consulta;
+  if (error) throw new Error(traduzirScripts(mensagemDeErro(error)));
+  return data as ScriptProspeccao;
+}
+
+export async function excluirScript(id: string): Promise<void> {
+  if (!supabase) {
+    gravarScriptsDemo(lerScriptsDemo().filter((script) => script.id !== id));
+    return;
+  }
+
+  const { error } = await supabase.from('prospecting_scripts').delete().eq('id', id);
+  if (error) throw new Error(traduzirScripts(mensagemDeErro(error)));
+}
+
+export type ResultadoImportacaoScripts = {
+  adicionados: number;
+  ignorados: number;
+};
+
+/**
+ * Importa em massa. Em "adicionar", slugs já existentes são ignorados; em
+ * "substituir", a biblioteca atual é apagada antes da inserção.
+ */
+export async function importarScripts(
+  scripts: ScriptEntrada[],
+  modo: 'adicionar' | 'substituir',
+): Promise<ResultadoImportacaoScripts> {
+  if (!supabase) {
+    await esperar(250);
+    const lista = modo === 'substituir' ? [] : lerScriptsDemo();
+    const usados = new Set(lista.map((script) => script.slug));
+    const agora = new Date().toISOString();
+    let adicionados = 0;
+    let ignorados = 0;
+
+    for (const script of scripts) {
+      if (modo === 'adicionar' && usados.has(script.slug)) {
+        ignorados += 1;
+        continue;
+      }
+      const slug = slugUnico(script.slug, usados);
+      usados.add(slug);
+      lista.push({
+        ...payloadScript(script),
+        slug,
+        id: `demo-script-${crypto.randomUUID()}`,
+        created_at: agora,
+        updated_at: agora,
+      });
+      adicionados += 1;
+    }
+
+    gravarScriptsDemo(lista);
+    return { adicionados, ignorados };
+  }
+
+  if (modo === 'substituir') {
+    const { error } = await supabase
+      .from('prospecting_scripts')
+      .delete()
+      .neq('id', '00000000-0000-0000-0000-000000000000');
+    if (error) throw new Error(traduzirScripts(mensagemDeErro(error)));
+  }
+
+  const { data: existentes, error: erroExistentes } = await supabase
+    .from('prospecting_scripts')
+    .select('slug');
+  if (erroExistentes) throw new Error(traduzirScripts(mensagemDeErro(erroExistentes)));
+
+  const usados = new Set((existentes ?? []).map((script) => String(script.slug)));
+  const novos: ReturnType<typeof payloadScript>[] = [];
+  let ignorados = 0;
+
+  for (const script of scripts) {
+    if (modo === 'adicionar' && usados.has(script.slug)) {
+      ignorados += 1;
+      continue;
+    }
+    const slug = slugUnico(script.slug, usados);
+    usados.add(slug);
+    novos.push({ ...payloadScript(script), slug });
+  }
+
+  if (novos.length > 0) {
+    const { error } = await supabase.from('prospecting_scripts').insert(novos);
+    if (error) throw new Error(traduzirScripts(mensagemDeErro(error)));
+  }
+
+  return { adicionados: novos.length, ignorados };
 }
