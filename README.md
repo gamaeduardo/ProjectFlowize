@@ -74,7 +74,7 @@ O painel fica em `admin.flowizehub.com`.
 - Fase 2 — régua dos pacotes: esgotado, etiqueta, ficha e limites
 - Fase 3 — catálogo de moldes (`moldes.json`) com as estruturas vitrine, revista, lista e balcão
 
-O catálogo tem 14 moldes prontos. Cada molde define estrutura, cores, fontes,
+O catálogo tem 16 moldes prontos. Cada molde define estrutura, cores, fontes,
 raio e um pacote de arte (`hero`, `pattern` e `logo`) em `web/public/moldes/`.
 O painel só oferece os moldes do pacote efetivo do cliente.
 

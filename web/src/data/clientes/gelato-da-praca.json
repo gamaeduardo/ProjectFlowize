@@ -1,0 +1,206 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "gelato",
+  "logo": "/moldes/gelato/logo.svg",
+  "nome": "Gelato da Praça",
+  "slogan": "Sorvete artesanal, feito devagar",
+  "endereco": "Rua das Palmeiras, 33 · Vila Madalena, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "20–30 min",
+  "taxa": 6,
+  "horario": {
+    "abre": "12:00",
+    "fecha": "22:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Sabores da casa",
+      "itens": [
+        {
+          "nome": "Pistache da casa",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Pistache torrado e moído na casa, com pedacinhos crocantes.",
+          "ingredientes": [
+            "pistache",
+            "leite",
+            "creme",
+            "açúcar"
+          ],
+          "porcao": "1 bola",
+          "cor": "#e7efd8",
+          "adicionais": [
+            {
+              "nome": "Calda de chocolate",
+              "preco": 4
+            },
+            {
+              "nome": "Granulado belga",
+              "preco": 3
+            }
+          ],
+          "opcoes": [
+            ["Casquinha", 16],
+            ["Copo", 18],
+            ["Pote 500 ml", 34]
+          ],
+          "arte": {
+            "tipo": "sorvete",
+            "cores": ["#9cbf6a", "#fff1d2"],
+            "fundo": "#e7efd8"
+          }
+        },
+        {
+          "nome": "Morango com leite",
+          "destaque": 2,
+          "etiqueta": "classico",
+          "desc": "Morango fresco batido com leite e um toque de baunilha.",
+          "ingredientes": ["morango", "leite", "creme", "baunilha"],
+          "porcao": "1 bola",
+          "cor": "#fbe6e8",
+          "opcoes": [
+            ["Casquinha", 15],
+            ["Copo", 17],
+            ["Pote 500 ml", 32]
+          ],
+          "arte": {
+            "tipo": "sorvete",
+            "cores": ["#f09aa2", "#fff1d2"],
+            "fundo": "#fbe6e8"
+          }
+        },
+        {
+          "nome": "Chocolate 70%",
+          "destaque": 3,
+          "desc": "Cacau intenso, textura densa e lascas de chocolate meio amargo.",
+          "ingredientes": ["cacau 70%", "leite", "creme", "açúcar mascavo"],
+          "porcao": "1 bola",
+          "cor": "#f2e2d2",
+          "opcoes": [
+            ["Casquinha", 17],
+            ["Copo", 19],
+            ["Pote 500 ml", 36]
+          ],
+          "arte": {
+            "tipo": "sorvete",
+            "cores": ["#6b4226", "#d9a05b"],
+            "fundo": "#f2e2d2"
+          }
+        },
+        {
+          "nome": "Limão siciliano",
+          "etiqueta": "novo",
+          "desc": "Raspas de limão siciliano e final cítrico que limpa o paladar.",
+          "ingredientes": ["limão siciliano", "leite", "creme", "açúcar"],
+          "porcao": "1 bola",
+          "cor": "#f7f6da",
+          "opcoes": [
+            ["Casquinha", 15],
+            ["Copo", 17]
+          ],
+          "arte": {
+            "tipo": "sorvete",
+            "cores": ["#f1e27a", "#9cbf6a"],
+            "fundo": "#f7f6da"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Copos e potes",
+      "itens": [
+        {
+          "nome": "Copo 300 ml",
+          "desc": "Escolha até dois sabores e monte o seu.",
+          "cor": "#fbe6e8",
+          "opcoes": [
+            ["1 sabor", 16],
+            ["2 sabores", 22]
+          ],
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#f09aa2", "#fff1d2"],
+            "fundo": "#fbe6e8"
+          }
+        },
+        {
+          "nome": "Pote 1 litro",
+          "desc": "Para dividir com a mesa (ou não).",
+          "cor": "#e7efd8",
+          "preco": 58,
+          "arte": {
+            "tipo": "acai",
+            "cores": ["#fff1d2", "#9cbf6a"],
+            "fundo": "#e7efd8"
+          }
+        },
+        {
+          "nome": "Milk-shake de pistache",
+          "desc": "Gelato de pistache batido com leite e chantilly.",
+          "cor": "#e7efd8",
+          "preco": 28,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#a9c97a", "#fff1d2"],
+            "fundo": "#e7efd8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Para acompanhar",
+      "itens": [
+        {
+          "nome": "Calda de chocolate quente",
+          "desc": "Cobertura quente para os dias de vento.",
+          "preco": 4,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#5a3320", "#8a4b2a"],
+            "fundo": "#f2e2d2"
+          }
+        },
+        {
+          "nome": "Granulado belga",
+          "desc": "Casquinha crocante de chocolate.",
+          "preco": 3.5,
+          "arte": {
+            "tipo": "doce",
+            "cores": ["#5a3320", "#3a2418"],
+            "fundo": "#f2e2d2"
+          }
+        },
+        {
+          "nome": "Casquinha extra",
+          "desc": "Para quem gosta do barulho da casquinha.",
+          "preco": 5,
+          "arte": {
+            "tipo": "sorvete",
+            "cores": ["#d99a55", "#b57a17"],
+            "fundo": "#f6ead9"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true,
+  "banners": [
+    {
+      "titulo": "Sabor do mês",
+      "texto": "Pistache com flor de sal",
+      "link": "#c0"
+    },
+    {
+      "titulo": "Pote para levar",
+      "texto": "1 litro com três sabores",
+      "link": "#c1"
+    }
+  ],
+  "faixa": "Delivery grátis acima de R$ 50"
+}

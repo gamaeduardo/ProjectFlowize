@@ -1,0 +1,217 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "pastel",
+  "logo": "/moldes/pastel/logo.svg",
+  "nome": "Pastel da Feira",
+  "slogan": "Massa fininha, recheio generoso e caldo de cana gelado",
+  "endereco": "Feira da Praça, box 12 · Centro, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "15–25 min",
+  "taxa": 4,
+  "horario": {
+    "abre": "10:00",
+    "fecha": "18:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Dinheiro",
+    "Cartão na entrega"
+  ],
+  "categorias": [
+    {
+      "nome": "Pastéis salgados",
+      "itens": [
+        {
+          "nome": "Pastel de carne",
+          "destaque": 1,
+          "etiqueta": "popular",
+          "desc": "Carne moída temperada na hora, massa fina e crocante.",
+          "ingredientes": ["carne moída", "cebola", "alho", "massa fina"],
+          "porcao": "1 unidade",
+          "cor": "#f3e4bd",
+          "adicionais": [
+            {
+              "nome": "Queijo extra",
+              "preco": 3
+            },
+            {
+              "nome": "Molho de pimenta",
+              "preco": 1.5
+            }
+          ],
+          "opcoes": [
+            ["Médio", 12],
+            ["Grande", 16]
+          ],
+          "arte": {
+            "tipo": "pastel",
+            "cores": ["#e8c07a", "#8a4b2a"],
+            "fundo": "#f3e4bd"
+          }
+        },
+        {
+          "nome": "Pastel de queijo",
+          "destaque": 2,
+          "etiqueta": "classico",
+          "desc": "Muçarela derretida com um toque de orégano.",
+          "ingredientes": ["muçarela", "orégano", "massa fina"],
+          "porcao": "1 unidade",
+          "cor": "#f6f0cc",
+          "opcoes": [
+            ["Médio", 11],
+            ["Grande", 15]
+          ],
+          "arte": {
+            "tipo": "pastel",
+            "cores": ["#f1c04f", "#fff1d2"],
+            "fundo": "#f6f0cc"
+          }
+        },
+        {
+          "nome": "Pastel de pizza",
+          "destaque": 3,
+          "etiqueta": "novo",
+          "desc": "Muçarela, presunto, tomate e orégano no recheio.",
+          "ingredientes": ["muçarela", "presunto", "tomate", "orégano"],
+          "porcao": "1 unidade",
+          "cor": "#f7e3cf",
+          "opcoes": [
+            ["Médio", 13],
+            ["Grande", 17]
+          ],
+          "arte": {
+            "tipo": "pastel",
+            "cores": ["#e8a95a", "#c0392b"],
+            "fundo": "#f7e3cf"
+          }
+        },
+        {
+          "nome": "Pastel de palmito",
+          "desc": "Palmito picado, cebola e um creme leve de catupiry.",
+          "ingredientes": ["palmito", "cebola", "catupiry", "massa fina"],
+          "porcao": "1 unidade",
+          "cor": "#f2ecd2",
+          "preco": 14,
+          "arte": {
+            "tipo": "pastel",
+            "cores": ["#e8c07a", "#4f8f3a"],
+            "fundo": "#f2ecd2"
+          }
+        },
+        {
+          "nome": "Pastel vegano de soja",
+          "etiqueta": "vegano",
+          "desc": "Proteína de soja temperada com legumes e especiarias.",
+          "ingredientes": ["proteína de soja", "cenoura", "milho", "temperos"],
+          "porcao": "1 unidade",
+          "cor": "#eaf0d6",
+          "preco": 15,
+          "arte": {
+            "tipo": "pastel",
+            "cores": ["#d9b36a", "#7fb03a"],
+            "fundo": "#eaf0d6"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Doces",
+      "itens": [
+        {
+          "nome": "Pastel de chocolate",
+          "desc": "Chocolate meio amargo derretido, polvilhado com açúcar.",
+          "ingredientes": ["chocolate 60%", "massa fina", "açúcar"],
+          "porcao": "1 unidade",
+          "cor": "#f0dfcc",
+          "preco": 13,
+          "arte": {
+            "tipo": "pastel",
+            "cores": ["#d99a55", "#5a3320"],
+            "fundo": "#f0dfcc"
+          }
+        },
+        {
+          "nome": "Pastel de banana com canela",
+          "desc": "Banana caramelizada e canela por cima.",
+          "ingredientes": ["banana", "canela", "açúcar", "massa fina"],
+          "porcao": "1 unidade",
+          "cor": "#f7f0d2",
+          "preco": 12,
+          "arte": {
+            "tipo": "pastel",
+            "cores": ["#e8c07a", "#f1c04f"],
+            "fundo": "#f7f0d2"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Caldo de cana 300 ml",
+          "desc": "Moído na hora, bem gelado, sem açúcar.",
+          "porcao": "300 ml",
+          "cor": "#edf3d6",
+          "preco": 8,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#a9d46b", "#fff7e6"],
+            "fundo": "#edf3d6"
+          }
+        },
+        {
+          "nome": "Caldo de cana 500 ml",
+          "desc": "O companheiro oficial do pastel.",
+          "porcao": "500 ml",
+          "cor": "#edf3d6",
+          "preco": 11,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#a9d46b", "#fff7e6"],
+            "fundo": "#edf3d6"
+          }
+        },
+        {
+          "nome": "Água de coco",
+          "desc": "Natural, servida gelada.",
+          "porcao": "300 ml",
+          "cor": "#f5f4de",
+          "preco": 7,
+          "arte": {
+            "tipo": "copo",
+            "cores": ["#f7f3da", "#7fb03a"],
+            "fundo": "#f5f4de"
+          }
+        },
+        {
+          "nome": "Refrigerante lata",
+          "desc": "Lata 350 ml, bem gelada.",
+          "porcao": "350 ml",
+          "cor": "#f3e4d8",
+          "preco": 6,
+          "arte": {
+            "tipo": "lata",
+            "cores": ["#c8102e", "#ffffff"],
+            "fundo": "#f3e4d8"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true,
+  "banners": [
+    {
+      "titulo": "Combo da feira",
+      "texto": "Pastel + caldo de cana por R$ 18",
+      "link": "#c0"
+    },
+    {
+      "titulo": "Pastel do dia",
+      "texto": "Palmito com catupiry até acabar",
+      "link": "#c0"
+    }
+  ],
+  "faixa": "Domingo é dia de pastel: peça até 18h"
+}

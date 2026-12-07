@@ -129,6 +129,29 @@ export function artSvg(arte?: Arte): string {
       `<ellipse cx="50" cy="34" rx="18" ry="6" fill="${cor(1)}"/>` +
       '<circle cx="43" cy="32" r="3" fill="#f1c04f"/><circle cx="55" cy="31" r="2.6" fill="#7fb03a"/><circle cx="49" cy="29" r="2.4" fill="#c0392b"/>' +
       '<path d="M62 18l-7 18" stroke="#fff8" stroke-width="3.5" stroke-linecap="round"/>';
+  } else if (arte.tipo === 'sorvete') {
+    forma =
+      '<ellipse cx="50" cy="88" rx="22" ry="4" fill="#0001"/>' +
+      '<path d="M37 48h26l-9 34c-1.4 5-6.6 5-8 0Z" fill="#d99a55"/>' +
+      '<path d="M41 56l10 7M44 66l8 5M47 76l4 2" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>' +
+      `<circle cx="43" cy="42" r="14" fill="${cor(0)}"/>` +
+      `<circle cx="58" cy="37" r="12" fill="${cor(1)}"/>` +
+      '<circle cx="63" cy="21" r="4" fill="#c0392b"/>' +
+      '<path d="M63 17c0-4 2-6 6-6" stroke="#2f7d4f" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<g fill="#fff8ef" opacity=".9">' +
+      '<rect x="33" y="39" width="6" height="2" rx="1" transform="rotate(-20 36 40)"/>' +
+      '<rect x="53" y="45" width="6" height="2" rx="1" transform="rotate(16 56 46)"/>' +
+      '<rect x="46" y="28" width="6" height="2" rx="1" transform="rotate(-12 49 29)"/>' +
+      '</g>';
+  } else if (arte.tipo === 'pastel') {
+    forma =
+      '<ellipse cx="50" cy="82" rx="30" ry="6" fill="#0001"/>' +
+      '<rect x="12" y="66" width="76" height="16" rx="3" fill="#fff8e7"/>' +
+      '<g fill="#d9482f" opacity=".18"><rect x="12" y="66" width="76" height="3"/><rect x="12" y="79" width="76" height="3"/></g>' +
+      `<path d="M15 60c0-16 15-27 35-27s35 11 35 27c0 6-5 10-12 10H27c-7 0-12-4-12-10Z" fill="${cor(0)}"/>` +
+      `<path d="M15 60c0-16 15-27 35-27s35 11 35 27" fill="none" stroke="${cor(1)}" stroke-width="2.6" stroke-dasharray="1 5" stroke-linecap="round"/>` +
+      '<path d="M22 57c9 4 17 4 28 0 9 4 17 4 28 0" stroke="#8a4b2a" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>' +
+      '<path d="M34 22c-3-4 3-6 0-10M50 18c-3-4 3-6 0-10M66 22c-3-4 3-6 0-10" stroke="#000" stroke-opacity=".12" stroke-width="2.4" stroke-linecap="round"/>';
   } else {
     forma =
       '<path d="M30 28H70L64 82H36Z" fill="#fff8"/>' +

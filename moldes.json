@@ -376,5 +376,59 @@
       "pattern": "/moldes/verde/pattern.svg",
       "logo": "/moldes/verde/logo.svg"
     }
+  },
+  {
+    "slug": "gelato",
+    "nome": "Gelato",
+    "nicho": "Sorveteria artesanal",
+    "estrutura": "vitrine",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Vitrine colorida, scoops generosos e clima de gelateria.",
+    "cores": {
+      "destaque": "#e2674e",
+      "textoDestaque": "#fff9ef",
+      "capa": "#123c37",
+      "fundo": "#fffaf1",
+      "texto": "#17332f",
+      "superficie": "#e7efd8"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "24px",
+    "arte": {
+      "hero": "/moldes/gelato/hero.svg",
+      "pattern": "/moldes/gelato/pattern.svg",
+      "logo": "/moldes/gelato/logo.svg"
+    }
+  },
+  {
+    "slug": "pastel",
+    "nome": "Pastel",
+    "nicho": "Pastel e caldo de cana",
+    "estrutura": "revista",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Capa de feira, tipografia forte e aquele clima de domingo.",
+    "cores": {
+      "destaque": "#d9482f",
+      "textoDestaque": "#fff7e6",
+      "capa": "#233a2e",
+      "fundo": "#fff8e7",
+      "texto": "#23302a",
+      "superficie": "#efe0b9"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "10px",
+    "arte": {
+      "hero": "/moldes/pastel/hero.svg",
+      "pattern": "/moldes/pastel/pattern.svg",
+      "logo": "/moldes/pastel/logo.svg"
+    }
   }
 ]
