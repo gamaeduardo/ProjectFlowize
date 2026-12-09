@@ -1,17 +1,22 @@
 ---
+import { modoDeEntrega } from '../../../lib/entrega';
 import { safeJson } from '../../../lib/format';
-import type { ItemPedido } from '../../../lib/menu';
+import type { ItemComOpcoes, ItemPedido } from '../../../lib/menu';
 import type { MenuConfig } from '../../../lib/schema';
+import ItemSimples from './ItemSimples.astro';
 
 interface Props {
   cfg: MenuConfig;
   slug: string;
   itens: ItemPedido[];
+  todos: ItemComOpcoes[];
   pagamentos: string[];
   taxa: number;
 }
 
-const { cfg, slug, itens, pagamentos, taxa } = Astro.props;
+const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
+const taxaModo = modoDeEntrega(cfg);
+const taxaKm = cfg.taxa_km ?? 0;
 ---
 
 <div class="carrinho carrinho--simples">
@@ -32,7 +37,7 @@ const { cfg, slug, itens, pagamentos, taxa } = Astro.props;
       >Endereço de entrega<input
         name="end"
         autocomplete="street-address"
-        placeholder="Rua, número, bairro"
+        placeholder="Rua, número, bairro ou CEP"
       /></label
     >
     <label class="campo"
@@ -54,6 +59,8 @@ const { cfg, slug, itens, pagamentos, taxa } = Astro.props;
     <button class="fechar" type="button" id="voltar">Continuar escolhendo</button>
   </form>
 </dialog>
+
+<ItemSimples />
 </div>
 
 <script
@@ -66,9 +73,13 @@ const { cfg, slug, itens, pagamentos, taxa } = Astro.props;
     nome: cfg.nome,
     whatsapp: cfg.whatsapp,
     taxa,
+    taxaModo,
+    taxaKm,
+    enderecoLoja: cfg.endereco ?? '',
     horario: cfg.horario ?? null,
     pagamentos,
     itens,
+    todos,
   })}
 />
 
@@ -86,6 +97,7 @@ const { cfg, slug, itens, pagamentos, taxa } = Astro.props;
   .carrinho--simples .sheet{padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
   .carrinho--simples .sheet h2{margin:0 0 8px;font-family:var(--fonte-titulo,"Bricolage Grotesque",sans-serif)}
   .carrinho--simples .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha)}
+  .carrinho--simples .linha .extras{color:var(--destaque)}
   .carrinho--simples .qtd{display:flex;align-items:center;gap:10px;flex:none}
   .carrinho--simples .qtd button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--destaque);background:transparent;color:var(--destaque);font-weight:700;line-height:1;font:inherit;cursor:pointer}
   .carrinho--simples .tot{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}

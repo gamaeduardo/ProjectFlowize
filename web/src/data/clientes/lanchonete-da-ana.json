@@ -28,7 +28,12 @@
         {
           "nome": "X-Burguer",
           "desc": "Pão, hambúrguer, queijo e salada",
-          "preco": 18
+          "preco": 18,
+          "adicionais": [
+            { "nome": "Bacon extra", "preco": 4 },
+            { "nome": "Queijo extra", "preco": 3 },
+            { "nome": "Ovo", "preco": 2.5 }
+          ]
         },
         {
           "nome": "X-Bacon",

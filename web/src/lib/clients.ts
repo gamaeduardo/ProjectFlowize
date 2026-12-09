@@ -24,6 +24,8 @@ type LinhaCliente = {
   analytics_website_id: string | null;
   tempo: string | null;
   taxa: number | string | null;
+  taxa_modo: 'desativado' | 'fixo' | 'por_km' | null;
+  taxa_km: number | string | null;
   horario: { abre: string; fecha: string } | null;
   pagamentos: string[] | null;
   cores: Record<string, string> | null;
@@ -106,6 +108,8 @@ async function carregarDoSupabase(url: string, chave: string): Promise<Cliente[]
         instagram: linha.instagram ?? undefined,
         tempo: linha.tempo ?? undefined,
         taxa: linha.taxa == null ? undefined : Number(linha.taxa),
+        taxa_modo: linha.taxa_modo ?? undefined,
+        taxa_km: linha.taxa_km == null ? undefined : Number(linha.taxa_km),
         horario: linha.horario ?? undefined,
         pagamentos: linha.pagamentos ?? undefined,
         cores: linha.cores ?? undefined,

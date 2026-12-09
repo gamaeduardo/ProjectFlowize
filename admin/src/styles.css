@@ -558,7 +558,17 @@ textarea {
 }
 
 .interruptor input {
-  width: auto;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+}
+
+/* Mais específico que `.campo input`, que define largura total nos demais campos. */
+.campo .interruptor input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
 }
 
 .selo-neutro::before {

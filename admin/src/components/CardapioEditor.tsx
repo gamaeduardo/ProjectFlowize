@@ -550,73 +550,74 @@ export default function CardapioEditor({ categorias, slug, pacote, onChange }: P
                           )}
                         </div>
                       </div>
-
-                      <div className="campo largura-total">
-                        <label>Adicionais</label>
-                        <div className="opcoes">
-                          {(item.adicionais ?? []).map((adicional, ai) => (
-                            <div className="opcao" key={ai}>
-                              <input
-                                value={adicional.nome}
-                                aria-label={`Nome do adicional ${ai + 1}`}
-                                placeholder="Ex.: Bacon"
-                                onChange={(e) => {
-                                  const adicionais = [...(item.adicionais ?? [])];
-                                  adicionais[ai] = { ...adicionais[ai], nome: e.target.value };
-                                  alterarItem(ci, ii, { adicionais });
-                                }}
-                              />
-                              <input
-                                type="number"
-                                min="0"
-                                step="0.01"
-                                aria-label={`Preço do adicional ${ai + 1}`}
-                                value={adicional.preco}
-                                onChange={(e) => {
-                                  const adicionais = [...(item.adicionais ?? [])];
-                                  adicionais[ai] = {
-                                    ...adicionais[ai],
-                                    preco: Number(e.target.value),
-                                  };
-                                  alterarItem(ci, ii, { adicionais });
-                                }}
-                              />
-                              <button
-                                className="btn btn-fantasma btn-pequeno"
-                                type="button"
-                                title="Remover adicional"
-                                onClick={() => {
-                                  const adicionais = (item.adicionais ?? []).filter(
-                                    (_, i) => i !== ai,
-                                  );
-                                  alterarItem(ci, ii, {
-                                    adicionais: adicionais.length ? adicionais : undefined,
-                                  });
-                                }}
-                              >
-                                ×
-                              </button>
-                            </div>
-                          ))}
-                          <button
-                            className="btn btn-contorno btn-pequeno"
-                            type="button"
-                            disabled={(item.adicionais?.length ?? 0) >= 8}
-                            onClick={() =>
-                              alterarItem(ci, ii, {
-                                adicionais: [
-                                  ...(item.adicionais ?? []),
-                                  { nome: '', preco: 0 },
-                                ],
-                              })
-                            }
-                          >
-                            + adicional
-                          </button>
-                        </div>
-                      </div>
                     </>
                   )}
+
+                  <div className="campo largura-total">
+                    <label>Incrementos (adicionais)</label>
+                    <small>
+                      O cliente marca quantos quiser; cada valor é somado ao preço final. Serve
+                      para complementos como os de um açaí.
+                    </small>
+                    <div className="opcoes">
+                      {(item.adicionais ?? []).map((adicional, ai) => (
+                        <div className="opcao" key={ai}>
+                          <input
+                            value={adicional.nome}
+                            aria-label={`Nome do adicional ${ai + 1}`}
+                            placeholder="Ex.: Leite ninho"
+                            onChange={(e) => {
+                              const adicionais = [...(item.adicionais ?? [])];
+                              adicionais[ai] = { ...adicionais[ai], nome: e.target.value };
+                              alterarItem(ci, ii, { adicionais });
+                            }}
+                          />
+                          <input
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            aria-label={`Preço do adicional ${ai + 1}`}
+                            value={adicional.preco}
+                            onChange={(e) => {
+                              const adicionais = [...(item.adicionais ?? [])];
+                              adicionais[ai] = {
+                                ...adicionais[ai],
+                                preco: Number(e.target.value),
+                              };
+                              alterarItem(ci, ii, { adicionais });
+                            }}
+                          />
+                          <button
+                            className="btn btn-fantasma btn-pequeno"
+                            type="button"
+                            title="Remover adicional"
+                            onClick={() => {
+                              const adicionais = (item.adicionais ?? []).filter(
+                                (_, i) => i !== ai,
+                              );
+                              alterarItem(ci, ii, {
+                                adicionais: adicionais.length ? adicionais : undefined,
+                              });
+                            }}
+                          >
+                            ×
+                          </button>
+                        </div>
+                      ))}
+                      <button
+                        className="btn btn-contorno btn-pequeno"
+                        type="button"
+                        disabled={(item.adicionais?.length ?? 0) >= 8}
+                        onClick={() =>
+                          alterarItem(ci, ii, {
+                            adicionais: [...(item.adicionais ?? []), { nome: '', preco: 0 }],
+                          })
+                        }
+                      >
+                        + incremento
+                      </button>
+                    </div>
+                  </div>
 
                   <div className="campo largura-total">
                     <label>Ilustração</label>

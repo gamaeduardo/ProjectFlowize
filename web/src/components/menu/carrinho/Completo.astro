@@ -1,4 +1,5 @@
 ---
+import { modoDeEntrega } from '../../../lib/entrega';
 import { safeJson } from '../../../lib/format';
 import type { ItemComOpcoes, ItemPedido } from '../../../lib/menu';
 import type { MenuConfig } from '../../../lib/schema';
@@ -13,6 +14,8 @@ interface Props {
 }
 
 const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
+const taxaModo = modoDeEntrega(cfg);
+const taxaKm = cfg.taxa_km ?? 0;
 ---
 
 <div class="carrinho carrinho--completo">
@@ -83,7 +86,7 @@ const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
               >Endereço de entrega<input
                 name="end"
                 autocomplete="street-address"
-                placeholder="Rua, número, bairro"
+                placeholder="Rua, número, bairro ou CEP"
               /></label
             >
             <label class="campo" id="mesaBox" hidden
@@ -166,6 +169,9 @@ const { cfg, slug, itens, todos, pagamentos, taxa } = Astro.props;
     nome: cfg.nome,
     whatsapp: cfg.whatsapp,
     taxa,
+    taxaModo,
+    taxaKm,
+    enderecoLoja: cfg.endereco ?? '',
     horario: cfg.horario ?? null,
     pagamentos,
     itens,

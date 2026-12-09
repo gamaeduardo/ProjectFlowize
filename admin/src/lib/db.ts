@@ -67,6 +67,8 @@ function payload(entrada: ClienteEntrada) {
     maps_url: entrada.maps_url?.trim() || null,
     tempo: entrada.tempo?.trim() || null,
     taxa: entrada.taxa ?? 0,
+    taxa_modo: entrada.taxa_modo ?? ((entrada.taxa ?? 0) > 0 ? 'fixo' : 'desativado'),
+    taxa_km: entrada.taxa_km ?? 0,
     horario: entrada.horario,
     pagamentos: entrada.pagamentos.filter(Boolean),
     cores: entrada.cores,

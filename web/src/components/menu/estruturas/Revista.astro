@@ -1,6 +1,7 @@
 ---
 import { artSvg } from '../../../lib/art';
 import { textoBusca } from '../../../lib/busca';
+import { rotuloTaxa } from '../../../lib/entrega';
 import { money } from '../../../lib/format';
 import { normalizarCompleto } from '../../../lib/menu';
 import type { Molde } from '../../../lib/moldes';
@@ -21,6 +22,7 @@ const { itens, todos, categorias } = normalizarCompleto(cfg);
 const destaques = todos.filter((item) => item.destaque).slice(0, 3);
 const pagamentos = cfg.pagamentos?.length ? cfg.pagamentos : ['Pix'];
 const taxa = cfg.taxa ?? 0;
+const taxaTexto = rotuloTaxa(cfg);
 
 const nomeCurto = cfg.nome.split(/\s+/).filter((palavra) => palavra.length > 2);
 const iniciais = (
@@ -78,7 +80,7 @@ categorias.forEach((categoria) =>
         />
       )}
       <span data-campo="tempo" hidden={!cfg.tempo}>{cfg.tempo}</span>
-      <span data-campo="taxa" hidden={!taxa}>Entrega {money(taxa)}</span>
+      <span data-campo="taxa" hidden={!taxaTexto}>{taxaTexto}</span>
       <span class="end" data-campo="endereco" hidden={!cfg.endereco}>
         {cfg.maps_url ? (
           <a href={cfg.maps_url} target="_blank" rel="noopener">{cfg.endereco}</a>

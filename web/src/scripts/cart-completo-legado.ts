@@ -4,10 +4,12 @@
  * não tem molde. As estruturas novas usam `cart-completo.ts`.
  */
 import { itemImage } from '../lib/art';
+import { criarCalculadoraEntrega, modoDeEntrega } from '../lib/entrega';
 import { esc, estaAberto, money } from '../lib/format';
 import { registrarPedido, track } from '../lib/track';
 
 type Opcao = { id: number; nome: string; preco: number };
+type Adicional = { nome: string; preco: number };
 
 type Item = {
   nome: string;
@@ -21,6 +23,7 @@ type Item = {
   ingredientes?: string[];
   porcao?: string;
   cor?: string;
+  adicionais?: Adicional[];
 };
 
 type Dados = {
@@ -29,10 +32,21 @@ type Dados = {
   nome: string;
   whatsapp: string;
   taxa: number;
+  taxaModo?: 'desativado' | 'fixo' | 'por_km';
+  taxaKm?: number;
+  enderecoLoja?: string;
   horario: { abre: string; fecha: string } | null;
   pagamentos: string[];
   itens: { nome: string; op: string; preco: number }[];
   todos: Item[];
+};
+
+type Linha = {
+  id: number;
+  itemI: number;
+  qtd: number;
+  obs: string;
+  adicionais: Adicional[];
 };
 
 const $ = <T extends Element = HTMLElement>(seletor: string) =>
@@ -44,6 +58,13 @@ export function iniciarCompleto() {
 
   const dados = JSON.parse(el.textContent || '{}') as Dados;
   const { itens, todos, taxa: taxaEntrega } = dados;
+  const modoFrete = modoDeEntrega({ taxa: taxaEntrega, taxa_modo: dados.taxaModo });
+  const calculadora = criarCalculadoraEntrega({
+    modo: modoFrete,
+    taxaFixa: taxaEntrega,
+    taxaKm: Number(dados.taxaKm || 0),
+    enderecoLoja: dados.enderecoLoja,
+  });
 
   const statusEl = $('#statusLoja');
   if (statusEl && dados.horario) {
@@ -56,10 +77,13 @@ export function iniciarCompleto() {
     statusEl.classList.toggle('off', !aberto);
   }
 
-  const carrinho: { id: number; qtd: number; obs: string }[] = [];
+  const carrinho: Linha[] = [];
   let pedidoIniciado = false;
-  const subtotal = () =>
-    carrinho.reduce((soma, linha) => soma + itens[linha.id].preco * linha.qtd, 0);
+  const precoUnitario = (linha: Linha) =>
+    itens[linha.id].preco +
+    linha.adicionais.reduce((soma, adicional) => soma + adicional.preco, 0);
+  const precoLinha = (linha: Linha) => precoUnitario(linha) * linha.qtd;
+  const subtotal = () => carrinho.reduce((soma, linha) => soma + precoLinha(linha), 0);
 
   /* Parallax leve no herói */
   const hero = $('#hero');
@@ -84,16 +108,26 @@ export function iniciarCompleto() {
   let atual: Item | undefined;
   let selecionada = 0;
   let quantidade = 1;
+  const adicionaisSel = new Set<number>();
 
   const dI = $('#dI') as HTMLDialogElement;
   const dC = $('#dC') as HTMLDialogElement;
   const form = $('#form') as HTMLFormElement;
 
+  const precoAtual = () => {
+    const base = itens[selecionada]?.preco ?? 0;
+    const extras = [...adicionaisSel].reduce(
+      (soma, indice) => soma + (atual?.adicionais?.[indice]?.preco ?? 0),
+      0,
+    );
+    return (base + extras) * quantidade;
+  };
+
   const atualizarItem = () => {
     const qn = $('#qn');
     const aP = $('#aP');
     if (qn) qn.textContent = String(quantidade);
-    if (aP) aP.textContent = money(itens[selecionada].preco * quantidade);
+    if (aP) aP.textContent = money(precoAtual());
   };
 
   function abrir(item: Item) {
@@ -103,12 +137,14 @@ export function iniciarCompleto() {
     atual = item;
     selecionada = item.ops[0].id;
     quantidade = 1;
+    adicionaisSel.clear();
 
     const art = $('#iArt');
     const nome = $('#iNome');
     const desc = $('#iDesc');
     const obs = $('#iObs') as HTMLTextAreaElement | null;
     const ops = $('#iOps');
+    const add = $('#iAdd');
     const ficha = $('#iFicha');
     const ing = $('#iIng');
     const por = $('#iPor');
@@ -120,9 +156,10 @@ export function iniciarCompleto() {
     if (nome) nome.textContent = item.nome;
     if (desc) desc.textContent = item.desc || '';
     if (obs) obs.value = '';
-    if (ing) ing.innerHTML = item.ingredientes?.length
-      ? `<b>Ingredientes:</b> ${item.ingredientes.map(esc).join(' · ')}`
-      : '';
+    if (ing)
+      ing.innerHTML = item.ingredientes?.length
+        ? `<b>Ingredientes:</b> ${item.ingredientes.map(esc).join(' · ')}`
+        : '';
     if (por) por.innerHTML = item.porcao ? `<b>Porção:</b> ${esc(item.porcao)}` : '';
     if (ficha) ficha.hidden = !(item.ingredientes?.length || item.porcao);
     if (ops) {
@@ -138,6 +175,19 @@ export function iniciarCompleto() {
               .join('')
           : '';
     }
+    if (add) {
+      add.innerHTML = item.adicionais?.length
+        ? '<p class="add-rotulo">Incrementos</p>' +
+          item.adicionais
+            .map(
+              (adicional, indice) =>
+                `<label class="op add"><input type="checkbox" value="${indice}"><span>${esc(
+                  adicional.nome,
+                )}</span><b>+ ${money(adicional.preco)}</b></label>`,
+            )
+            .join('')
+        : '';
+    }
 
     atualizarItem();
     dI.showModal();
@@ -146,6 +196,15 @@ export function iniciarCompleto() {
   const opsEl = $('#iOps');
   opsEl?.addEventListener('change', (evento) => {
     selecionada = Number((evento.target as HTMLInputElement).value);
+    atualizarItem();
+  });
+
+  $('#iAdd')?.addEventListener('change', (evento) => {
+    const input = evento.target as HTMLInputElement;
+    if (input.type !== 'checkbox') return;
+    const indice = Number(input.value);
+    if (input.checked) adicionaisSel.add(indice);
+    else adicionaisSel.delete(indice);
     atualizarItem();
   });
 
@@ -161,10 +220,21 @@ export function iniciarCompleto() {
 
   $('#add')?.addEventListener('click', () => {
     if (!atual || atual.esgotado) return;
+    const item = atual;
     const obs = (($('#iObs') as HTMLTextAreaElement | null)?.value || '').trim();
-    const existente = carrinho.find((linha) => linha.id === selecionada && linha.obs === obs);
+    const adicionais = [...adicionaisSel]
+      .sort((a, b) => a - b)
+      .map((indice) => item.adicionais?.[indice])
+      .filter((adicional): adicional is Adicional => Boolean(adicional));
+
+    const assinatura = (linha: Linha) =>
+      `${linha.id}|${linha.obs}|${linha.adicionais.map((a) => a.nome).join('+')}`;
+    const alvo = `${selecionada}|${obs}|${adicionais.map((a) => a.nome).join('+')}`;
+    const existente = carrinho.find((linha) => assinatura(linha) === alvo);
+
     if (existente) existente.qtd += quantidade;
-    else carrinho.push({ id: selecionada, qtd: quantidade, obs });
+    else carrinho.push({ id: selecionada, itemI: item.i, qtd: quantidade, obs, adicionais });
+
     dI.close();
     render();
   });
@@ -180,13 +250,18 @@ export function iniciarCompleto() {
       if (item && !item.esgotado) abrir(item);
     }
     if (alvo.dataset.mais !== undefined) {
-      carrinho[Number(alvo.dataset.mais)].qtd++;
-      render();
+      const linha = carrinho[Number(alvo.dataset.mais)];
+      if (linha) {
+        linha.qtd++;
+        render();
+      }
     }
     if (alvo.dataset.menos !== undefined) {
       const indice = Number(alvo.dataset.menos);
-      carrinho[indice].qtd--;
-      if (carrinho[indice].qtd < 1) carrinho.splice(indice, 1);
+      const linha = carrinho[indice];
+      if (!linha) return;
+      linha.qtd--;
+      if (linha.qtd < 1) carrinho.splice(indice, 1);
       render();
     }
   });
@@ -199,13 +274,21 @@ export function iniciarCompleto() {
   });
 
   /* Carrinho */
-  const ehEntrega = () =>
-    (form.querySelector('input[name="modo"]:checked') as HTMLInputElement).value === 'Entrega';
-  const taxa = () => (ehEntrega() ? taxaEntrega : 0);
+  const ehEntrega = () => {
+    const marcado = form.querySelector<HTMLInputElement>('input[name="modo"]:checked');
+    return (marcado?.value || 'Entrega') === 'Entrega';
+  };
 
   function render() {
     const quantidadeTotal = carrinho.reduce((soma, linha) => soma + linha.qtd, 0);
     const entrega = ehEntrega();
+    const frete = calculadora.resultado();
+    // Só cobra a entrega quando o pedido é de entrega; na retirada, zero.
+    const totalGeral = subtotal() + (entrega ? (frete.valor ?? 0) : 0);
+    const totalTexto =
+      entrega && frete.valor === null ? `${money(subtotal())} + entrega` : money(totalGeral);
+    // Some só quando a entrega é fixa e gratuita; "a combinar" continua visível.
+    const mostrarEntrega = entrega && !(modoFrete === 'fixo' && taxaEntrega <= 0);
 
     const barra = $('#barra');
     if (barra) barra.classList.toggle('on', quantidadeTotal > 0);
@@ -217,16 +300,20 @@ export function iniciarCompleto() {
     const lista = $('#lista');
     if (lista) {
       lista.innerHTML = carrinho
-        .map(
-          (linha, indice) =>
-            `<div class="linha"><span>${esc(itens[linha.id].nome)} ${esc(
-              itens[linha.id].op,
-            )}<br><small>${money(itens[linha.id].preco)}${
-              linha.obs ? ' · ' + esc(linha.obs) : ''
-            }</small></span><span class="qtd"><button type="button" data-menos="${indice}" aria-label="Diminuir">−</button><b>${
-              linha.qtd
-            }</b><button type="button" data-mais="${indice}" aria-label="Aumentar">+</button></span></div>`,
-        )
+        .map((linha, indice) => {
+          const item = itens[linha.id];
+          const extras = linha.adicionais.length
+            ? `<br><small class="extras">+ ${linha.adicionais
+                .map((adicional) => esc(adicional.nome))
+                .join(' · ')}</small>`
+            : '';
+          const obs = linha.obs ? ` · ${esc(linha.obs)}` : '';
+          return `<div class="linha"><span>${esc(item.nome)} ${esc(item.op)}${extras}<br><small>${money(
+            precoUnitario(linha),
+          )}${obs}</small></span><span class="qtd"><button type="button" data-menos="${indice}" aria-label="Diminuir">−</button><b>${
+            linha.qtd
+          }</b><button type="button" data-mais="${indice}" aria-label="Aumentar">+</button></span></div>`;
+        })
         .join('');
     }
 
@@ -236,14 +323,14 @@ export function iniciarCompleto() {
     if (campoEnd) campoEnd.required = entrega;
 
     const entregaBox = $('#tEB');
-    if (entregaBox) entregaBox.hidden = !entrega;
+    if (entregaBox) entregaBox.hidden = !mostrarEntrega;
 
     const tS = $('#tS');
     const tE = $('#tE');
     const tT = $('#tT');
     if (tS) tS.textContent = money(subtotal());
-    if (tE) tE.textContent = money(taxa());
-    if (tT) tT.textContent = money(subtotal() + taxa());
+    if (tE) tE.textContent = frete.texto;
+    if (tT) tT.textContent = totalTexto;
 
     if (!quantidadeTotal && dC.open) dC.close();
   }
@@ -259,21 +346,49 @@ export function iniciarCompleto() {
     }
   });
   $('#vC')?.addEventListener('click', () => dC.close());
-  form.addEventListener('change', render);
+
+  const campoEndereco = form.elements.namedItem('end') as HTMLInputElement | null;
+  campoEndereco?.addEventListener('input', () =>
+    calculadora.atualizar(campoEndereco.value),
+  );
+
+  calculadora.aoMudar(render);
+
+  form.addEventListener('change', () => {
+    if (ehEntrega()) calculadora.atualizar(campoEndereco?.value ?? '');
+    render();
+  });
 
   form.addEventListener('submit', (evento) => {
     evento.preventDefault();
 
-    const linhas = carrinho.map(
-      (linha) =>
-        `${linha.qtd}x ${itens[linha.id].nome}${itens[linha.id].op ? ' ' + itens[linha.id].op : ''} (${money(
-          itens[linha.id].preco,
-        )})${linha.obs ? '\n   Obs: ' + linha.obs : ''}`,
-    );
+    const linhas = carrinho.map((linha) => {
+      const item = itens[linha.id];
+      const extras = linha.adicionais.length
+        ? `\n   + ${linha.adicionais
+            .map((adicional) => `${adicional.nome} (${money(adicional.preco)})`)
+            .join(', ')}`
+        : '';
+      const obs = linha.obs ? `\n   Obs: ${linha.obs}` : '';
+      return `${linha.qtd}x ${item.nome}${item.op ? ' ' + item.op : ''} (${money(
+        precoUnitario(linha),
+      )})${extras}${obs}`;
+    });
     const entrega = ehEntrega();
+    const frete = calculadora.resultado();
+    const total = subtotal() + (entrega ? (frete.valor ?? 0) : 0);
     const nome = (form.elements.namedItem('nome') as HTMLInputElement).value.trim();
     const endereco = (form.elements.namedItem('end') as HTMLInputElement).value.trim();
     const pagamento = (form.elements.namedItem('pag') as HTMLSelectElement).value;
+    const linhaEntrega = !entrega
+      ? ''
+      : frete.valor === null
+        ? `Entrega: a combinar${frete.detalhe ? ` (${frete.detalhe})` : ''}`
+        : `Entrega: ${money(frete.valor)}${frete.detalhe ? ` (${frete.detalhe})` : ''}`;
+    const totalTexto =
+      entrega && frete.valor === null
+        ? `${money(subtotal())} + entrega a combinar`
+        : money(total);
 
     const mensagem = [
       'Olá! Quero fazer um pedido 🍕',
@@ -281,11 +396,11 @@ export function iniciarCompleto() {
       ...linhas,
       '',
       `Subtotal: ${money(subtotal())}`,
-      entrega ? `Entrega: ${money(taxaEntrega)}` : '',
-      `Total: ${money(subtotal() + taxa())}`,
+      linhaEntrega,
+      `Total: ${totalTexto}`,
       '',
       `Nome: ${nome}`,
-      entrega ? `Entrega: ${endereco}` : 'Retirada no local',
+      entrega ? `Endereço: ${endereco}` : 'Retirada no local',
       `Pagamento: ${pagamento}`,
     ]
       .filter((linha, indice, lista) => linha !== '' || lista[indice - 1] !== '')

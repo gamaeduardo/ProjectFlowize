@@ -3,7 +3,7 @@
 
 import type { Banner, Categoria } from './schema';
 
-export type { MenuConfig, Item, Categoria, Arte, Banner } from './schema';
+export type { MenuConfig, Item, Categoria, Arte, Banner, ModoEntrega } from './schema';
 
 export type Status = 'dev' | 'teste' | 'ativo' | 'inativo';
 export type Pacote = 'simples' | 'completo';
@@ -36,6 +36,10 @@ export type Cliente = {
   maps_url: string | null;
   tempo: string | null;
   taxa: number | null;
+  /** Como a taxa de entrega é cobrada. */
+  taxa_modo: 'desativado' | 'fixo' | 'por_km';
+  /** Valor por quilômetro no modo `por_km`. */
+  taxa_km: number;
   horario: { abre: string; fecha: string } | null;
   pagamentos: string[];
   cores: Record<string, string>;

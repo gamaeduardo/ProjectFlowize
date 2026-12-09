@@ -40,6 +40,8 @@ type JsonCliente = {
   endereco?: string;
   tempo?: string;
   taxa?: number;
+  taxa_modo?: 'desativado' | 'fixo' | 'por_km';
+  taxa_km?: number;
   horario?: { abre: string; fecha: string };
   pagamentos?: string[];
   cores?: Record<string, string>;
@@ -68,6 +70,8 @@ function montar(slug: string, dados: JsonCliente): Cliente {
     maps_url: null,
     tempo: dados.tempo ?? null,
     taxa: dados.taxa ?? 0,
+    taxa_modo: dados.taxa_modo ?? ((dados.taxa ?? 0) > 0 ? 'fixo' : 'desativado'),
+    taxa_km: dados.taxa_km ?? 0,
     horario: dados.horario ?? null,
     pagamentos: dados.pagamentos ?? [],
     cores: dados.cores ?? {},

@@ -17,6 +17,9 @@ export const adicionalSchema = z.object({
   preco: z.number().nonnegative(),
 });
 
+/** Como a entrega é cobrada no cardápio. */
+export const modoEntregaSchema = z.enum(['desativado', 'fixo', 'por_km']);
+
 /** Banner estático do Completo. Sem autoplay: é só um bloco de conteúdo. */
 export const bannerSchema = z.object({
   titulo: z.string().min(1),
@@ -104,7 +107,12 @@ export const menuConfigSchema = z.object({
     .regex(/^\d{10,15}$/, 'Use apenas dígitos, ex.: 5511999999999.'),
   instagram: z.string().optional(),
   tempo: z.string().optional(),
+  /** Valor fixo da entrega. Também é a base de compatibilidade dos cardápios antigos. */
   taxa: z.number().nonnegative().optional(),
+  /** `desativado` cobra à parte no atendimento; `por_km` usa a distância calculada. */
+  taxa_modo: modoEntregaSchema.optional(),
+  /** Valor cobrado por quilômetro no modo `por_km`. */
+  taxa_km: z.number().nonnegative().optional(),
   horario: z.object({ abre: z.string(), fecha: z.string() }).optional(),
   pagamentos: z.array(z.string()).optional(),
   cores: z.record(z.string(), z.string()).optional(),
@@ -152,3 +160,4 @@ export type Arte = z.infer<typeof arteSchema>;
 export type Adicional = z.infer<typeof adicionalSchema>;
 export type Banner = z.infer<typeof bannerSchema>;
 export type Etiqueta = z.infer<typeof etiquetaSchema>;
+export type ModoEntrega = z.infer<typeof modoEntregaSchema>;

@@ -1,4 +1,5 @@
 import { itemImage } from '../lib/art';
+import { criarCalculadoraEntrega, modoDeEntrega } from '../lib/entrega';
 import { esc, estaAberto, money } from '../lib/format';
 import { registrarPedido, track } from '../lib/track';
 
@@ -26,6 +27,9 @@ type Dados = {
   nome: string;
   whatsapp: string;
   taxa: number;
+  taxaModo?: 'desativado' | 'fixo' | 'por_km';
+  taxaKm?: number;
+  enderecoLoja?: string;
   horario: { abre: string; fecha: string } | null;
   pagamentos: string[];
   itens: { nome: string; op: string; preco: number }[];
@@ -52,6 +56,13 @@ export function iniciarCompleto() {
 
   const dados = JSON.parse(el.textContent || '{}') as Dados;
   const { itens, todos, taxa: taxaEntrega } = dados;
+  const modoFrete = modoDeEntrega({ taxa: taxaEntrega, taxa_modo: dados.taxaModo });
+  const calculadora = criarCalculadoraEntrega({
+    modo: modoFrete,
+    taxaFixa: taxaEntrega,
+    taxaKm: Number(dados.taxaKm || 0),
+    enderecoLoja: dados.enderecoLoja,
+  });
 
   const statusEl = $('#statusLoja');
   if (statusEl && dados.horario) {
@@ -299,7 +310,6 @@ export function iniciarCompleto() {
     const marcado = form.querySelector<HTMLInputElement>('input[name="modo"]:checked');
     return (marcado?.value as Modo) || 'Entrega';
   };
-  const taxa = () => (modo() === 'Entrega' ? taxaEntrega : 0);
   const pagamentoAtual = () =>
     (form.elements.namedItem('pag') as HTMLSelectElement | null)?.value || '';
   const aceitaTroco = () => /dinheiro/i.test(pagamentoAtual());
@@ -379,24 +389,30 @@ export function iniciarCompleto() {
     }
 
     const entrega = modo() === 'Entrega';
-    const totalGeral = subtotal() + taxa();
+    const frete = calculadora.resultado();
+    // Só cobra a entrega quando o pedido é de entrega; na retirada/mesa, zero.
+    const totalGeral = subtotal() + (entrega ? (frete.valor ?? 0) : 0);
+    const totalTexto =
+      entrega && frete.valor === null ? `${money(subtotal())} + entrega` : money(totalGeral);
+    // Some só quando a entrega é fixa e gratuita; "a combinar" continua visível.
+    const mostrarEntrega = entrega && !(modoFrete === 'fixo' && taxaEntrega <= 0);
 
     const sS = $('#sS');
     if (sS) sS.textContent = money(subtotal());
     const sT = $('#sT');
-    if (sT) sT.textContent = money(totalGeral);
+    if (sT) sT.textContent = totalTexto;
     const tS = $('#tS');
     if (tS) tS.textContent = money(subtotal());
     const tT = $('#tT');
-    if (tT) tT.textContent = money(totalGeral);
+    if (tT) tT.textContent = totalTexto;
     const sE = $('#sE');
-    if (sE) sE.textContent = money(taxa());
+    if (sE) sE.textContent = frete.texto;
     const tE = $('#tE');
-    if (tE) tE.textContent = money(taxa());
+    if (tE) tE.textContent = frete.texto;
     const sEB = $('#sEB');
-    if (sEB) sEB.hidden = !entrega;
+    if (sEB) sEB.hidden = !mostrarEntrega;
     const tEB = $('#tEB');
-    if (tEB) tEB.hidden = !entrega;
+    if (tEB) tEB.hidden = !mostrarEntrega;
 
     const endBox = $('#endBox');
     if (endBox) endBox.hidden = !entrega;
@@ -435,7 +451,17 @@ export function iniciarCompleto() {
   });
   $('#fC')?.addEventListener('click', () => dC.close());
 
-  form.addEventListener('change', render);
+  const campoEndereco = form.elements.namedItem('end') as HTMLInputElement | null;
+  campoEndereco?.addEventListener('input', () =>
+    calculadora.atualizar(campoEndereco.value),
+  );
+
+  calculadora.aoMudar(render);
+
+  form.addEventListener('change', () => {
+    if (modo() === 'Entrega') calculadora.atualizar(campoEndereco?.value ?? '');
+    render();
+  });
 
   form.addEventListener('submit', (evento) => {
     evento.preventDefault();
@@ -448,8 +474,19 @@ export function iniciarCompleto() {
     const troco = (form.elements.namedItem('troco') as HTMLInputElement).value.trim();
     const cupom = (form.elements.namedItem('cupom') as HTMLInputElement).value.trim();
     const modoAtual = modo();
-    const frete = taxa();
-    const total = subtotal() + frete;
+    const resultadoFrete = calculadora.resultado();
+    const frete = resultadoFrete.valor;
+    const total = subtotal() + (modoAtual === 'Entrega' ? (frete ?? 0) : 0);
+    const linhaEntrega =
+      modoAtual !== 'Entrega'
+        ? ''
+        : frete === null
+          ? `Entrega: a combinar${resultadoFrete.detalhe ? ` (${resultadoFrete.detalhe})` : ''}`
+          : `Entrega: ${money(frete)}${resultadoFrete.detalhe ? ` (${resultadoFrete.detalhe})` : ''}`;
+    const totalTexto =
+      modoAtual === 'Entrega' && frete === null
+        ? `${money(subtotal())} + entrega a combinar`
+        : money(total);
 
     const linhas = carrinho.map((linha) => {
       const item = itens[linha.id];
@@ -465,7 +502,7 @@ export function iniciarCompleto() {
 
     const recebimento =
       modoAtual === 'Entrega'
-        ? `Entrega: ${endereco}`
+        ? `Endereço: ${endereco}`
         : modoAtual === 'Mesa'
           ? `Mesa: ${mesa}`
           : 'Retirada no local';
@@ -476,8 +513,8 @@ export function iniciarCompleto() {
       ...linhas,
       '',
       `Subtotal: ${money(subtotal())}`,
-      modoAtual === 'Entrega' ? `Entrega: ${money(frete)}` : '',
-      `Total: ${money(total)}`,
+      linhaEntrega,
+      `Total: ${totalTexto}`,
       '',
       `Nome: ${nome}`,
       recebimento,
@@ -497,7 +534,7 @@ export function iniciarCompleto() {
     const abrirZap = $('#abrirZap') as HTMLAnchorElement | null;
     if (abrirZap) abrirZap.href = url;
     const confirmaTotal = $('#confirmaTotal');
-    if (confirmaTotal) confirmaTotal.textContent = money(total);
+    if (confirmaTotal) confirmaTotal.textContent = totalTexto;
 
     carrinho.length = 0;
     form.reset();

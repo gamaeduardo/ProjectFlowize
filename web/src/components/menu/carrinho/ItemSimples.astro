@@ -1,0 +1,165 @@
+---
+/**
+ * Item do cardápio Simples. O desenho continua enxuto: ao tocar em uma opção,
+ * abre esta folha para escolher incrementos, quantidade e observação.
+ */
+---
+
+<dialog id="dItem" class="item-simples" aria-label="Escolher item">
+  <div class="item-simples-folha">
+    <button class="item-simples-fechar" id="fItem" type="button" aria-label="Fechar">×</button>
+    <h2 id="iNome"></h2>
+    <p class="item-simples-desc" id="iDesc"></p>
+    <div class="item-simples-ops" id="iOps"></div>
+    <div class="item-simples-adds" id="iAdd"></div>
+    <label class="item-simples-campo"
+      >Observação<textarea id="iObs" rows="2" placeholder="Ex.: sem cebola"></textarea></label
+    >
+    <div class="item-simples-go">
+      <div class="item-simples-q">
+        <button id="iMenos" type="button" aria-label="Diminuir">−</button>
+        <b id="iQtd">1</b>
+        <button id="iMais" type="button" aria-label="Aumentar">+</button>
+      </div>
+      <button class="item-simples-confirmar" id="iConfirmar" type="button">
+        <span>Adicionar</span><span id="iPreco"></span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+  .item-simples {
+    border: 0;
+    padding: 0;
+    width: min(100%, 560px);
+    max-height: 92dvh;
+    margin: auto auto 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--fundo, #fff);
+    color: var(--texto, #1d1d1b);
+    overflow: auto;
+  }
+  .item-simples::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .item-simples-folha {
+    position: relative;
+    padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+  .item-simples-fechar {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--superficie, #f4f1ee);
+    color: var(--texto, #1d1d1b);
+    font: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .item-simples h2 {
+    margin: 0;
+    padding-right: 44px;
+    font-family: var(--fonte-titulo, "Bricolage Grotesque", system-ui, sans-serif);
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .item-simples-desc {
+    margin: 6px 0 0;
+    color: var(--muted, #666);
+  }
+  .item-simples .add-rotulo {
+    margin: 14px 0 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted, #666);
+  }
+  .item-simples .op {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    margin-top: 8px;
+    border-radius: 14px;
+    background: var(--superficie, #f4f1ee);
+    cursor: pointer;
+  }
+  .item-simples .op span {
+    flex: 1;
+  }
+  .item-simples .op input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--destaque, #111);
+  }
+  .item-simples .op:has(input:checked) {
+    outline: 2px solid var(--destaque, #111);
+  }
+  .item-simples .op.add b {
+    color: var(--destaque, #111);
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .item-simples-campo {
+    display: block;
+    margin-top: 14px;
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+  .item-simples-campo textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--linha, #ddd);
+    border-radius: 12px;
+    background: var(--fundo, #fff);
+    color: var(--texto, #1d1d1b);
+    font: inherit;
+  }
+  .item-simples-go {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .item-simples-q {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 6px;
+    border-radius: 14px;
+    background: var(--superficie, #f4f1ee);
+  }
+  .item-simples-q button {
+    width: 36px;
+    height: 46px;
+    border: 0;
+    background: none;
+    color: var(--destaque, #111);
+    font: inherit;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .item-simples-confirmar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--destaque, #111);
+    color: var(--textoDestaque, #fff);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

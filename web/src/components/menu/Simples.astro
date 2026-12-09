@@ -1,7 +1,9 @@
 ---
 import type { MenuConfig } from '../../lib/schema';
+import { modoDeEntrega } from '../../lib/entrega';
 import { money, safeJson } from '../../lib/format';
 import { normalizarSimples } from '../../lib/menu';
+import ItemSimples from './carrinho/ItemSimples.astro';
 
 interface Props {
   cfg: MenuConfig;
@@ -9,9 +11,10 @@ interface Props {
 }
 
 const { cfg, slug } = Astro.props;
-const { itens, categorias } = normalizarSimples(cfg);
+const { itens, todos, categorias } = normalizarSimples(cfg);
 const pagamentos = cfg.pagamentos?.length ? cfg.pagamentos : ['Pix'];
 const taxa = cfg.taxa ?? 0;
+const taxaModo = modoDeEntrega(cfg);
 const nomeCurto = cfg.nome.split(/\s+/).filter((palavra) => palavra.length > 2);
 const iniciais = (
   (nomeCurto[0]?.[0] ?? cfg.nome[0] ?? '') +
@@ -61,7 +64,8 @@ const iniciais = (
                 item.ops.map((op) => (
                   <button
                     class="add"
-                    data-add={op.id}
+                    data-item={item.i}
+                    data-op={op.id}
                     aria-label={`Adicionar ${item.nome} ${op.nome}`}
                   >
                     {op.nome ? <span>{op.nome}</span> : <span>+</span>}
@@ -94,7 +98,7 @@ const iniciais = (
       >Endereço de entrega<input
         name="end"
         autocomplete="street-address"
-        placeholder="Rua, número, bairro"
+        placeholder="Rua, número, bairro ou CEP"
       /></label
     >
     <label class="campo"
@@ -117,6 +121,8 @@ const iniciais = (
   </form>
 </dialog>
 
+<ItemSimples />
+
 </div>
 <script
   is:inline
@@ -128,9 +134,13 @@ const iniciais = (
     nome: cfg.nome,
     whatsapp: cfg.whatsapp,
     taxa,
+    taxaModo,
+    taxaKm: cfg.taxa_km ?? 0,
+    enderecoLoja: cfg.endereco ?? '',
     horario: cfg.horario ?? null,
     pagamentos,
     itens,
+    todos,
   })}
 />
 
@@ -177,6 +187,7 @@ const iniciais = (
   .menu--simples .sheet{padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
   .menu--simples .sheet h2{margin:0 0 8px}
   .menu--simples .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha)}
+  .menu--simples .linha .extras{color:var(--destaque)}
   .menu--simples .qtd{display:flex;align-items:center;gap:10px;flex:none}
   .menu--simples .qtd button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--destaque);background:transparent;color:var(--destaque);font-weight:700;line-height:1}
   .menu--simples .tot{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}

@@ -2,6 +2,7 @@
 import type { MenuConfig } from '../../lib/schema';
 import { artSvg } from '../../lib/art';
 import { textoBusca } from '../../lib/busca';
+import { modoDeEntrega, rotuloTaxa } from '../../lib/entrega';
 import { money, safeJson } from '../../lib/format';
 import { normalizarCompleto } from '../../lib/menu';
 import Banners from './Banners.astro';
@@ -18,6 +19,8 @@ const { itens, todos, categorias } = normalizarCompleto(cfg);
 const destaques = todos.filter((item) => item.destaque);
 const pagamentos = cfg.pagamentos?.length ? cfg.pagamentos : ['Pix'];
 const taxa = cfg.taxa ?? 0;
+const taxaModo = modoDeEntrega(cfg);
+const taxaTexto = rotuloTaxa(cfg);
 const nomeCurto = cfg.nome.split(/\s+/).filter((palavra) => palavra.length > 2);
 const logo = (
   (nomeCurto[0]?.[0] ?? cfg.nome[0] ?? '') +
@@ -92,7 +95,7 @@ categorias.forEach((categoria) =>
       )
     }
     {cfg.tempo && <span>{cfg.tempo}</span>}
-    {taxa > 0 && <span>Entrega {money(taxa)}</span>}
+    {taxaTexto && <span>{taxaTexto}</span>}
   </div>
 </section>
 
@@ -208,6 +211,7 @@ categorias.forEach((categoria) =>
       <p id="iPor"></p>
     </div>
     <div id="iOps"></div>
+    <div id="iAdd"></div>
     <label class="campo">Observação<textarea id="iObs" rows="2" placeholder="Ex.: sem cebola"></textarea></label>
     <div class="go">
       <div class="q">
@@ -233,7 +237,7 @@ categorias.forEach((categoria) =>
       >Endereço de entrega<input
         name="end"
         autocomplete="street-address"
-        placeholder="Rua, número, bairro"
+        placeholder="Rua, número, bairro ou CEP"
       /></label
     >
     <label class="campo"
@@ -264,6 +268,9 @@ categorias.forEach((categoria) =>
     nome: cfg.nome,
     whatsapp: cfg.whatsapp,
     taxa,
+    taxaModo,
+    taxaKm: cfg.taxa_km ?? 0,
+    enderecoLoja: cfg.endereco ?? '',
     horario: cfg.horario ?? null,
     pagamentos,
     itens,
@@ -355,6 +362,9 @@ categorias.forEach((categoria) =>
   .menu--completo .op{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:8px;border-radius:14px;background:var(--sup);cursor:pointer}
   .menu--completo .op span{flex:1}.menu--completo .op input{accent-color:var(--destaque);width:20px;height:20px}
   .menu--completo .op:has(input:checked){outline:2px solid var(--destaque)}
+  .menu--completo .add-rotulo{margin:14px 0 6px;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .menu--completo .op.add b{color:var(--destaque);font-size:.82rem;white-space:nowrap}
+  .menu--completo .linha .extras{color:var(--destaque)}
   .menu--completo .go{display:flex;gap:10px;margin-top:18px}
   .menu--completo .q{display:flex;align-items:center;gap:14px;background:var(--sup);border-radius:14px;padding:0 6px}
   .menu--completo .q button{width:36px;height:46px;font-size:1.3rem;text-align:center;color:var(--destaque);font-weight:700}

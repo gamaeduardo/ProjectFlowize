@@ -35,6 +35,7 @@ export function normalizarCompleto(cfg: MenuConfig) {
 /** Normaliza o pacote simples: categorias com itens e opções pedíveis. */
 export function normalizarSimples(cfg: MenuConfig) {
   const itens: ItemPedido[] = [];
+  const todos: ItemComOpcoes[] = [];
 
   const categorias = cfg.categorias.map((categoria) => ({
     nome: categoria.nome,
@@ -45,9 +46,11 @@ export function normalizarSimples(cfg: MenuConfig) {
             const id = itens.push({ nome: item.nome, op: nome, preco }) - 1;
             return { id, nome, preco };
           });
-      return { ...item, ops };
+      const normalizado: ItemComOpcoes = { ...item, ops, i: todos.length };
+      todos.push(normalizado);
+      return normalizado;
     }),
   }));
 
-  return { itens, categorias };
+  return { itens, todos, categorias };
 }

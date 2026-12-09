@@ -19,7 +19,15 @@ import { dataHora, money, numero, slugify } from '../lib/format';
 import { moldesDoPacote } from '../lib/moldes';
 import { menuConfigSchema } from '../lib/schema';
 import { SITE_HOST } from '../lib/site';
-import type { Cliente, ClienteEntrada, Lead, Pacote, Status, Visita } from '../lib/types';
+import type {
+  Cliente,
+  ClienteEntrada,
+  Lead,
+  ModoEntrega,
+  Pacote,
+  Status,
+  Visita,
+} from '../lib/types';
 
 type Aba = 'dados' | 'cardapio' | 'financeiro';
 
@@ -52,6 +60,8 @@ function vazio(): ClienteEntrada {
     maps_url: null,
     tempo: null,
     taxa: 0,
+    taxa_modo: 'desativado',
+    taxa_km: 0,
     horario: { abre: '18:00', fecha: '23:00' },
     pagamentos: ['Pix', 'Cartão na entrega', 'Dinheiro'],
     cores: { destaque: '#d62828', textoDestaque: '#ffffff' },
@@ -76,6 +86,9 @@ function deCliente(cliente: Cliente): ClienteEntrada {
     splash: copia.splash ?? true,
     banners: copia.banners ?? [],
     faixa: copia.faixa ?? null,
+    // Registros antigos não tinham o modo; o valor da taxa define o padrão.
+    taxa_modo: copia.taxa_modo ?? ((copia.taxa ?? 0) > 0 ? 'fixo' : 'desativado'),
+    taxa_km: copia.taxa_km ?? 0,
   } as ClienteEntrada;
 }
 
@@ -112,6 +125,8 @@ export default function ClienteEditor() {
   const [erros, setErros] = useState<string[]>([]);
   const [aviso, setAviso] = useState('');
   const [sujo, setSujo] = useState(novo);
+  /** Depois que o link é editado à mão (ou o cliente já existe), o nome não o sobrescreve. */
+  const [slugManual, setSlugManual] = useState(!novo);
   const [salvando, setSalvando] = useState(false);
   const [publicando, setPublicando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
@@ -135,6 +150,7 @@ export default function ClienteEditor() {
           return;
         }
         setDados(deCliente(cliente));
+        setSlugManual(true);
         setPublicadoEm(cliente.published_at);
       })
       .catch((e: Error) => {
@@ -172,7 +188,7 @@ export default function ClienteEditor() {
     setErros([]);
     setAviso('');
 
-    const slug = dados.slug.trim().toLowerCase();
+    const slug = (dados.slug.trim() || slugify(dados.nome)).toLowerCase();
 
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
       setErros([
@@ -182,10 +198,9 @@ export default function ClienteEditor() {
       return;
     }
 
-    // Teste roda sempre no Simples, mesmo que o registro tenha vindo de outro
-    // pacote. O molde acompanha o pacote efetivo.
-    const pacote = dados.status === 'teste' ? 'simples' : dados.pacote;
-    const molde = dados.status === 'teste' ? null : dados.molde;
+    // O teste pode usar qualquer pacote; o molde acompanha a escolha.
+    const pacote = dados.pacote;
+    const molde = dados.molde;
 
     const validacao = menuConfigSchema.safeParse({
       pacote,
@@ -206,6 +221,8 @@ export default function ClienteEditor() {
       instagram: dados.instagram?.trim() || undefined,
       tempo: dados.tempo?.trim() || undefined,
       taxa: dados.taxa ?? undefined,
+      taxa_modo: dados.taxa_modo,
+      taxa_km: dados.taxa_km,
       horario: dados.horario ?? undefined,
       pagamentos: dados.pagamentos.filter(Boolean),
       cores: dados.cores,
@@ -227,6 +244,7 @@ export default function ClienteEditor() {
       const salvo = await salvarCliente({ ...dados, slug, pacote, molde, id: clienteId });
       setDados(deCliente(salvo));
       setClienteId(salvo.id);
+      setSlugManual(true);
       setPublicadoEm(salvo.published_at);
       setSujo(false);
       setAviso('Cliente salvo.');
@@ -255,11 +273,6 @@ export default function ClienteEditor() {
     }
 
     const proximo = { ...dados, ...mudanca };
-    // Qualquer mudança de status para teste também normaliza o pacote.
-    if (proximo.status === 'teste') {
-      proximo.pacote = 'simples';
-      proximo.molde = null;
-    }
     setErro('');
     setSalvando(true);
 
@@ -386,8 +399,7 @@ export default function ClienteEditor() {
     );
   }
 
-  // Teste roda sempre no Simples: o molde acompanha o pacote efetivo.
-  const pacoteMolde = dados.status === 'teste' ? 'simples' : dados.pacote;
+  const pacoteMolde = dados.pacote;
   const moldes = moldesDoPacote(pacoteMolde);
 
   return (
@@ -510,7 +522,7 @@ export default function ClienteEditor() {
                   const nome = e.target.value;
                   atualizar({
                     nome,
-                    ...(dados.slug ? {} : { slug: slugify(nome) }),
+                    ...(slugManual ? {} : { slug: slugify(nome) }),
                   });
                 }}
                 placeholder="Ex.: Pizzaria do João"
@@ -524,10 +536,27 @@ export default function ClienteEditor() {
                 <input
                   id="slug"
                   value={dados.slug}
-                  onChange={(e) => atualizar({ slug: e.target.value.toLowerCase() })}
+                  onChange={(e) => {
+                    const slug = e.target.value.toLowerCase();
+                    // Campo vazio volta a acompanhar o nome automaticamente.
+                    setSlugManual(slug.trim().length > 0);
+                    atualizar({ slug });
+                  }}
                   placeholder="pizzaria-do-joao"
                 />
+                <button
+                  className="btn btn-fantasma btn-pequeno"
+                  type="button"
+                  title="Gerar o link a partir do nome"
+                  onClick={() => {
+                    setSlugManual(false);
+                    atualizar({ slug: slugify(dados.nome) });
+                  }}
+                >
+                  Gerar
+                </button>
               </div>
+              <small>O link acompanha o nome até você editá-lo à mão.</small>
             </div>
 
             <div className="campo largura-total">
@@ -573,7 +602,6 @@ export default function ClienteEditor() {
               <select
                 id="pacote"
                 value={dados.pacote}
-                disabled={dados.status === 'teste'}
                 onChange={(e) =>
                   atualizar({ pacote: e.target.value as Pacote, molde: null })
                 }
@@ -581,7 +609,9 @@ export default function ClienteEditor() {
                 <option value="simples">Simples</option>
                 <option value="completo">Completo</option>
               </select>
-              {dados.status === 'teste' && <small>Todo teste roda no Simples.</small>}
+              {dados.status === 'teste' && (
+                <small>O teste pode usar o Simples ou o Completo.</small>
+              )}
             </div>
 
             <div className="campo">
@@ -600,7 +630,7 @@ export default function ClienteEditor() {
               </select>
               <small>
                 {dados.status === 'teste'
-                  ? 'O teste usa os moldes do Simples.'
+                  ? 'O teste pode usar os moldes do pacote escolhido.'
                   : 'Novos moldes entram a cada semana.'}
               </small>
             </div>
@@ -624,14 +654,7 @@ export default function ClienteEditor() {
               <select
                 id="status"
                 value={dados.status}
-                onChange={(e) => {
-                  const status = e.target.value as Status;
-                  atualizar(
-                    status === 'teste'
-                      ? { status, pacote: 'simples', molde: null }
-                      : { status },
-                  );
-                }}
+                onChange={(e) => atualizar({ status: e.target.value as Status })}
               >
                 <option value="dev">Exemplo (interno, noindex)</option>
                 <option value="teste">Teste (noindex, com prazo)</option>
@@ -720,16 +743,59 @@ export default function ClienteEditor() {
             </div>
 
             <div className="campo">
-              <label htmlFor="taxa">Taxa de entrega (R$)</label>
-              <input
-                id="taxa"
-                type="number"
-                min="0"
-                step="0.01"
-                value={dados.taxa ?? ''}
-                onChange={(e) => atualizar({ taxa: numero(e.target.value) })}
-              />
+              <label htmlFor="taxa-modo">Entrega</label>
+              <select
+                id="taxa-modo"
+                value={dados.taxa_modo}
+                onChange={(e) =>
+                  atualizar({ taxa_modo: e.target.value as ModoEntrega })
+                }
+              >
+                <option value="desativado">Desativada (combinar no atendimento)</option>
+                <option value="fixo">Valor fixo</option>
+                <option value="por_km">Variável por km</option>
+              </select>
+              <small>
+                {dados.taxa_modo === 'desativado' &&
+                  'O cardápio não calcula a taxa; o atendente combina pelo endereço/CEP.'}
+                {dados.taxa_modo === 'fixo' && 'Mesmo valor para todos os pedidos de entrega.'}
+                {dados.taxa_modo === 'por_km' &&
+                  'Calculada pela distância entre o endereço da loja e o endereço informado no pedido.'}
+              </small>
             </div>
+
+            {dados.taxa_modo === 'fixo' && (
+              <div className="campo">
+                <label htmlFor="taxa">Valor fixo da entrega (R$)</label>
+                <input
+                  id="taxa"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={dados.taxa ?? ''}
+                  onChange={(e) => atualizar({ taxa: numero(e.target.value) })}
+                />
+              </div>
+            )}
+
+            {dados.taxa_modo === 'por_km' && (
+              <div className="campo">
+                <label htmlFor="taxa-km">Valor por km (R$)</label>
+                <input
+                  id="taxa-km"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={dados.taxa_km ?? ''}
+                  onChange={(e) => atualizar({ taxa_km: numero(e.target.value) ?? 0 })}
+                />
+                <small>
+                  {dados.endereco?.trim()
+                    ? 'O pedido mostra a distância e a taxa calculada. Se o endereço não for localizado, fica “a combinar”.'
+                    : 'Preencha o endereço da loja para o cálculo funcionar. Sem ele, o pedido mostra “a combinar”.'}
+                </small>
+              </div>
+            )}
 
             <div className="campo">
               <label htmlFor="abre">Abre às</label>

@@ -32,9 +32,9 @@ export function moldePorSlug(slug?: string | null): Molde | undefined {
   return MOLDES.find((molde) => molde.slug === slug);
 }
 
-/** Pacote que vale na tela: teste roda sempre no Simples. */
+/** Pacote que vale na tela: o teste pode usar Simples ou Completo. */
 export function pacoteDoCliente(cfg: MenuConfig): 'simples' | 'completo' {
-  return cfg.status === 'teste' ? 'simples' : cfg.pacote;
+  return cfg.pacote;
 }
 
 export function moldeDoCliente(cfg: MenuConfig): Molde | undefined {

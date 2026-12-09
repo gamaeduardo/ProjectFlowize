@@ -192,7 +192,8 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
                   item.ops.map((op) => (
                     <button
                       class="add"
-                      data-add={op.id}
+                      data-item={item.i}
+                      data-op={op.id}
                       aria-label={`Adicionar ${item.nome} ${op.nome}`}
                     >
                       {op.nome ? <span>{op.nome}</span> : <span>+</span>}
@@ -230,6 +231,7 @@ const precoTexto = (item: { esgotado?: boolean; ops: { preco: number }[] }) => {
       cfg={cfg}
       slug={slug}
       itens={simples.itens}
+      todos={simples.todos}
       pagamentos={pagamentos}
       taxa={taxa}
     />
