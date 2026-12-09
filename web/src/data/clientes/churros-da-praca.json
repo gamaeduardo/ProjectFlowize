@@ -1,0 +1,158 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "churros",
+  "logo": "/moldes/churros/logo.svg",
+  "nome": "Churros da Praça",
+  "slogan": "Churros na hora, recheio até o fim",
+  "endereco": "Praça da Matriz, 5 · Centro, Curitiba",
+  "whatsapp": "5511999999999",
+  "tempo": "10–20 min",
+  "taxa": 4,
+  "horario": {
+    "abre": "14:00",
+    "fecha": "22:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Churros",
+      "itens": [
+        {
+          "nome": "Doce de leite",
+          "desc": "Churro clássico com doce de leite argentino.",
+          "preco": 12,
+          "arte": {
+            "tipo": "churros",
+            "cores": [
+              "#c98438",
+              "#8a4b2a"
+            ],
+            "fundo": "#fdf6ea"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Chocolate",
+          "desc": "Recheio de chocolate meio amargo.",
+          "preco": 12,
+          "arte": {
+            "tipo": "churros",
+            "cores": [
+              "#c98438",
+              "#5a3320"
+            ],
+            "fundo": "#fdf6ea"
+          }
+        },
+        {
+          "nome": "Nutella",
+          "desc": "Nutella generosa e açúcar de confeiteiro.",
+          "preco": 15,
+          "arte": {
+            "tipo": "churros",
+            "cores": [
+              "#c98438",
+              "#8a4b2a"
+            ],
+            "fundo": "#fdf6ea"
+          },
+          "destaque": 1
+        },
+        {
+          "nome": "Morango",
+          "desc": "Recheio de morango com pedaços de fruta.",
+          "preco": 14,
+          "arte": {
+            "tipo": "churros",
+            "cores": [
+              "#c98438",
+              "#c94a85"
+            ],
+            "fundo": "#fdf6ea"
+          }
+        },
+        {
+          "nome": "Bola de doce de leite",
+          "desc": "Churro em formato de bola, recheio extra.",
+          "preco": 14,
+          "arte": {
+            "tipo": "churros",
+            "cores": [
+              "#d9a35a",
+              "#8a4b2a"
+            ],
+            "fundo": "#fdf6ea"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Extras",
+      "itens": [
+        {
+          "nome": "Doce de leite extra",
+          "desc": "Pote de 60 g para mergulhar.",
+          "preco": 5,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#c98438",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf6ea"
+          }
+        },
+        {
+          "nome": "Calda de chocolate",
+          "desc": "Pote de 60 g de calda quente.",
+          "preco": 5,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#5a3320",
+              "#8a4b2a"
+            ],
+            "fundo": "#fdf6ea"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Café",
+          "desc": "Café coado, 200 ml.",
+          "preco": 6,
+          "arte": {
+            "tipo": "cafe",
+            "cores": [
+              "#6f4a2f",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf6ea"
+          }
+        },
+        {
+          "nome": "Chocolate quente",
+          "desc": "Chocolate cremoso, 300 ml.",
+          "preco": 12,
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#5a3320",
+              "#e8c07a"
+            ],
+            "fundo": "#fdf6ea"
+          }
+        }
+      ]
+    }
+  ]
+}

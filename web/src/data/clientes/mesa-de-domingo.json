@@ -1,0 +1,157 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "brunch",
+  "logo": "/moldes/brunch/logo.svg",
+  "nome": "Mesa de Domingo",
+  "slogan": "Brunch sem pressa, café sem fim",
+  "endereco": "Rua Harmonia, 55 · Vila Madalena, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "25–35 min",
+  "taxa": 6,
+  "horario": {
+    "abre": "08:00",
+    "fecha": "15:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Pratos",
+      "itens": [
+        {
+          "nome": "Panqueca com mel",
+          "desc": "Três panquecas fofas, mel, frutas e manteiga.",
+          "preco": 34,
+          "arte": {
+            "tipo": "panqueca",
+            "cores": [
+              "#d9a35a",
+              "#8a4b2a"
+            ],
+            "fundo": "#fdf8ef"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Ovos benedict",
+          "desc": "Pão brioche, ovo poché e molho holandês.",
+          "preco": 38,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#f1c04f",
+              "#e8c06a"
+            ],
+            "fundo": "#fdf8ef"
+          }
+        },
+        {
+          "nome": "Avocado toast",
+          "desc": "Pão de fermentação, avocado, ovo e pimenta.",
+          "preco": 32,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#4f8f3a",
+              "#d9a35a"
+            ],
+            "fundo": "#fdf8ef"
+          }
+        },
+        {
+          "nome": "Bowl de frutas",
+          "desc": "Frutas da estação, iogurte e granola.",
+          "preco": 26,
+          "arte": {
+            "tipo": "salada",
+            "cores": [
+              "#e8a33a",
+              "#a9d46b"
+            ],
+            "fundo": "#fdf8ef"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Doces",
+      "itens": [
+        {
+          "nome": "Croissant",
+          "desc": "Massa folhada com manteiga, quentinho.",
+          "preco": 14,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#e8c06a",
+              "#c98438"
+            ],
+            "fundo": "#fdf8ef"
+          }
+        },
+        {
+          "nome": "Bolo de banana",
+          "desc": "Fatia de bolo com castanhas e canela.",
+          "preco": 16,
+          "arte": {
+            "tipo": "bolo",
+            "cores": [
+              "#d9a35a",
+              "#8a4b2a"
+            ],
+            "fundo": "#fdf8ef"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Café coado",
+          "desc": "Grão fresco, coado na hora.",
+          "preco": 8,
+          "arte": {
+            "tipo": "cafe",
+            "cores": [
+              "#6f4a2f",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf8ef"
+          }
+        },
+        {
+          "nome": "Cappuccino",
+          "desc": "Espresso, leite vaporizado e cacau.",
+          "preco": 14,
+          "arte": {
+            "tipo": "cafe",
+            "cores": [
+              "#8a4b2a",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf8ef"
+          }
+        },
+        {
+          "nome": "Suco verde",
+          "desc": "Couve, maçã, limão e gengibre.",
+          "preco": 12,
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#4f8f3a",
+              "#a9d46b"
+            ],
+            "fundo": "#fdf8ef"
+          }
+        }
+      ]
+    }
+  ]
+}

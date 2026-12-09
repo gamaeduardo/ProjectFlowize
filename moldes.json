@@ -430,5 +430,437 @@
       "pattern": "/moldes/pastel/pattern.svg",
       "logo": "/moldes/pastel/logo.svg"
     }
+  },
+  {
+    "slug": "dog",
+    "nome": "Dog",
+    "nicho": "Hot dog artesanal",
+    "estrutura": "vitrine",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Pão macio, salsicha na chapa e molho da casa em primeiro plano. Uma vitrine direta, com clima de rua e combos que abrem o apetite.",
+    "cores": {
+      "destaque": "#d94a2f",
+      "textoDestaque": "#fff8ef",
+      "capa": "#1b120d",
+      "fundo": "#fbf4e6",
+      "texto": "#241610",
+      "superficie": "#f3e3c8"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "20px",
+    "arte": {
+      "hero": "/moldes/dog/hero.svg",
+      "pattern": "/moldes/dog/pattern.svg",
+      "logo": "/moldes/dog/logo.svg"
+    }
+  },
+  {
+    "slug": "churrasco",
+    "nome": "Churrasco",
+    "nicho": "Espetinhos e churrasco",
+    "estrutura": "vitrine",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Brasa, espeto e porção para dividir. Uma vitrine rústica, com fotos quentes e o clima de fim de semana na mesa.",
+    "cores": {
+      "destaque": "#b5452f",
+      "textoDestaque": "#fff7ea",
+      "capa": "#1a120d",
+      "fundo": "#f7f1e8",
+      "texto": "#241812",
+      "superficie": "#ece0cf"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "8px",
+    "arte": {
+      "hero": "/moldes/churrasco/hero.svg",
+      "pattern": "/moldes/churrasco/pattern.svg",
+      "logo": "/moldes/churrasco/logo.svg"
+    }
+  },
+  {
+    "slug": "mar",
+    "nome": "Mar",
+    "nicho": "Peixaria e frutos do mar",
+    "estrutura": "vitrine",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Peixe fresco, marisco e uma paleta de água. A vitrine certa para quem vende o que chegou do mar naquela manhã.",
+    "cores": {
+      "destaque": "#127a8a",
+      "textoDestaque": "#f4fcfd",
+      "capa": "#0d2a33",
+      "fundo": "#f2f7f8",
+      "texto": "#0f2b30",
+      "superficie": "#dcebee"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "22px",
+    "arte": {
+      "hero": "/moldes/mar/hero.svg",
+      "pattern": "/moldes/mar/pattern.svg",
+      "logo": "/moldes/mar/logo.svg"
+    }
+  },
+  {
+    "slug": "esfiha",
+    "nome": "Esfiha",
+    "nicho": "Esfiharia e comida árabe",
+    "estrutura": "vitrine",
+    "pacote": "simples",
+    "pronto": true,
+    "descricao": "Massa aberta, recheio generoso e o ritmo de uma esfiharia de bairro. Uma vitrine calorosa para quem vende rápido e bem.",
+    "cores": {
+      "destaque": "#a3502f",
+      "textoDestaque": "#fff8ef",
+      "capa": "#2a1b12",
+      "fundo": "#fbf4e7",
+      "texto": "#261a11",
+      "superficie": "#f0e2cc"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "16px",
+    "arte": {
+      "hero": "/moldes/esfiha/hero.svg",
+      "pattern": "/moldes/esfiha/pattern.svg",
+      "logo": "/moldes/esfiha/logo.svg"
+    }
+  },
+  {
+    "slug": "bistro",
+    "nome": "Bistrô",
+    "nicho": "Bistrô e cozinha francesa",
+    "estrutura": "revista",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Menu de bistrô, com entradas, pratos e sobremesas bem separados. Leitura calma, tipografia com sotaque e clima de jantar longo.",
+    "cores": {
+      "destaque": "#8c2f39",
+      "textoDestaque": "#fff8f4",
+      "capa": "#1b1416",
+      "fundo": "#faf6f1",
+      "texto": "#241a1c",
+      "superficie": "#efe4da"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "6px",
+    "arte": {
+      "hero": "/moldes/bistro/hero.svg",
+      "pattern": "/moldes/bistro/pattern.svg",
+      "logo": "/moldes/bistro/logo.svg"
+    }
+  },
+  {
+    "slug": "chocolate",
+    "nome": "Chocolate",
+    "nicho": "Chocolateria artesanal",
+    "estrutura": "revista",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Barras, trufas e cacau em pequenos lotes. Um menu editorial, escuro e macio, para quem vende chocolate como quem conta uma história.",
+    "cores": {
+      "destaque": "#7a4630",
+      "textoDestaque": "#fff8f1",
+      "capa": "#20130e",
+      "fundo": "#f8f0e9",
+      "texto": "#2a1812",
+      "superficie": "#eeddd0"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "18px",
+    "arte": {
+      "hero": "/moldes/chocolate/hero.svg",
+      "pattern": "/moldes/chocolate/pattern.svg",
+      "logo": "/moldes/chocolate/logo.svg"
+    }
+  },
+  {
+    "slug": "emporio",
+    "nome": "Empório",
+    "nicho": "Empório, queijos e vinhos",
+    "estrutura": "revista",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Queijos, vinhos e tábuas para dividir. Um menu de empório, com leitura de carta e a calma de quem escolhe uma garrafa sem pressa.",
+    "cores": {
+      "destaque": "#6a7a3a",
+      "textoDestaque": "#fbfaf3",
+      "capa": "#1a1c14",
+      "fundo": "#f7f5ee",
+      "texto": "#23251a",
+      "superficie": "#e8e5d5"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "4px",
+    "arte": {
+      "hero": "/moldes/emporio/hero.svg",
+      "pattern": "/moldes/emporio/pattern.svg",
+      "logo": "/moldes/emporio/logo.svg"
+    }
+  },
+  {
+    "slug": "brunch",
+    "nome": "Brunch",
+    "nicho": "Brunch e café da manhã",
+    "estrutura": "revista",
+    "pacote": "simples",
+    "pronto": true,
+    "descricao": "Panquecas, ovos e café sem pressa. Um menu de brunch com leitura leve e fotos que fazem a manhã começar mais devagar.",
+    "cores": {
+      "destaque": "#c9762b",
+      "textoDestaque": "#fffaf0",
+      "capa": "#2a2119",
+      "fundo": "#fdf8ef",
+      "texto": "#2b2118",
+      "superficie": "#f4e8d3"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "24px",
+    "arte": {
+      "hero": "/moldes/brunch/hero.svg",
+      "pattern": "/moldes/brunch/pattern.svg",
+      "logo": "/moldes/brunch/logo.svg"
+    }
+  },
+  {
+    "slug": "suco",
+    "nome": "Suco",
+    "nicho": "Sucos e vitaminas",
+    "estrutura": "lista",
+    "pacote": "simples",
+    "pronto": true,
+    "descricao": "Fruta batida na hora e uma lista curta para pedir no balcão. Cores vivas, leitura rápida e tamanhos claros.",
+    "cores": {
+      "destaque": "#3f8f29",
+      "textoDestaque": "#fbfff7",
+      "capa": "#14301a",
+      "fundo": "#f7fbf3",
+      "texto": "#1b2a17",
+      "superficie": "#e6f1da"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "16px",
+    "arte": {
+      "hero": "/moldes/suco/hero.svg",
+      "pattern": "/moldes/suco/pattern.svg",
+      "logo": "/moldes/suco/logo.svg"
+    }
+  },
+  {
+    "slug": "crepe",
+    "nome": "Crepe",
+    "nicho": "Creperia",
+    "estrutura": "lista",
+    "pacote": "simples",
+    "pronto": true,
+    "descricao": "Crepe fininho, doce ou salgado, com recheio até a borda. Uma lista enxuta para quem pede na rua e come andando.",
+    "cores": {
+      "destaque": "#b56234",
+      "textoDestaque": "#fff9f2",
+      "capa": "#241711",
+      "fundo": "#fbf6ef",
+      "texto": "#261a13",
+      "superficie": "#efe2d2"
+    },
+    "fontes": {
+      "titulo": "Georgia, \"Times New Roman\", serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "14px",
+    "arte": {
+      "hero": "/moldes/crepe/hero.svg",
+      "pattern": "/moldes/crepe/pattern.svg",
+      "logo": "/moldes/crepe/logo.svg"
+    }
+  },
+  {
+    "slug": "churros",
+    "nome": "Churros",
+    "nicho": "Churreria",
+    "estrutura": "lista",
+    "pacote": "simples",
+    "pronto": true,
+    "descricao": "Churros na hora, açúcar por cima e recheio até o fim. Uma lista curta, doce e direta, feita para a fila da praça.",
+    "cores": {
+      "destaque": "#a85a2a",
+      "textoDestaque": "#fff9ee",
+      "capa": "#26160f",
+      "fundo": "#fdf6ea",
+      "texto": "#2a1a10",
+      "superficie": "#f4e3c8"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "20px",
+    "arte": {
+      "hero": "/moldes/churros/hero.svg",
+      "pattern": "/moldes/churros/pattern.svg",
+      "logo": "/moldes/churros/logo.svg"
+    }
+  },
+  {
+    "slug": "tapioca",
+    "nome": "Tapioca",
+    "nicho": "Tapiocaria",
+    "estrutura": "lista",
+    "pacote": "simples",
+    "pronto": true,
+    "descricao": "Tapioca fresquinha, dobra na hora e recheio caprichado. Uma lista leve, com clima de feira e pedido rápido.",
+    "cores": {
+      "destaque": "#4b7f52",
+      "textoDestaque": "#fbfdf7",
+      "capa": "#1d2a1e",
+      "fundo": "#f7f9f1",
+      "texto": "#21301f",
+      "superficie": "#e6ecda"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "12px",
+    "arte": {
+      "hero": "/moldes/tapioca/hero.svg",
+      "pattern": "/moldes/tapioca/pattern.svg",
+      "logo": "/moldes/tapioca/logo.svg"
+    }
+  },
+  {
+    "slug": "cerveja",
+    "nome": "Cerveja",
+    "nicho": "Cervejaria artesanal",
+    "estrutura": "balcao",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Chope na torneira, petisco na mesa e pedido de pé. Um balcão com personalidade de bar artesanal, feito para girar rápido.",
+    "cores": {
+      "destaque": "#c58a24",
+      "textoDestaque": "#fff9ec",
+      "capa": "#1b150d",
+      "fundo": "#faf6ec",
+      "texto": "#251b10",
+      "superficie": "#efe3cd"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "10px",
+    "arte": {
+      "hero": "/moldes/cerveja/hero.svg",
+      "pattern": "/moldes/cerveja/pattern.svg",
+      "logo": "/moldes/cerveja/logo.svg"
+    }
+  },
+  {
+    "slug": "conveniencia",
+    "nome": "Conveniência",
+    "nicho": "Conveniência de bairro",
+    "estrutura": "balcao",
+    "pacote": "simples",
+    "pronto": true,
+    "descricao": "O essencial na hora em que o cliente precisa. Cards compactos, categorias claras e um ritmo de balcão que não para.",
+    "cores": {
+      "destaque": "#2f6fbe",
+      "textoDestaque": "#f8fbff",
+      "capa": "#101a2a",
+      "fundo": "#f5f8fc",
+      "texto": "#172333",
+      "superficie": "#e3eaf4"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "14px",
+    "arte": {
+      "hero": "/moldes/conveniencia/hero.svg",
+      "pattern": "/moldes/conveniencia/pattern.svg",
+      "logo": "/moldes/conveniencia/logo.svg"
+    }
+  },
+  {
+    "slug": "milkshake",
+    "nome": "Milkshake",
+    "nicho": "Milkshakes e sorvetes",
+    "estrutura": "balcao",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Sorvete cremoso, calda generosa e copo alto. Um balcão colorido, feito para pedir de pé e fotografar antes do primeiro gole.",
+    "cores": {
+      "destaque": "#c94a85",
+      "textoDestaque": "#fff8fb",
+      "capa": "#2a1620",
+      "fundo": "#fdf5f9",
+      "texto": "#2c1a23",
+      "superficie": "#f6e3ec"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "22px",
+    "arte": {
+      "hero": "/moldes/milkshake/hero.svg",
+      "pattern": "/moldes/milkshake/pattern.svg",
+      "logo": "/moldes/milkshake/logo.svg"
+    }
+  },
+  {
+    "slug": "salgados",
+    "nome": "Salgados",
+    "nicho": "Salgaderia e festas",
+    "estrutura": "balcao",
+    "pacote": "completo",
+    "pronto": true,
+    "descricao": "Coxinha, quibe e cento para festa. Um balcão quentinho, com pedido rápido e aquele cheiro de salgado saindo do forno.",
+    "cores": {
+      "destaque": "#b5452f",
+      "textoDestaque": "#fff8f1",
+      "capa": "#241410",
+      "fundo": "#fbf5ee",
+      "texto": "#261812",
+      "superficie": "#efe0d0"
+    },
+    "fontes": {
+      "titulo": "\"Bricolage Grotesque\", \"Instrument Sans\", sans-serif",
+      "texto": "\"Instrument Sans\", system-ui, sans-serif"
+    },
+    "raio": "12px",
+    "arte": {
+      "hero": "/moldes/salgados/hero.svg",
+      "pattern": "/moldes/salgados/pattern.svg",
+      "logo": "/moldes/salgados/logo.svg"
+    }
   }
 ]

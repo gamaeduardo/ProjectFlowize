@@ -1,0 +1,210 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "churrasco",
+  "logo": "/moldes/churrasco/logo.svg",
+  "nome": "Casa do Espeto",
+  "slogan": "Espetinho na brasa e cerveja gelada",
+  "endereco": "Av. do Contorno, 1400 · Savassi, Belo Horizonte",
+  "whatsapp": "5511999999999",
+  "tempo": "30–45 min",
+  "taxa": 7,
+  "horario": {
+    "abre": "18:00",
+    "fecha": "23:30"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Espetinhos",
+      "itens": [
+        {
+          "nome": "Espeto de carne",
+          "desc": "Alcatra em cubos, sal grosso e farofa da casa.",
+          "preco": 16,
+          "arte": {
+            "tipo": "espeto",
+            "cores": [
+              "#8f3b25",
+              "#5a2a1a"
+            ],
+            "fundo": "#f7f1e8"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Frango com bacon",
+          "desc": "Peito de frango, bacon e molho de alho.",
+          "preco": 14,
+          "arte": {
+            "tipo": "espeto",
+            "cores": [
+              "#c98438",
+              "#a3412c"
+            ],
+            "fundo": "#f7f1e8"
+          },
+          "destaque": 1
+        },
+        {
+          "nome": "Linguiça artesanal",
+          "desc": "Linguiça de porco, na brasa, com vinagrete.",
+          "preco": 15,
+          "arte": {
+            "tipo": "espeto",
+            "cores": [
+              "#a3412c",
+              "#7a2f20"
+            ],
+            "fundo": "#f7f1e8"
+          }
+        },
+        {
+          "nome": "Queijo coalho",
+          "desc": "Coalho grelhado com melaço de cana.",
+          "preco": 13,
+          "arte": {
+            "tipo": "espeto",
+            "cores": [
+              "#e8c06a",
+              "#c98438"
+            ],
+            "fundo": "#f7f1e8"
+          },
+          "etiqueta": "vegano"
+        },
+        {
+          "nome": "Legumes na brasa",
+          "desc": "Abobrinha, berinjela, pimentão e cebola.",
+          "preco": 12,
+          "arte": {
+            "tipo": "espeto",
+            "cores": [
+              "#4f8f3a",
+              "#b5452f"
+            ],
+            "fundo": "#f7f1e8"
+          }
+        },
+        {
+          "nome": "Pão de alho",
+          "desc": "Pão francês com manteiga de alho e ervas.",
+          "preco": 10,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#d9a35a",
+              "#f1c04f"
+            ],
+            "fundo": "#f7f1e8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Para dividir",
+      "itens": [
+        {
+          "nome": "Costela com mandioca",
+          "desc": "Costela desfiada, mandioca cozida e cheiro-verde.",
+          "preco": 52,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#7a3b2a",
+              "#e8c06a"
+            ],
+            "fundo": "#f7f1e8"
+          },
+          "porcao": "3 pessoas"
+        },
+        {
+          "nome": "Feijão tropeiro",
+          "desc": "Feijão, farinha, linguiça, ovo e couve.",
+          "preco": 28,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#8a4b2a",
+              "#a9d46b"
+            ],
+            "fundo": "#f7f1e8"
+          },
+          "porcao": "2 pessoas"
+        },
+        {
+          "nome": "Farofa da casa",
+          "desc": "Farinha dourada com bacon e cebola.",
+          "preco": 12,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#e8c06a",
+              "#b56a45"
+            ],
+            "fundo": "#f7f1e8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Chope artesanal",
+          "desc": "Pilsen da casa, tirado na hora.",
+          "arte": {
+            "tipo": "cerveja",
+            "cores": [
+              "#c58a24",
+              "#f6e7c8"
+            ],
+            "fundo": "#f7f1e8"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              12
+            ],
+            [
+              "500 ml",
+              18
+            ]
+          ]
+        },
+        {
+          "nome": "Refrigerante",
+          "desc": "Lata 350 ml.",
+          "preco": 7,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c0392b",
+              "#f3e3c8"
+            ],
+            "fundo": "#f7f1e8"
+          }
+        },
+        {
+          "nome": "Limonada",
+          "desc": "Limão, açúcar e gelo, 500 ml.",
+          "preco": 10,
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#a9d46b",
+              "#f6e7c8"
+            ],
+            "fundo": "#f7f1e8"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true
+}

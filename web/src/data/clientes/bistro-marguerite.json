@@ -1,0 +1,159 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "bistro",
+  "logo": "/moldes/bistro/logo.svg",
+  "nome": "Bistrô Marguerite",
+  "slogan": "Cozinha francesa de bairro, sem cerimônia",
+  "endereco": "Rua das Palmeiras, 210 · Pinheiros, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "40–55 min",
+  "taxa": 9,
+  "horario": {
+    "abre": "18:00",
+    "fecha": "23:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Entradas",
+      "itens": [
+        {
+          "nome": "Sopa de cebola",
+          "desc": "Cebolas caramelizadas, caldo escuro e crouton com queijo.",
+          "preco": 34,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#a85a2a",
+              "#e8c06a"
+            ],
+            "fundo": "#faf6f1"
+          }
+        },
+        {
+          "nome": "Steak tartare",
+          "desc": "Carne picada na hora, mostarda dijon, alcaparras e gema.",
+          "preco": 46,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#8c2f39",
+              "#f1c04f"
+            ],
+            "fundo": "#faf6f1"
+          }
+        },
+        {
+          "nome": "Salada de endívias",
+          "desc": "Endívias, pera, nozes e queijo azul.",
+          "preco": 32,
+          "arte": {
+            "tipo": "salada",
+            "cores": [
+              "#a9d46b",
+              "#e8c06a"
+            ],
+            "fundo": "#faf6f1"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Pratos",
+      "itens": [
+        {
+          "nome": "Steak frites",
+          "desc": "Bife com manteiga de ervas, batata frita fina e salada.",
+          "preco": 68,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#7a3b2a",
+              "#e8c06a"
+            ],
+            "fundo": "#faf6f1"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Coq au vin",
+          "desc": "Frango cozido no vinho tinto, cogumelos e batata.",
+          "preco": 62,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#8c2f39",
+              "#e8c06a"
+            ],
+            "fundo": "#faf6f1"
+          }
+        },
+        {
+          "nome": "Risoto de cogumelos",
+          "desc": "Arroz arbóreo, cogumelos, parmesão e tomilho.",
+          "preco": 56,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#8a4b2a",
+              "#f4efe7"
+            ],
+            "fundo": "#faf6f1"
+          },
+          "etiqueta": "vegano"
+        },
+        {
+          "nome": "Peixe com manteiga de ervas",
+          "desc": "Peixe do dia, purê de batata e legumes.",
+          "preco": 64,
+          "arte": {
+            "tipo": "peixe",
+            "cores": [
+              "#7fa8b0",
+              "#f1d06a"
+            ],
+            "fundo": "#faf6f1"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Sobremesas",
+      "itens": [
+        {
+          "nome": "Crème brûlée",
+          "desc": "Creme de baunilha com casquinha de açúcar queimado.",
+          "preco": 26,
+          "arte": {
+            "tipo": "doce",
+            "cores": [
+              "#f1c04f",
+              "#8a4b2a"
+            ],
+            "fundo": "#faf6f1"
+          }
+        },
+        {
+          "nome": "Tarte tatin",
+          "desc": "Maçã caramelizada, massa folhada e creme fresco.",
+          "preco": 28,
+          "arte": {
+            "tipo": "bolo",
+            "cores": [
+              "#c98438",
+              "#8a4b2a"
+            ],
+            "fundo": "#faf6f1"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true
+}

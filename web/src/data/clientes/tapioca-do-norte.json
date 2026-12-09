@@ -1,0 +1,173 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "tapioca",
+  "logo": "/moldes/tapioca/logo.svg",
+  "nome": "Tapioca do Norte",
+  "slogan": "Tapioca fresquinha, recheio caprichado",
+  "endereco": "Rua do Sol, 23 · Boa Vista, Recife",
+  "whatsapp": "5511999999999",
+  "tempo": "15–25 min",
+  "taxa": 4,
+  "horario": {
+    "abre": "07:00",
+    "fecha": "20:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Tapiocas salgadas",
+      "itens": [
+        {
+          "nome": "Queijo coalho",
+          "desc": "Queijo coalho derretido e orégano.",
+          "preco": 14,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#e8c06a"
+            ],
+            "fundo": "#f7f9f1"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Carne seca com queijo",
+          "desc": "Carne seca desfiada, queijo e cebola.",
+          "preco": 20,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#8a4b2a"
+            ],
+            "fundo": "#f7f9f1"
+          },
+          "destaque": 1
+        },
+        {
+          "nome": "Frango com catupiry",
+          "desc": "Frango desfiado e catupiry.",
+          "preco": 18,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#d9a35a"
+            ],
+            "fundo": "#f7f9f1"
+          }
+        },
+        {
+          "nome": "Bacon com cheddar",
+          "desc": "Bacon crocante e cheddar cremoso.",
+          "preco": 19,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#c98438"
+            ],
+            "fundo": "#f7f9f1"
+          }
+        },
+        {
+          "nome": "Vegetariana",
+          "desc": "Tomate, queijo, orégano e manjericão.",
+          "preco": 15,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#a9d46b"
+            ],
+            "fundo": "#f7f9f1"
+          },
+          "etiqueta": "vegano"
+        }
+      ]
+    },
+    {
+      "nome": "Tapiocas doces",
+      "itens": [
+        {
+          "nome": "Leite condensado com coco",
+          "desc": "Leite condensado e coco fresco ralado.",
+          "preco": 15,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#f4e8d3"
+            ],
+            "fundo": "#f7f9f1"
+          },
+          "destaque": 1
+        },
+        {
+          "nome": "Nutella",
+          "desc": "Nutella e morango.",
+          "preco": 18,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#8a4b2a"
+            ],
+            "fundo": "#f7f9f1"
+          }
+        },
+        {
+          "nome": "Banana com canela",
+          "desc": "Banana, canela e mel.",
+          "preco": 14,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#e8c06a"
+            ],
+            "fundo": "#f7f9f1"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Café",
+          "desc": "Café coado, 200 ml.",
+          "preco": 6,
+          "arte": {
+            "tipo": "cafe",
+            "cores": [
+              "#6f4a2f",
+              "#f4e8d3"
+            ],
+            "fundo": "#f7f9f1"
+          }
+        },
+        {
+          "nome": "Suco de caju",
+          "desc": "Caju batido na hora, 400 ml.",
+          "preco": 9,
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8a33a",
+              "#f6c46a"
+            ],
+            "fundo": "#f7f9f1"
+          }
+        }
+      ]
+    }
+  ]
+}

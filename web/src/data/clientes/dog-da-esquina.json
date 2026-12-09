@@ -1,0 +1,209 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "dog",
+  "logo": "/moldes/dog/logo.svg",
+  "nome": "Dog da Esquina",
+  "slogan": "Cachorro-quente artesanal, sem frescura",
+  "endereco": "Rua Aurora, 210 · Centro, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "20–30 min",
+  "taxa": 5,
+  "horario": {
+    "abre": "18:00",
+    "fecha": "00:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Dogs",
+      "itens": [
+        {
+          "nome": "Clássico da Esquina",
+          "desc": "Pão brioche, salsicha alemã, purê, milho, batata palha e molho da casa.",
+          "preco": 22,
+          "arte": {
+            "tipo": "hotdog",
+            "cores": [
+              "#a3412c",
+              "#f1c04f"
+            ],
+            "fundo": "#fbf4e6"
+          },
+          "destaque": 1,
+          "etiqueta": "popular",
+          "adicionais": [
+            {
+              "nome": "Cheddar",
+              "preco": 4
+            },
+            {
+              "nome": "Bacon",
+              "preco": 6
+            },
+            {
+              "nome": "Ovo",
+              "preco": 3
+            }
+          ]
+        },
+        {
+          "nome": "Dog do Chef",
+          "desc": "Salsicha artesanal, cheddar cremoso, cebola crispy e bacon tostado.",
+          "preco": 29,
+          "arte": {
+            "tipo": "hotdog",
+            "cores": [
+              "#8f3b25",
+              "#e8a33a"
+            ],
+            "fundo": "#f7e8d3"
+          },
+          "destaque": 1,
+          "etiqueta": "novo"
+        },
+        {
+          "nome": "Dog Vegano",
+          "desc": "Salsicha de grão-de-bico, cebola caramelizada, rúcula e maionese vegana.",
+          "preco": 26,
+          "arte": {
+            "tipo": "hotdog",
+            "cores": [
+              "#7a5a2a",
+              "#a9d46b"
+            ],
+            "fundo": "#f3ead6"
+          },
+          "etiqueta": "vegano"
+        },
+        {
+          "nome": "Dog Duplo",
+          "desc": "Duas salsichas, queijo prato, cebola e molho especial no pão australiano.",
+          "arte": {
+            "tipo": "hotdog",
+            "cores": [
+              "#a3412c",
+              "#d9a35a"
+            ],
+            "fundo": "#f7e8d3"
+          },
+          "opcoes": [
+            [
+              "Simples",
+              34
+            ],
+            [
+              "Com batata",
+              42
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Acompanhamentos",
+      "itens": [
+        {
+          "nome": "Batata rústica",
+          "desc": "Batatas com casca, alecrim e maionese da casa.",
+          "preco": 16,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#e8c06a",
+              "#b56a45"
+            ],
+            "fundo": "#f7e8d3"
+          },
+          "porcao": "2 pessoas",
+          "adicionais": [
+            {
+              "nome": "Cheddar",
+              "preco": 5
+            },
+            {
+              "nome": "Bacon",
+              "preco": 6
+            }
+          ]
+        },
+        {
+          "nome": "Onion rings",
+          "desc": "Anéis de cebola empanados, crocantes e com molho barbecue.",
+          "preco": 18,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#e8c06a",
+              "#a3412c"
+            ],
+            "fundo": "#f7e8d3"
+          },
+          "porcao": "2 pessoas"
+        },
+        {
+          "nome": "Nuggets da casa",
+          "desc": "Frango empanado na hora, com molho de mel e mostarda.",
+          "preco": 15,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#d9a35a",
+              "#f1c04f"
+            ],
+            "fundo": "#f7e8d3"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Refrigerante",
+          "desc": "Lata 350 ml, gelada.",
+          "preco": 7,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c0392b",
+              "#f3e3c8"
+            ],
+            "fundo": "#f7e8d3"
+          }
+        },
+        {
+          "nome": "Suco de laranja",
+          "desc": "Laranja espremida na hora, 400 ml.",
+          "preco": 9,
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8a33a",
+              "#f6c46a"
+            ],
+            "fundo": "#f7e8d3"
+          }
+        },
+        {
+          "nome": "Cerveja long neck",
+          "desc": "Puro malte, 355 ml.",
+          "preco": 12,
+          "arte": {
+            "tipo": "cerveja",
+            "cores": [
+              "#c58a24",
+              "#f6e7c8"
+            ],
+            "fundo": "#f7e8d3"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true
+}

@@ -1,0 +1,217 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "milkshake",
+  "logo": "/moldes/milkshake/logo.svg",
+  "nome": "Milkshake & Cia",
+  "slogan": "Sorvete cremoso, calda generosa",
+  "endereco": "Av. Beira-Mar, 500 · Boa Viagem, Recife",
+  "whatsapp": "5511999999999",
+  "tempo": "15–25 min",
+  "taxa": 6,
+  "horario": {
+    "abre": "12:00",
+    "fecha": "23:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Milkshakes",
+      "itens": [
+        {
+          "nome": "Chocolate",
+          "desc": "Sorvete de chocolate, calda e chantilly.",
+          "arte": {
+            "tipo": "milkshake",
+            "cores": [
+              "#8a4b2a",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf5f9"
+          },
+          "destaque": 1,
+          "etiqueta": "popular",
+          "opcoes": [
+            [
+              "400 ml",
+              18
+            ],
+            [
+              "600 ml",
+              24
+            ]
+          ]
+        },
+        {
+          "nome": "Morango",
+          "desc": "Sorvete de morango e morangos frescos.",
+          "arte": {
+            "tipo": "milkshake",
+            "cores": [
+              "#c94a85",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf5f9"
+          },
+          "opcoes": [
+            [
+              "400 ml",
+              18
+            ],
+            [
+              "600 ml",
+              24
+            ]
+          ]
+        },
+        {
+          "nome": "Baunilha",
+          "desc": "Sorvete de baunilha e calda de caramelo.",
+          "arte": {
+            "tipo": "milkshake",
+            "cores": [
+              "#e8c06a",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf5f9"
+          },
+          "opcoes": [
+            [
+              "400 ml",
+              17
+            ],
+            [
+              "600 ml",
+              23
+            ]
+          ]
+        },
+        {
+          "nome": "Oreo",
+          "desc": "Sorvete de baunilha com biscoito triturado.",
+          "arte": {
+            "tipo": "milkshake",
+            "cores": [
+              "#4a3a36",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf5f9"
+          },
+          "destaque": 1,
+          "opcoes": [
+            [
+              "400 ml",
+              21
+            ],
+            [
+              "600 ml",
+              27
+            ]
+          ]
+        },
+        {
+          "nome": "Caramelo salgado",
+          "desc": "Sorvete de baunilha, caramelo e flor de sal.",
+          "arte": {
+            "tipo": "milkshake",
+            "cores": [
+              "#c98438",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf5f9"
+          },
+          "opcoes": [
+            [
+              "400 ml",
+              20
+            ],
+            [
+              "600 ml",
+              26
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Sorvetes",
+      "itens": [
+        {
+          "nome": "Casquinha",
+          "desc": "Uma bola com casquinha crocante.",
+          "preco": 9,
+          "arte": {
+            "tipo": "sorvete",
+            "cores": [
+              "#f4e8d3",
+              "#8a4b2a"
+            ],
+            "fundo": "#fdf5f9"
+          }
+        },
+        {
+          "nome": "Sundae",
+          "desc": "Duas bolas, calda e granulado.",
+          "preco": 16,
+          "arte": {
+            "tipo": "sorvete",
+            "cores": [
+              "#c94a85",
+              "#f4e8d3"
+            ],
+            "fundo": "#fdf5f9"
+          }
+        },
+        {
+          "nome": "Pote 500 ml",
+          "desc": "Sorvete artesanal para levar.",
+          "preco": 28,
+          "arte": {
+            "tipo": "sorvete",
+            "cores": [
+              "#e8c06a",
+              "#8a4b2a"
+            ],
+            "fundo": "#fdf5f9"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Extras",
+      "itens": [
+        {
+          "nome": "Chantilly",
+          "desc": "Porção extra de chantilly.",
+          "preco": 4,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#f4e8d3",
+              "#fdf5f9"
+            ],
+            "fundo": "#fdf5f9"
+          }
+        },
+        {
+          "nome": "Calda extra",
+          "desc": "Chocolate, morango ou caramelo.",
+          "preco": 4,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#8a4b2a",
+              "#c94a85"
+            ],
+            "fundo": "#fdf5f9"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true
+}

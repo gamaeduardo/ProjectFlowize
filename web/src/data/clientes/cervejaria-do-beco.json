@@ -1,0 +1,211 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "cerveja",
+  "logo": "/moldes/cerveja/logo.svg",
+  "nome": "Cervejaria do Beco",
+  "slogan": "Chope artesanal e petisco de boteco",
+  "endereco": "Rua do Beco, 40 · Vila Madalena, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "20–35 min",
+  "taxa": 6,
+  "horario": {
+    "abre": "17:00",
+    "fecha": "01:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Chope",
+      "itens": [
+        {
+          "nome": "Pilsen",
+          "desc": "Leve, seco e refrescante.",
+          "arte": {
+            "tipo": "cerveja",
+            "cores": [
+              "#d9a02a",
+              "#f6e7c8"
+            ],
+            "fundo": "#faf6ec"
+          },
+          "destaque": 1,
+          "etiqueta": "popular",
+          "opcoes": [
+            [
+              "300 ml",
+              12
+            ],
+            [
+              "500 ml",
+              18
+            ]
+          ]
+        },
+        {
+          "nome": "IPA",
+          "desc": "Lúpulo cítrico e amargor marcado.",
+          "arte": {
+            "tipo": "cerveja",
+            "cores": [
+              "#c58a24",
+              "#e8c06a"
+            ],
+            "fundo": "#faf6ec"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              15
+            ],
+            [
+              "500 ml",
+              22
+            ]
+          ]
+        },
+        {
+          "nome": "Weiss",
+          "desc": "Trigo, banana e cravo.",
+          "arte": {
+            "tipo": "cerveja",
+            "cores": [
+              "#e8c06a",
+              "#f4e8d3"
+            ],
+            "fundo": "#faf6ec"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              14
+            ],
+            [
+              "500 ml",
+              21
+            ]
+          ]
+        },
+        {
+          "nome": "Porter",
+          "desc": "Maltado, cacau e café.",
+          "arte": {
+            "tipo": "cerveja",
+            "cores": [
+              "#5a3320",
+              "#c98438"
+            ],
+            "fundo": "#faf6ec"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              15
+            ],
+            [
+              "500 ml",
+              22
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Petiscos",
+      "itens": [
+        {
+          "nome": "Bolinho de bacalhau",
+          "desc": "Seis unidades com limão e aioli.",
+          "preco": 38,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#e8c06a",
+              "#4f8f3a"
+            ],
+            "fundo": "#faf6ec"
+          },
+          "destaque": 1,
+          "porcao": "2 pessoas"
+        },
+        {
+          "nome": "Batata com cheddar",
+          "desc": "Batata rústica, cheddar e bacon.",
+          "preco": 32,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#e8c06a",
+              "#c98438"
+            ],
+            "fundo": "#faf6ec"
+          },
+          "porcao": "2 pessoas"
+        },
+        {
+          "nome": "Calabresa acebolada",
+          "desc": "Calabresa fatiada, cebola e pão.",
+          "preco": 34,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#a3412c",
+              "#e8c06a"
+            ],
+            "fundo": "#faf6ec"
+          },
+          "porcao": "2 pessoas"
+        },
+        {
+          "nome": "Amendoim da casa",
+          "desc": "Amendoim torrado com páprica.",
+          "preco": 12,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#d9a35a",
+              "#8a4b2a"
+            ],
+            "fundo": "#faf6ec"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Garrafas",
+      "itens": [
+        {
+          "nome": "Long neck",
+          "desc": "Pilsen gelada, 355 ml.",
+          "preco": 12,
+          "arte": {
+            "tipo": "cerveja",
+            "cores": [
+              "#d9a02a",
+              "#f6e7c8"
+            ],
+            "fundo": "#faf6ec"
+          }
+        },
+        {
+          "nome": "Refrigerante",
+          "desc": "Lata 350 ml.",
+          "preco": 7,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c0392b",
+              "#f3e3c8"
+            ],
+            "fundo": "#faf6ec"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true
+}

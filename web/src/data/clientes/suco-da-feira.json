@@ -1,0 +1,264 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "suco",
+  "logo": "/moldes/suco/logo.svg",
+  "nome": "Suco da Feira",
+  "slogan": "Fruta batida na hora, sem açúcar",
+  "endereco": "Rua da Feira, 12 · Centro, Recife",
+  "whatsapp": "5511999999999",
+  "tempo": "15–25 min",
+  "taxa": 4,
+  "horario": {
+    "abre": "07:00",
+    "fecha": "18:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Sucos",
+      "itens": [
+        {
+          "nome": "Laranja",
+          "desc": "Laranja pera espremida na hora.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8a33a",
+              "#f6c46a"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "destaque": 1,
+          "etiqueta": "popular",
+          "opcoes": [
+            [
+              "300 ml",
+              8
+            ],
+            [
+              "500 ml",
+              12
+            ]
+          ]
+        },
+        {
+          "nome": "Abacaxi com hortelã",
+          "desc": "Abacaxi, hortelã e gelo.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8d06a",
+              "#a9d46b"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              9
+            ],
+            [
+              "500 ml",
+              13
+            ]
+          ]
+        },
+        {
+          "nome": "Acerola",
+          "desc": "Acerola batida com água e gelo.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#c0392b",
+              "#e0783a"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              9
+            ],
+            [
+              "500 ml",
+              13
+            ]
+          ]
+        },
+        {
+          "nome": "Maracujá",
+          "desc": "Maracujá fresco com sementes.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8c06a",
+              "#f1c04f"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              9
+            ],
+            [
+              "500 ml",
+              13
+            ]
+          ]
+        },
+        {
+          "nome": "Melancia",
+          "desc": "Melancia gelada, sem água.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e0783a",
+              "#a9d46b"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              8
+            ],
+            [
+              "500 ml",
+              12
+            ]
+          ]
+        },
+        {
+          "nome": "Verde",
+          "desc": "Couve, maçã, limão e gengibre.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#4f8f3a",
+              "#a9d46b"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              10
+            ],
+            [
+              "500 ml",
+              14
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Vitaminas",
+      "itens": [
+        {
+          "nome": "Banana com aveia",
+          "desc": "Banana, aveia e leite gelado.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8c06a",
+              "#f4e8d3"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              11
+            ],
+            [
+              "500 ml",
+              15
+            ]
+          ]
+        },
+        {
+          "nome": "Mamão",
+          "desc": "Mamão, laranja e mel.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8a33a",
+              "#f6c46a"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              11
+            ],
+            [
+              "500 ml",
+              15
+            ]
+          ]
+        },
+        {
+          "nome": "Morango",
+          "desc": "Morango, iogurte e leite.",
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#c94a85",
+              "#f4e8d3"
+            ],
+            "fundo": "#f7fbf3"
+          },
+          "opcoes": [
+            [
+              "300 ml",
+              12
+            ],
+            [
+              "500 ml",
+              16
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Lanches",
+      "itens": [
+        {
+          "nome": "Pão de queijo",
+          "desc": "Três unidades quentinhas.",
+          "preco": 9,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#f1c04f",
+              "#b57a17"
+            ],
+            "fundo": "#f7fbf3"
+          }
+        },
+        {
+          "nome": "Tapioca de queijo",
+          "desc": "Tapioca fininha com queijo coalho.",
+          "preco": 12,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#f4efe7",
+              "#e8c06a"
+            ],
+            "fundo": "#f7fbf3"
+          }
+        }
+      ]
+    }
+  ]
+}

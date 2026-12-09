@@ -1,0 +1,171 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "esfiha",
+  "logo": "/moldes/esfiha/logo.svg",
+  "nome": "Esfiha do Bairro",
+  "slogan": "Massa aberta na hora, recheio generoso",
+  "endereco": "Rua Horizonte, 32 · Vila Mariana, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "25–40 min",
+  "taxa": 5,
+  "horario": {
+    "abre": "11:00",
+    "fecha": "22:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Esfihas salgadas",
+      "itens": [
+        {
+          "nome": "Esfiha de carne",
+          "desc": "Massa fina, carne temperada, tomate e cebola.",
+          "preco": 9,
+          "arte": {
+            "tipo": "esfiha",
+            "cores": [
+              "#8f3b25",
+              "#e8c07a"
+            ],
+            "fundo": "#fbf4e7"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Esfiha de queijo",
+          "desc": "Queijo muçarela derretido com orégano.",
+          "preco": 9,
+          "arte": {
+            "tipo": "esfiha",
+            "cores": [
+              "#e8c06a",
+              "#e8c07a"
+            ],
+            "fundo": "#fbf4e7"
+          }
+        },
+        {
+          "nome": "Frango com requeijão",
+          "desc": "Frango desfiado, requeijão e cheiro-verde.",
+          "preco": 10,
+          "arte": {
+            "tipo": "esfiha",
+            "cores": [
+              "#d9a35a",
+              "#f4efe7"
+            ],
+            "fundo": "#fbf4e7"
+          }
+        },
+        {
+          "nome": "Calabresa",
+          "desc": "Calabresa fatiada, cebola e molho de tomate.",
+          "preco": 10,
+          "arte": {
+            "tipo": "esfiha",
+            "cores": [
+              "#a3412c",
+              "#e8c07a"
+            ],
+            "fundo": "#fbf4e7"
+          }
+        },
+        {
+          "nome": "Vegetariana",
+          "desc": "Abobrinha, berinjela, tomate e especiarias.",
+          "preco": 9,
+          "arte": {
+            "tipo": "esfiha",
+            "cores": [
+              "#4f8f3a",
+              "#e8c07a"
+            ],
+            "fundo": "#fbf4e7"
+          },
+          "etiqueta": "vegano"
+        }
+      ]
+    },
+    {
+      "nome": "Quibes e folhados",
+      "itens": [
+        {
+          "nome": "Quibe frito",
+          "desc": "Quatro unidades com limão e molho de alho.",
+          "preco": 16,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#8a4b2a",
+              "#4f8f3a"
+            ],
+            "fundo": "#fbf4e7"
+          }
+        },
+        {
+          "nome": "Esfiha folhada",
+          "desc": "Massa folhada com recheio de carne e queijo.",
+          "preco": 12,
+          "arte": {
+            "tipo": "esfiha",
+            "cores": [
+              "#b56a45",
+              "#e8c07a"
+            ],
+            "fundo": "#fbf4e7"
+          }
+        },
+        {
+          "nome": "Pão sírio com homus",
+          "desc": "Pão quentinho, homus, azeite e páprica.",
+          "preco": 18,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#e8c07a",
+              "#d9a35a"
+            ],
+            "fundo": "#fbf4e7"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Doces",
+      "itens": [
+        {
+          "nome": "Esfiha de doce de leite",
+          "desc": "Massa aberta com doce de leite e canela.",
+          "preco": 10,
+          "arte": {
+            "tipo": "doce",
+            "cores": [
+              "#8a4b2a",
+              "#e8c07a"
+            ],
+            "fundo": "#fbf4e7"
+          }
+        },
+        {
+          "nome": "Bolo de laranja",
+          "desc": "Fatia de bolo caseiro com calda cítrica.",
+          "preco": 9,
+          "arte": {
+            "tipo": "bolo",
+            "cores": [
+              "#e8a33a",
+              "#f1c04f"
+            ],
+            "fundo": "#fbf4e7"
+          }
+        }
+      ]
+    }
+  ]
+}

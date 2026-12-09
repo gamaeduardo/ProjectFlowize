@@ -1,0 +1,172 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "crepe",
+  "logo": "/moldes/crepe/logo.svg",
+  "nome": "Crepe de Rua",
+  "slogan": "Crepe fininho, doce ou salgado",
+  "endereco": "Rua Augusta, 900 · Consolação, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "20–30 min",
+  "taxa": 5,
+  "horario": {
+    "abre": "12:00",
+    "fecha": "22:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Salgados",
+      "itens": [
+        {
+          "nome": "Frango com catupiry",
+          "desc": "Frango desfiado, catupiry e orégano.",
+          "preco": 26,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#d9a35a",
+              "#f4efe7"
+            ],
+            "fundo": "#fbf6ef"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Carne com cebola",
+          "desc": "Carne moída, cebola caramelizada e queijo.",
+          "preco": 28,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#c98438",
+              "#8a4b2a"
+            ],
+            "fundo": "#fbf6ef"
+          }
+        },
+        {
+          "nome": "Queijo e presunto",
+          "desc": "Muçarela, presunto e tomate.",
+          "preco": 24,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#e8c06a",
+              "#c97a7a"
+            ],
+            "fundo": "#fbf6ef"
+          }
+        },
+        {
+          "nome": "Vegetariano",
+          "desc": "Abobrinha, cogumelos, queijo e ervas.",
+          "preco": 25,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#a9d46b",
+              "#e8c06a"
+            ],
+            "fundo": "#fbf6ef"
+          },
+          "etiqueta": "vegano"
+        },
+        {
+          "nome": "Camarão",
+          "desc": "Camarão salteado, catupiry e cebolinha.",
+          "preco": 34,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#e0783a",
+              "#f4efe7"
+            ],
+            "fundo": "#fbf6ef"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Doces",
+      "itens": [
+        {
+          "nome": "Nutella com morango",
+          "desc": "Nutella, morangos frescos e açúcar de confeiteiro.",
+          "preco": 22,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#8a4b2a",
+              "#c94a85"
+            ],
+            "fundo": "#fbf6ef"
+          },
+          "destaque": 1
+        },
+        {
+          "nome": "Banana com canela",
+          "desc": "Banana, canela e doce de leite.",
+          "preco": 20,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#e8c06a",
+              "#8a4b2a"
+            ],
+            "fundo": "#fbf6ef"
+          }
+        },
+        {
+          "nome": "Doce de leite",
+          "desc": "Doce de leite argentino e creme.",
+          "preco": 18,
+          "arte": {
+            "tipo": "crepe",
+            "cores": [
+              "#c98438",
+              "#f4e8d3"
+            ],
+            "fundo": "#fbf6ef"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Refrigerante",
+          "desc": "Lata 350 ml.",
+          "preco": 7,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c0392b",
+              "#f3e3c8"
+            ],
+            "fundo": "#fbf6ef"
+          }
+        },
+        {
+          "nome": "Água com gás",
+          "desc": "Garrafa 500 ml.",
+          "preco": 6,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#dcebee",
+              "#f4efe7"
+            ],
+            "fundo": "#fbf6ef"
+          }
+        }
+      ]
+    }
+  ]
+}

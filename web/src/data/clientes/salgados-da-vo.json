@@ -1,0 +1,190 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "salgados",
+  "logo": "/moldes/salgados/logo.svg",
+  "nome": "Salgados da Vó",
+  "slogan": "Salgado de festa, quentinho na hora",
+  "endereco": "Rua das Acácias, 88 · Tatuapé, São Paulo",
+  "whatsapp": "5511999999999",
+  "tempo": "20–35 min",
+  "taxa": 5,
+  "horario": {
+    "abre": "08:00",
+    "fecha": "20:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Salgados",
+      "itens": [
+        {
+          "nome": "Coxinha",
+          "desc": "Frango desfiado, catupiry e massa crocante.",
+          "preco": 7,
+          "arte": {
+            "tipo": "pastel",
+            "cores": [
+              "#d9a35a",
+              "#c98438"
+            ],
+            "fundo": "#fbf5ee"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Pastel de forno",
+          "desc": "Carne moída, azeitona e massa fina.",
+          "preco": 8,
+          "arte": {
+            "tipo": "pastel",
+            "cores": [
+              "#e8c07a",
+              "#a3412c"
+            ],
+            "fundo": "#fbf5ee"
+          },
+          "destaque": 1
+        },
+        {
+          "nome": "Quibe",
+          "desc": "Carne, trigo e hortelã, frito na hora.",
+          "preco": 7,
+          "arte": {
+            "tipo": "pastel",
+            "cores": [
+              "#c98438",
+              "#8a4b2a"
+            ],
+            "fundo": "#fbf5ee"
+          }
+        },
+        {
+          "nome": "Bolinha de queijo",
+          "desc": "Queijo derretido em massa leve.",
+          "preco": 7,
+          "arte": {
+            "tipo": "pastel",
+            "cores": [
+              "#e8c06a",
+              "#f1c04f"
+            ],
+            "fundo": "#fbf5ee"
+          }
+        },
+        {
+          "nome": "Enroladinho de salsicha",
+          "desc": "Salsicha e massa folhada.",
+          "preco": 6,
+          "arte": {
+            "tipo": "pastel",
+            "cores": [
+              "#e8c07a",
+              "#a3412c"
+            ],
+            "fundo": "#fbf5ee"
+          }
+        },
+        {
+          "nome": "Risoles",
+          "desc": "Recheio de carne com requeijão.",
+          "preco": 7,
+          "arte": {
+            "tipo": "pastel",
+            "cores": [
+              "#d9a35a",
+              "#f4e8d3"
+            ],
+            "fundo": "#fbf5ee"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Para festa",
+      "itens": [
+        {
+          "nome": "Cento de coxinha",
+          "desc": "Mínimo 50 unidades, com desconto.",
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#d9a35a",
+              "#c98438"
+            ],
+            "fundo": "#fbf5ee"
+          },
+          "opcoes": [
+            [
+              "50 unidades",
+              240
+            ],
+            [
+              "100 unidades",
+              460
+            ]
+          ]
+        },
+        {
+          "nome": "Cento de quibe",
+          "desc": "Mínimo 50 unidades.",
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#c98438",
+              "#8a4b2a"
+            ],
+            "fundo": "#fbf5ee"
+          },
+          "opcoes": [
+            [
+              "50 unidades",
+              220
+            ],
+            [
+              "100 unidades",
+              420
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Refrigerante 2 L",
+          "desc": "Garrafa gelada.",
+          "preco": 12,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c0392b",
+              "#f3e3c8"
+            ],
+            "fundo": "#fbf5ee"
+          }
+        },
+        {
+          "nome": "Suco de laranja",
+          "desc": "Garrafa 500 ml.",
+          "preco": 9,
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#e8a33a",
+              "#f6c46a"
+            ],
+            "fundo": "#fbf5ee"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true
+}

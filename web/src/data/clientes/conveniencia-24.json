@@ -1,0 +1,170 @@
+{
+  "pacote": "simples",
+  "status": "dev",
+  "molde": "conveniencia",
+  "logo": "/moldes/conveniencia/logo.svg",
+  "nome": "Conveniência 24",
+  "slogan": "O que você precisa, a qualquer hora",
+  "endereco": "Av. Central, 1200 · Centro, Campinas",
+  "whatsapp": "5511999999999",
+  "tempo": "10–20 min",
+  "taxa": 5,
+  "horario": {
+    "abre": "06:00",
+    "fecha": "23:59"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Na hora",
+      "itens": [
+        {
+          "nome": "Café passado",
+          "desc": "Copo 200 ml, quentinho.",
+          "preco": 6,
+          "arte": {
+            "tipo": "cafe",
+            "cores": [
+              "#6f4a2f",
+              "#f4e8d3"
+            ],
+            "fundo": "#f5f8fc"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Pão de queijo",
+          "desc": "Três unidades quentinhas.",
+          "preco": 9,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#f1c04f",
+              "#b57a17"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        },
+        {
+          "nome": "Sanduíche natural",
+          "desc": "Frango, cenoura e maionese no pão integral.",
+          "preco": 14,
+          "arte": {
+            "tipo": "pao",
+            "cores": [
+              "#e8c06a",
+              "#a9d46b"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        },
+        {
+          "nome": "Salgado assado",
+          "desc": "Coxinha de frango da casa.",
+          "preco": 10,
+          "arte": {
+            "tipo": "pastel",
+            "cores": [
+              "#d9a35a",
+              "#c98438"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Mercearia",
+      "itens": [
+        {
+          "nome": "Leite integral",
+          "desc": "Caixa 1 L.",
+          "preco": 6.5,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#f4f7fb",
+              "#2f6fbe"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        },
+        {
+          "nome": "Refrigerante",
+          "desc": "Lata 350 ml, gelada.",
+          "preco": 6,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#c0392b",
+              "#f3e3c8"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        },
+        {
+          "nome": "Água mineral",
+          "desc": "Garrafa 500 ml.",
+          "preco": 4,
+          "arte": {
+            "tipo": "lata",
+            "cores": [
+              "#dcebee",
+              "#2f6fbe"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        },
+        {
+          "nome": "Chocolate ao leite",
+          "desc": "Barra 90 g.",
+          "preco": 8,
+          "arte": {
+            "tipo": "barra",
+            "cores": [
+              "#8a4b2a",
+              "#f4e8d3"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Doces",
+      "itens": [
+        {
+          "nome": "Sorvete de casquinha",
+          "desc": "Baunilha ou chocolate.",
+          "preco": 7,
+          "arte": {
+            "tipo": "sorvete",
+            "cores": [
+              "#f4e8d3",
+              "#8a4b2a"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        },
+        {
+          "nome": "Bala de coco",
+          "desc": "Pacote 100 g.",
+          "preco": 5,
+          "arte": {
+            "tipo": "doce",
+            "cores": [
+              "#f4e8d3",
+              "#f1c04f"
+            ],
+            "fundo": "#f5f8fc"
+          }
+        }
+      ]
+    }
+  ]
+}

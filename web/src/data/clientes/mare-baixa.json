@@ -1,0 +1,161 @@
+{
+  "pacote": "completo",
+  "status": "dev",
+  "molde": "mar",
+  "logo": "/moldes/mar/logo.svg",
+  "nome": "Maré Baixa",
+  "slogan": "Peixe fresco, marisco na hora",
+  "endereco": "Rua da Praia, 77 · Barra, Salvador",
+  "whatsapp": "5511999999999",
+  "tempo": "35–50 min",
+  "taxa": 8,
+  "horario": {
+    "abre": "12:00",
+    "fecha": "22:00"
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "nome": "Do mar",
+      "itens": [
+        {
+          "nome": "Peixe do dia",
+          "desc": "Posta grelhada com legumes, limão e azeite de ervas.",
+          "preco": 48,
+          "arte": {
+            "tipo": "peixe",
+            "cores": [
+              "#7fa8b0",
+              "#f1d06a"
+            ],
+            "fundo": "#f2f7f8"
+          },
+          "destaque": 1,
+          "etiqueta": "popular"
+        },
+        {
+          "nome": "Camarão na moranga",
+          "desc": "Camarão cremoso servido na moranga assada.",
+          "preco": 62,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#e0783a",
+              "#e8c06a"
+            ],
+            "fundo": "#f2f7f8"
+          },
+          "destaque": 1
+        },
+        {
+          "nome": "Lula à dorê",
+          "desc": "Anéis de lula empanados, limão e molho tártaro.",
+          "preco": 38,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#e8c06a",
+              "#f4efe7"
+            ],
+            "fundo": "#f2f7f8"
+          }
+        },
+        {
+          "nome": "Moqueca de peixe",
+          "desc": "Peixe, leite de coco, dendê e pimentão, com arroz.",
+          "preco": 58,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#e0783a",
+              "#f1c04f"
+            ],
+            "fundo": "#f2f7f8"
+          },
+          "porcao": "2 pessoas"
+        },
+        {
+          "nome": "Ostras frescas",
+          "desc": "Seis unidades com limão e molho da casa.",
+          "preco": 42,
+          "arte": {
+            "tipo": "porcao",
+            "cores": [
+              "#dcebee",
+              "#7fa8b0"
+            ],
+            "fundo": "#f2f7f8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Para dividir",
+      "itens": [
+        {
+          "nome": "Arroz de camarão",
+          "desc": "Arroz cremoso com camarão, coco e coentro.",
+          "preco": 46,
+          "arte": {
+            "tipo": "prato",
+            "cores": [
+              "#e0783a",
+              "#f4efe7"
+            ],
+            "fundo": "#f2f7f8"
+          },
+          "porcao": "2 pessoas"
+        },
+        {
+          "nome": "Salada de polvo",
+          "desc": "Polvo, batata, cebola roxa e azeite.",
+          "preco": 44,
+          "arte": {
+            "tipo": "salada",
+            "cores": [
+              "#7fa8b0",
+              "#c0392b"
+            ],
+            "fundo": "#f2f7f8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "nome": "Água de coco",
+          "desc": "Coco verde, 500 ml.",
+          "preco": 10,
+          "arte": {
+            "tipo": "copo",
+            "cores": [
+              "#dcebee",
+              "#a9d46b"
+            ],
+            "fundo": "#f2f7f8"
+          }
+        },
+        {
+          "nome": "Vinho branco",
+          "desc": "Taça de vinho branco seco, 150 ml.",
+          "preco": 22,
+          "arte": {
+            "tipo": "vinho",
+            "cores": [
+              "#35442a",
+              "#f4e8d3"
+            ],
+            "fundo": "#f2f7f8"
+          }
+        }
+      ]
+    }
+  ],
+  "splash": true
+}
